@@ -1,0 +1,1165 @@
+{
+  "T_K": 273.15,
+  "pure": {
+    "CH2Cl2": {
+      "raw": {
+        "guest_name": "CH2Cl2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": null,
+        "phase_at_diss": null,
+        "phases_up_to_500mpa": [],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 129.07607789888587,
+        "mu_at_100bar": 129.7056483941515,
+        "mu_at_1000bar": 135.26195662890737,
+        "mu_at_5000bar": 158.60835983686852
+      },
+      "shift_6": {
+        "guest_name": "CH2Cl2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": 4014.8516499484576,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 129.07607789888587,
+        "mu_at_100bar": 129.7056483941515,
+        "mu_at_1000bar": 135.26195662890737,
+        "mu_at_5000bar": 158.60835983686852
+      },
+      "shift_8": {
+        "guest_name": "CH2Cl2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 3085.3817084433144,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 129.07607789888587,
+        "mu_at_100bar": 129.7056483941515,
+        "mu_at_1000bar": 135.26195662890737,
+        "mu_at_5000bar": 158.60835983686852
+      },
+      "shift_10": {
+        "guest_name": "CH2Cl2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.18924600635341646,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 129.07607789888587,
+        "mu_at_100bar": 129.7056483941515,
+        "mu_at_1000bar": 135.26195662890737,
+        "mu_at_5000bar": 158.60835983686852
+      }
+    },
+    "C2H5Cl": {
+      "raw": {
+        "guest_name": "C2H5Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": null,
+        "phase_at_diss": null,
+        "phases_up_to_500mpa": [],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 131.09925577634286,
+        "mu_at_100bar": 131.77164599459724,
+        "mu_at_1000bar": 137.64249149814498,
+        "mu_at_5000bar": 162.03407332220888
+      },
+      "shift_6": {
+        "guest_name": "C2H5Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": 3842.4604162932524,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 131.09925577634286,
+        "mu_at_100bar": 131.77164599459724,
+        "mu_at_1000bar": 137.64249149814498,
+        "mu_at_5000bar": 162.03407332220888
+      },
+      "shift_8": {
+        "guest_name": "C2H5Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 0.45522775233253376,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 131.09925577634286,
+        "mu_at_100bar": 131.77164599459724,
+        "mu_at_1000bar": 137.64249149814498,
+        "mu_at_5000bar": 162.03407332220888
+      },
+      "shift_10": {
+        "guest_name": "C2H5Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.18924600635341646,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 131.09925577634286,
+        "mu_at_100bar": 131.77164599459724,
+        "mu_at_1000bar": 137.64249149814498,
+        "mu_at_5000bar": 162.03407332220888
+      }
+    },
+    "CH3I": {
+      "raw": {
+        "guest_name": "CH3I",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": null,
+        "phase_at_diss": null,
+        "phases_up_to_500mpa": [],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.14295460702834,
+        "mu_at_100bar": 127.67012462099781,
+        "mu_at_1000bar": 132.36648179491104,
+        "mu_at_5000bar": 152.31681344159017
+      },
+      "shift_6": {
+        "guest_name": "CH3I",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": null,
+        "phase_at_diss": null,
+        "phases_up_to_500mpa": [],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.14295460702834,
+        "mu_at_100bar": 127.67012462099781,
+        "mu_at_1000bar": 132.36648179491104,
+        "mu_at_5000bar": 152.31681344159017
+      },
+      "shift_8": {
+        "guest_name": "CH3I",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 4383.184011819063,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.14295460702834,
+        "mu_at_100bar": 127.67012462099781,
+        "mu_at_1000bar": 132.36648179491104,
+        "mu_at_5000bar": 152.31681344159017
+      },
+      "shift_10": {
+        "guest_name": "CH3I",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.05537884753731581,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.14295460702834,
+        "mu_at_100bar": 127.67012462099781,
+        "mu_at_1000bar": 132.36648179491104,
+        "mu_at_5000bar": 152.31681344159017
+      }
+    },
+    "CH2FCF3": {
+      "raw": {
+        "guest_name": "CH2FCF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": 4194.977182521906,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 132.89431297898852,
+        "mu_at_100bar": 135.98044109577725,
+        "mu_at_1000bar": 142.45857477116425,
+        "mu_at_5000bar": 168.42900172589069
+      },
+      "shift_6": {
+        "guest_name": "CH2FCF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": 2078.585997709301,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 132.89431297898852,
+        "mu_at_100bar": 135.98044109577725,
+        "mu_at_1000bar": 142.45857477116425,
+        "mu_at_5000bar": 168.42900172589069
+      },
+      "shift_8": {
+        "guest_name": "CH2FCF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 1.3637389325407587,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "TS1",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": [
+          1340.1919157279588,
+          1463.1444172696554
+        ],
+        "mu_at_1bar": 132.89431297898852,
+        "mu_at_100bar": 135.98044109577725,
+        "mu_at_1000bar": 142.45857477116425,
+        "mu_at_5000bar": 168.42900172589069
+      },
+      "shift_10": {
+        "guest_name": "CH2FCF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.5669297299420498,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "TS1",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": [
+          1076.134344821594,
+          1174.8615555575902
+        ],
+        "mu_at_1bar": 132.89431297898852,
+        "mu_at_100bar": 135.98044109577725,
+        "mu_at_1000bar": 142.45857477116425,
+        "mu_at_5000bar": 168.42900172589069
+      }
+    },
+    "CF3Cl": {
+      "raw": {
+        "guest_name": "CF3Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": 3519.5667123758867,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 132.91955442430876,
+        "mu_at_100bar": 139.75632714689206,
+        "mu_at_1000bar": 145.79427758355789,
+        "mu_at_5000bar": 168.33395916650417
+      },
+      "shift_6": {
+        "guest_name": "CF3Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": 4.869385399380231,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "TS1",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": [
+          985.7034836372569,
+          1076.134344821594
+        ],
+        "mu_at_1bar": 132.91955442430876,
+        "mu_at_100bar": 139.75632714689206,
+        "mu_at_1000bar": 145.79427758355789,
+        "mu_at_5000bar": 168.33395916650417
+      },
+      "shift_8": {
+        "guest_name": "CF3Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 1.9373676420813821,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "TS1",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": [
+          693.8498338565264,
+          757.5053236157032
+        ],
+        "mu_at_1bar": 132.91955442430876,
+        "mu_at_100bar": 139.75632714689206,
+        "mu_at_1000bar": 145.79427758355789,
+        "mu_at_5000bar": 168.33395916650417
+      },
+      "shift_10": {
+        "guest_name": "CF3Cl",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.7708146044594669,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "TS1",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": [
+          392.1788639134575,
+          488.410155725794
+        ],
+        "mu_at_1bar": 132.91955442430876,
+        "mu_at_100bar": 139.75632714689206,
+        "mu_at_1000bar": 145.79427758355789,
+        "mu_at_5000bar": 168.33395916650417
+      }
+    },
+    "CH3CF3": {
+      "raw": {
+        "guest_name": "CH3CF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": 2588.6211732580323,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 132.90304166703862,
+        "mu_at_100bar": 137.58143300341587,
+        "mu_at_1000bar": 144.22417795765574,
+        "mu_at_5000bar": 170.2701097075421
+      },
+      "shift_6": {
+        "guest_name": "CH3CF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": 3.280448665688268,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 132.90304166703862,
+        "mu_at_100bar": 137.58143300341587,
+        "mu_at_1000bar": 144.22417795765574,
+        "mu_at_5000bar": 170.2701097075421
+      },
+      "shift_8": {
+        "guest_name": "CH3CF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 1.305182189362626,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 132.90304166703862,
+        "mu_at_100bar": 137.58143300341587,
+        "mu_at_1000bar": 144.22417795765574,
+        "mu_at_5000bar": 170.2701097075421
+      },
+      "shift_10": {
+        "guest_name": "CH3CF3",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.5192888903420804,
+        "phase_at_diss": "CS2",
+        "phases_up_to_500mpa": [
+          "CS2",
+          "TS1",
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": [
+          252.8617740692087,
+          252.8617740692087
+        ],
+        "mu_at_1bar": 132.90304166703862,
+        "mu_at_100bar": 137.58143300341587,
+        "mu_at_1000bar": 144.22417795765574,
+        "mu_at_5000bar": 170.2701097075421
+      }
+    },
+    "Br2": {
+      "raw": {
+        "guest_name": "Br2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": 0.0,
+        "p_diss_bar": null,
+        "phase_at_diss": null,
+        "phases_up_to_500mpa": [],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.39858252334191,
+        "mu_at_100bar": 127.81639909689444,
+        "mu_at_1000bar": 131.55277584174559,
+        "mu_at_5000bar": 147.49380300016833
+      },
+      "shift_6": {
+        "guest_name": "Br2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -6.0,
+        "p_diss_bar": 0.06896748916990098,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.39858252334191,
+        "mu_at_100bar": 127.81639909689444,
+        "mu_at_1000bar": 131.55277584174559,
+        "mu_at_5000bar": 147.49380300016833
+      },
+      "shift_8": {
+        "guest_name": "Br2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -8.0,
+        "p_diss_bar": 0.028670971457144808,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.39858252334191,
+        "mu_at_100bar": 127.81639909689444,
+        "mu_at_1000bar": 131.55277584174559,
+        "mu_at_5000bar": 147.49380300016833
+      },
+      "shift_10": {
+        "guest_name": "Br2",
+        "temperature": 273.15,
+        "delta_f_shift_kj": -10.0,
+        "p_diss_bar": 0.011919015962308847,
+        "phase_at_diss": "CS1",
+        "phases_up_to_500mpa": [
+          "CS1"
+        ],
+        "ts1_pressure_window_bar": null,
+        "mu_at_1bar": 127.39858252334191,
+        "mu_at_100bar": 127.81639909689444,
+        "mu_at_1000bar": 131.55277584174559,
+        "mu_at_5000bar": 147.49380300016833
+      }
+    }
+  },
+  "binary_hits": {
+    "CF3Cl_CO2_1000b_s6": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "TS1"
+      ],
+      "n_transitions": 1,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.807531380753138,
+          "CS1",
+          "TS1"
+        ]
+      ]
+    },
+    "CF3Cl_C2H6_1000b_s6": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "TS1"
+      ],
+      "n_transitions": 1,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.985710934492802,
+          "CS1",
+          "TS1"
+        ]
+      ]
+    },
+    "CF3Cl_CH4_1000b_s6": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.0009084023260258916,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9997979220976608,
+          "CS2",
+          "TS1"
+        ]
+      ]
+    },
+    "CF3Cl_Xe_1000b_s6": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.22594142259414224,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9997403955931305,
+          "CS2",
+          "TS1"
+        ]
+      ]
+    },
+    "CH3CF3_CH4_1000b_s6": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.0011670016578607073,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9980739926335251,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "CH3CF3_Xe_1000b_s6": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.2928870292887029,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9975257066991877,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_30b_s6": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.005246031397819262,
+        0.9832635983263598
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          1e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9980739926335251,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_50b_s6": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.0041841004184100415,
+        0.9697041226795349
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          1.284674889557082e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9980739926335251,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_100b_s6": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.005246031397819262,
+        0.9456066945606694
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          2.7237857388992794e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9980739926335251,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_200b_s6": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.014289065507197957,
+        0.9205020920502092
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          9.531014248367745e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9975257066991877,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_500b_s6": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.04184100418410042,
+        0.8661087866108785
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.000428448405905932,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9968213375270472,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_1000b_s6": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.07531380753138074,
+        0.8200836820083681
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.0011670016578607073,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9958158995815899,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "CH2FCF3_C2H6_1000b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "TS1",
+        "CS2"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.95,
+          "CS1",
+          "TS1"
+        ],
+        [
+          0.9748953974895397,
+          "TS1",
+          "CS2"
+        ]
+      ]
+    },
+    "CF3Cl_CO2_500b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1",
+        "CS1"
+      ],
+      "n_transitions": 3,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.10878661087866108,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.502092050209205,
+          "CS2",
+          "TS1"
+        ],
+        [
+          0.9497907949790794,
+          "TS1",
+          "CS1"
+        ]
+      ]
+    },
+    "CF3Cl_CH4_500b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1",
+        "CS1"
+      ],
+      "n_transitions": 3,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.00015729886524740912,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9980739926335251,
+          "CS2",
+          "TS1"
+        ],
+        [
+          0.9999046898575163,
+          "TS1",
+          "CS1"
+        ]
+      ]
+    },
+    "CF3Cl_CH4_1000b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1",
+        "CS1"
+      ],
+      "n_transitions": 3,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.00015729886524740912,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9913420044873968,
+          "CS2",
+          "TS1"
+        ],
+        [
+          0.9932605551933935,
+          "TS1",
+          "CS1"
+        ]
+      ]
+    },
+    "CF3Cl_Xe_500b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1",
+        "CS1"
+      ],
+      "n_transitions": 3,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.06694560669456066,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9975257066991877,
+          "CS2",
+          "TS1"
+        ],
+        [
+          0.9998775574532311,
+          "TS1",
+          "CS1"
+        ]
+      ]
+    },
+    "CF3Cl_Xe_1000b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "TS1",
+        "CS1"
+      ],
+      "n_transitions": 3,
+      "ts1_visited": true,
+      "transitions": [
+        [
+          0.046025104602510455,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9888772905710608,
+          "CS2",
+          "TS1"
+        ],
+        [
+          0.9932605551933935,
+          "TS1",
+          "CS1"
+        ]
+      ]
+    },
+    "CH3CF3_CH4_500b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.00020207790233916942,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9947539686021807,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "CH3CF3_CH4_1000b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.00020207790233916942,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9790794979079497,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "CH3CF3_Xe_500b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.10460251046025104,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9913420044873968,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "CH3CF3_Xe_1000b_s10": {
+      "has_vle": false,
+      "vle_y2_range": null,
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.06694560669456066,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9748953974895397,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_30b_s10": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.005246031397819262,
+        0.9832635983263598
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          1e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9832635983263598,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_50b_s10": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.0041841004184100415,
+        0.9697041226795349
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          1e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9832635983263598,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_100b_s10": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.005246031397819262,
+        0.9456066945606694
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          1e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9816431963476666,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_200b_s10": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.014289065507197957,
+        0.9205020920502092
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          1.6503895718584974e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9816431963476666,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_500b_s10": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.04184100418410042,
+        0.8661087866108785
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          7.419008751431094e-05,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9790794979079497,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    },
+    "Br2_CH4_1000b_s10": {
+      "has_vle": true,
+      "vle_y2_range": [
+        0.07531380753138074,
+        0.8200836820083681
+      ],
+      "phase_sequence": [
+        "CS1",
+        "CS2",
+        "CS1"
+      ],
+      "n_transitions": 2,
+      "ts1_visited": false,
+      "transitions": [
+        [
+          0.00020207790233916942,
+          "CS1",
+          "CS2"
+        ],
+        [
+          0.9748953974895397,
+          "CS2",
+          "CS1"
+        ]
+      ]
+    }
+  }
+}

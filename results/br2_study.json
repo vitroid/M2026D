@@ -1,0 +1,1149 @@
+{
+  "T_K": 273.15,
+  "partners": {
+    "f_cages": {
+      "CH4": {
+        "12": 136.2049889571274,
+        "14": 133.96224209692954,
+        "15": 133.1258849230164,
+        "16": 133.22137926104492
+      },
+      "Xe": {
+        "12": 133.46825548552673,
+        "14": 126.82993893904587,
+        "15": 124.93184688243299,
+        "16": 125.19885090946482
+      },
+      "CO2": {
+        "12": 148.0947062165621,
+        "14": 132.74714075732928,
+        "15": 131.6022136228844,
+        "16": 131.81089770325465
+      },
+      "Ar": {
+        "12": 138.33305034301677,
+        "14": 137.50356870030464,
+        "15": 137.05861629322726,
+        "16": 137.03658376839812
+      },
+      "N2": {
+        "12": 140.27667504630324,
+        "14": 138.05011398446413,
+        "15": 137.10707176730835,
+        "16": 136.94666564240964
+      },
+      "C2H6": {
+        "12": 151.96148270150988,
+        "14": 129.15832462470982,
+        "15": 125.21124388812989,
+        "16": 124.56690950272501
+      }
+    },
+    "se_cages": {
+      "CH4": {
+        "12": 0.04396759711851972,
+        "14": 0.04231488180989561,
+        "15": 0.012430073850885211,
+        "16": 0.0042279060363110445
+      },
+      "Xe": {
+        "12": 0.08844370141134497,
+        "14": 0.08155435184608949,
+        "15": 0.022314233132233494,
+        "16": 0.00523850818034814
+      },
+      "CO2": {
+        "12": 0.08362009113555076,
+        "14": 0.06669847758337813,
+        "15": 0.09984273434781564,
+        "16": 0.01170649721605784
+      },
+      "Ar": {
+        "12": 0.026770997321127653,
+        "14": 0.023731760401520665,
+        "15": 0.00783942910192219,
+        "16": 0.0033012790419837817
+      },
+      "N2": {
+        "12": 0.03664901798306974,
+        "14": 0.035631975003100634,
+        "15": 0.010931313815011707,
+        "16": 0.0037104305057654085
+      },
+      "C2H6": {
+        "12": 0.22732350046420585,
+        "14": 0.08718643257097905,
+        "15": 0.03050567069936373,
+        "16": 0.00647360612825988
+      }
+    }
+  },
+  "br2_models": {
+    "Br2_Singer_LJ": {
+      "f_cages": {
+        "12": 201.57382453005974,
+        "14": 123.14231079252724,
+        "15": 117.20975803112394,
+        "16": 114.60097655169898
+      },
+      "se_cages": {
+        "12": 0.49395537798000194,
+        "14": 0.06099426719279458,
+        "15": 0.03157604667914143,
+        "16": 0.013416046912232428
+      },
+      "f14_ts1": 123.0380918215835,
+      "se14_ts1": 0.15309049158153681,
+      "p_diss_kpa": 94.67172171639709,
+      "phase_at_sat": null,
+      "phases_below_sat": [],
+      "phases_unbounded": [
+        "CS1"
+      ],
+      "ts1_margin_at_sat_kj": 0.24439974129635544,
+      "xy_at_sat": [
+        0.1456844902898874,
+        -0.01933321745127292
+      ],
+      "binary": {
+        "CH4_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "CH4_50bar": {
+          "capped_seq": [
+            "CS1",
+            "CS2"
+          ],
+          "capped_n_trans": 1,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              3.524013003027884e-05,
+              "CS1",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "CS1",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 2,
+          "uncapped_ts1": false
+        },
+        "Xe_10bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Xe_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Ar_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "Ar_50bar": {
+          "capped_seq": [
+            "Water",
+            "CS2"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              0.0015515466870654865,
+              "Water",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "N2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "N2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "C2H6_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "C2H6_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        }
+      }
+    },
+    "Br2_q05": {
+      "f_cages": {
+        "12": 201.9485262920754,
+        "14": 123.35658809652945,
+        "15": 117.39715498494236,
+        "16": 114.60923376863397
+      },
+      "se_cages": {
+        "12": 0.45069521271924284,
+        "14": 0.04702392569492139,
+        "15": 0.038504685494802855,
+        "16": 0.012535559110144623
+      },
+      "f14_ts1": 123.18468441270167,
+      "se14_ts1": 0.1581770172923625,
+      "p_diss_kpa": 103.81744534796408,
+      "phase_at_sat": null,
+      "phases_below_sat": [],
+      "phases_unbounded": [
+        "CS1"
+      ],
+      "ts1_margin_at_sat_kj": 0.2652049127560687,
+      "xy_at_sat": [
+        0.15111860814691314,
+        -0.03723176773164849
+      ],
+      "binary": {
+        "CH4_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "CH4_50bar": {
+          "capped_seq": [
+            "CS1",
+            "CS2"
+          ],
+          "capped_n_trans": 1,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              3.3956469382832025e-05,
+              "CS1",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "CS1",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 2,
+          "uncapped_ts1": false
+        },
+        "Xe_10bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Xe_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Ar_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "Ar_50bar": {
+          "capped_seq": [
+            "Water",
+            "CS2"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              0.0015616512562814072,
+              "Water",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "N2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "N2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "C2H6_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "C2H6_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        }
+      }
+    },
+    "Br2_q10": {
+      "f_cages": {
+        "12": 202.11876249449554,
+        "14": 123.54995117368165,
+        "15": 117.55375792877784,
+        "16": 114.61475210787155
+      },
+      "se_cages": {
+        "12": 0.4494203511690827,
+        "14": 0.051060517302094814,
+        "15": 0.04827909730620311,
+        "16": 0.011685575432885446
+      },
+      "f14_ts1": 123.34815767279308,
+      "se14_ts1": 0.15625833410979556,
+      "p_diss_kpa": 113.84668793565135,
+      "phase_at_sat": null,
+      "phases_below_sat": [],
+      "phases_unbounded": [
+        "CS1"
+      ],
+      "ts1_margin_at_sat_kj": 0.2835922661570862,
+      "xy_at_sat": [
+        0.15646590854577525,
+        -0.052758937198390865
+      ],
+      "binary": {
+        "CH4_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "CH4_50bar": {
+          "capped_seq": [
+            "CS1",
+            "CS2"
+          ],
+          "capped_n_trans": 1,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              3.3956469382832025e-05,
+              "CS1",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "CS1",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 2,
+          "uncapped_ts1": false
+        },
+        "Xe_10bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Xe_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Ar_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "Ar_50bar": {
+          "capped_seq": [
+            "Water",
+            "CS2"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              0.0015616512562814072,
+              "Water",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "N2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "N2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "C2H6_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "C2H6_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        }
+      }
+    },
+    "Br2_q15": {
+      "f_cages": {
+        "12": 202.28348406013976,
+        "14": 123.74142429128386,
+        "15": 117.69439518120585,
+        "16": 114.61690806480955
+      },
+      "se_cages": {
+        "12": 0.44869615017948733,
+        "14": 0.05585096155554125,
+        "15": 0.05755870422374722,
+        "16": 0.011079486682221702
+      },
+      "f14_ts1": 123.50874656377914,
+      "se14_ts1": 0.1537501081772565,
+      "p_diss_kpa": 124.84480147316354,
+      "phase_at_sat": null,
+      "phases_below_sat": [],
+      "phases_unbounded": [
+        "CS1"
+      ],
+      "ts1_margin_at_sat_kj": 0.3014514660452292,
+      "xy_at_sat": [
+        0.16229927034842695,
+        -0.06749796681999476
+      ],
+      "binary": {
+        "CH4_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "CH4_50bar": {
+          "capped_seq": [
+            "CS1",
+            "CS2"
+          ],
+          "capped_n_trans": 1,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              3.3956469382832025e-05,
+              "CS1",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "CS1",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 2,
+          "uncapped_ts1": false
+        },
+        "Xe_10bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Xe_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Ar_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "Ar_50bar": {
+          "capped_seq": [
+            "Water",
+            "CS2"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              0.0015616512562814072,
+              "Water",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "N2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "N2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "C2H6_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "C2H6_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        }
+      }
+    },
+    "Br2_q20": {
+      "f_cages": {
+        "12": 202.44203983040956,
+        "14": 123.93091829628203,
+        "15": 117.81393301233928,
+        "16": 114.61704490978873
+      },
+      "se_cages": {
+        "12": 0.44894574388479525,
+        "14": 0.06076124390821352,
+        "15": 0.06359009758209465,
+        "16": 0.010934299704794433
+      },
+      "f14_ts1": 123.6681755849238,
+      "se14_ts1": 0.152518050653875,
+      "p_diss_kpa": 133.78518083619252,
+      "phase_at_sat": null,
+      "phases_below_sat": [],
+      "phases_unbounded": [
+        "CS1"
+      ],
+      "ts1_margin_at_sat_kj": 0.3185748610870007,
+      "xy_at_sat": [
+        0.16885908619883855,
+        -0.08111262315108447
+      ],
+      "binary": {
+        "CH4_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "CH4_50bar": {
+          "capped_seq": [
+            "CS1",
+            "CS2"
+          ],
+          "capped_n_trans": 1,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              3.3956469382832025e-05,
+              "CS1",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "CS1",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 2,
+          "uncapped_ts1": false
+        },
+        "Xe_10bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Xe_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "CO2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "Ar_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "Ar_50bar": {
+          "capped_seq": [
+            "Water",
+            "CS2"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [
+            [
+              0.0015616512562814072,
+              "Water",
+              "CS2"
+            ]
+          ],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "N2_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "N2_50bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS2",
+            "CS1"
+          ],
+          "uncapped_n_trans": 1,
+          "uncapped_ts1": false
+        },
+        "C2H6_10bar": {
+          "capped_seq": [
+            "Water"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "Water",
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        },
+        "C2H6_50bar": {
+          "capped_seq": [
+            "CS1"
+          ],
+          "capped_n_trans": 0,
+          "capped_ts1": false,
+          "capped_transitions": [],
+          "uncapped_seq": [
+            "CS1"
+          ],
+          "uncapped_n_trans": 0,
+          "uncapped_ts1": false
+        }
+      }
+    }
+  },
+  "elapsed_s": 211.53383770899381
+}
