@@ -13,4 +13,4 @@ test:
 	uv run python -m unittest discover -s tests -v
 
 paper-ja:
-	cd paper && latexmk -lualatex -interaction=nonstopmode main_ja.tex
+	cd paper && latexmk -lualatex -interaction=nonstopmode M2026D-ja.tex
