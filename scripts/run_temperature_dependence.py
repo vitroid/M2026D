@@ -511,7 +511,33 @@ def main() -> None:
     print(f"Saved -> {OUT_GRID_PNG}")
 
     # 5. Render 2-panel temperature-dependence quantitative summary plot (T = 255..285 K)
-    fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.8), dpi=180)
+    fine_widths = render_summary_figure(results, anchors_273, OUT_SUMMARY_PNG)
+
+    OUT_JSON.write_text(
+        json.dumps(
+            {
+                "temps_main_K": list(TEMPS_MAIN),
+                "temps_fine_K": list(TEMPS_FINE),
+                "anchors_273K": anchors_273,
+                "molecules": results,
+                "pure_by_T": pure_by_t,
+                "binary_by_T": binary_summary,
+                "fine_1ph_ts1_width_pct": fine_widths,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"Saved -> {OUT_JSON} (total elapsed {time.perf_counter() - t_start:.1f}s)")
+
+
+def render_summary_figure(
+    results: dict[str, dict],
+    anchors_273: dict[str, dict],
+    out_png: Path,
+) -> dict[str, list[float]]:
+    """Render 2-panel temperature-dependence summary plot with all 4 systems exp-anchored."""
+    fig2, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.4, 4.9), dpi=180)
     t_arr = np.array(TEMPS_FINE)
     colors = {"CH3CF3": "#e15759", "CF3Cl": "#4e79a7", "cC3H6": "#59a14f", "C3H8": "#7f7f7f"}
     labels_g = {
@@ -532,12 +558,15 @@ def main() -> None:
     ax1.grid(True, alpha=0.3)
     ax1.legend(fontsize=8.5, loc="center right")
 
-    # Panel B: 1-phase TS-I composition width vs T across TEMPS_FINE (fully exp-anchored!)
+    df_co2 = float(anchors_273["CO2"]["delta_f_kj"])
+    df_c2h6 = float(anchors_273["C2H6"]["delta_f_kj"])
+
+    # Panel B: 1-phase TS-I composition width vs T across TEMPS_FINE (all 4 fully exp-anchored)
     sys_specs = [
-        ("CH3CF3", "CO2", anchors_273["CH3CF3"]["delta_f_kj"], df_co2, 200.0, "#e15759", "o", "CH3CF3 + CO2 (200 bar, exp-anchored)"),
-        ("CH3CF3", "C2H6", anchors_273["CH3CF3"]["delta_f_kj"], df_c2h6, 200.0, "#f28e2b", "s", "CH3CF3 + C2H6 (200 bar, exp-anchored)"),
-        ("CF3Cl", "C2H6", anchors_273["CF3Cl"]["delta_f_kj"], df_c2h6, 500.0, "#4e79a7", "^", "CF3Cl + C2H6 (500 bar, exp-anchored)"),
-        ("cC3H6", "CO2", -6.0, df_co2, 100.0, "#59a14f", "D", "c-C3H6 + CO2 (100 bar, df=-6.0)"),
+        ("CH3CF3", "CO2", float(anchors_273["CH3CF3"]["delta_f_kj"]), df_co2, 200.0, "#e15759", "o", "CH3CF3 + CO2 (200 bar, exp-anchored)"),
+        ("CH3CF3", "C2H6", float(anchors_273["CH3CF3"]["delta_f_kj"]), df_c2h6, 200.0, "#f28e2b", "s", "CH3CF3 + C2H6 (200 bar, exp-anchored)"),
+        ("CF3Cl", "C2H6", float(anchors_273["CF3Cl"]["delta_f_kj"]), df_c2h6, 500.0, "#4e79a7", "^", "CF3Cl + C2H6 (500 bar, exp-anchored)"),
+        ("cC3H6", "CO2", float(anchors_273["cC3H6"]["delta_f_kj"]), df_co2, 50.0, "#59a14f", "D", "c-C3H6 + CO2 (50 bar, exp-anchored)"),
     ]
     fine_widths: dict[str, list[float]] = {}
     for agent, partner, dfa, dfp, P_ref, col, mk, lbl in sys_specs:
@@ -558,31 +587,26 @@ def main() -> None:
     ax2.set_xlabel("Temperature $T$ [K]", fontsize=10.5)
     ax2.set_ylabel("1-phase TS-I composition width [mol%]", fontsize=10.5)
     ax2.set_title("B. Single-Phase Binary TS-I Width Across 255–285 K", fontsize=11)
+    ax2.set_ylim(-3.0, 105.0)
     ax2.grid(True, alpha=0.3)
-    ax2.legend(fontsize=8.0, loc="best")
+    ax2.legend(fontsize=7.9, loc="upper right", framealpha=0.92)
 
     fig2.tight_layout()
-    fig2.savefig(OUT_SUMMARY_PNG, dpi=180)
+    fig2.savefig(out_png, dpi=180)
     plt.close(fig2)
-    print(f"Saved -> {OUT_SUMMARY_PNG}")
-
-    OUT_JSON.write_text(
-        json.dumps(
-            {
-                "temps_main_K": list(TEMPS_MAIN),
-                "temps_fine_K": list(TEMPS_FINE),
-                "anchors_273K": anchors_273,
-                "molecules": results,
-                "pure_by_T": pure_by_t,
-                "binary_by_T": binary_summary,
-                "fine_1ph_ts1_width_pct": fine_widths,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    print(f"Saved -> {OUT_JSON} (total elapsed {time.perf_counter() - t_start:.1f}s)")
+    print(f"Saved -> {out_png}")
+    return fine_widths
 
 
 if __name__ == "__main__":
-    main()
+    if "--replot-only" in sys.argv:
+        for e in build_low_tc_library():
+            EOS_GUESTS[e.code] = e.to_eos_guest()
+        saved = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        saved["fine_1ph_ts1_width_pct"] = render_summary_figure(
+            saved["molecules"], saved["anchors_273K"], OUT_SUMMARY_PNG
+        )
+        OUT_JSON.write_text(json.dumps(saved, indent=2), encoding="utf-8")
+        print(f"Updated -> {OUT_JSON}")
+    else:
+        main()

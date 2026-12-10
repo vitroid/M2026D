@@ -1544,14 +1544,14 @@
     },
     "CH3CF3": {
       "primary_cage": "CS2_16",
-      "df_required_kj": -5.304831994351002,
+      "df_required_kj": -8.907548199135565,
       "guest_induction_kj": -0.011568658950532891,
       "host_reaction_field_kj": -0.9945608540940752,
       "combining_rule_geom_kj": 0.15584159608773973,
       "dipole_correction_kj": -0.10529486010986489,
       "cage_expansion_1pct_kj": 0.5424947850813595,
       "sum_physical_kj": -0.4130879919853738,
-      "residual_kj": -4.891744002365628
+      "residual_kj": -8.49446020715019
     },
     "CF3Cl": {
       "primary_cage": "CS2_16",
@@ -1589,7 +1589,7 @@
   },
   "gaff_binary_verification": {
     "CH3CF3_CO2": {
-      "df_agent": -2.7986501379729924,
+      "df_agent": -6.401366341343744,
       "df_partner": -3.892282373806723,
       "isobars": {
         "50bar": {
@@ -1600,7 +1600,89 @@
           "ts1_width_pct": 0.0,
           "transitions": [
             [
-              0.5577889447236181,
+              0.2814070351758794,
+              "CS1",
+              "CS2"
+            ]
+          ]
+        },
+        "100bar": {
+          "seq": [
+            "CS1",
+            "CS2"
+          ],
+          "ts1_width_pct": 0.0,
+          "transitions": [
+            [
+              0.2864321608040201,
+              "CS1",
+              "CS2"
+            ]
+          ]
+        },
+        "200bar": {
+          "seq": [
+            "CS1",
+            "CS2"
+          ],
+          "ts1_width_pct": 0.0,
+          "transitions": [
+            [
+              0.2914572864321608,
+              "CS1",
+              "CS2"
+            ]
+          ]
+        },
+        "500bar": {
+          "seq": [
+            "CS1",
+            "CS2"
+          ],
+          "ts1_width_pct": 0.0,
+          "transitions": [
+            [
+              0.2864321608040201,
+              "CS1",
+              "CS2"
+            ]
+          ]
+        },
+        "1000bar": {
+          "seq": [
+            "CS1",
+            "TS1",
+            "CS2"
+          ],
+          "ts1_width_pct": 1.0050251256281395,
+          "transitions": [
+            [
+              0.23115577889447236,
+              "CS1",
+              "TS1"
+            ],
+            [
+              0.24623115577889448,
+              "TS1",
+              "CS2"
+            ]
+          ]
+        }
+      }
+    },
+    "CH3CF3_C2H6": {
+      "df_agent": -6.401366341343744,
+      "df_partner": -2.268047670377787,
+      "isobars": {
+        "50bar": {
+          "seq": [
+            "CS1",
+            "CS2"
+          ],
+          "ts1_width_pct": 0.0,
+          "transitions": [
+            [
+              0.5376884422110553,
               "CS1",
               "CS2"
             ]
@@ -1628,7 +1710,7 @@
           "ts1_width_pct": 0.0,
           "transitions": [
             [
-              0.5728643216080402,
+              0.6080402010050251,
               "CS1",
               "CS2"
             ]
@@ -1642,7 +1724,7 @@
           "ts1_width_pct": 0.0,
           "transitions": [
             [
-              0.5879396984924623,
+              0.7185929648241206,
               "CS1",
               "CS2"
             ]
@@ -1651,96 +1733,20 @@
         "1000bar": {
           "seq": [
             "CS1",
-            "CS2",
-            "Water"
+            "TS1",
+            "CS2"
           ],
-          "ts1_width_pct": 0.0,
+          "ts1_width_pct": 14.572864321608037,
           "transitions": [
             [
-              0.5728643216080402,
+              0.7688442211055276,
               "CS1",
-              "CS2"
+              "TS1"
             ],
             [
-              0.9698492462311558,
-              "CS2",
-              "Water"
-            ]
-          ]
-        }
-      }
-    },
-    "CH3CF3_C2H6": {
-      "df_agent": -2.7986501379729924,
-      "df_partner": -2.268047670377787,
-      "isobars": {
-        "50bar": {
-          "seq": [
-            "CS1",
-            "CS2"
-          ],
-          "ts1_width_pct": 0.0,
-          "transitions": [
-            [
-              0.7336683417085427,
-              "CS1",
+              0.9195979899497487,
+              "TS1",
               "CS2"
-            ]
-          ]
-        },
-        "100bar": {
-          "seq": [
-            "CS1",
-            "CS2"
-          ],
-          "ts1_width_pct": 0.0,
-          "transitions": [
-            [
-              0.7537688442211056,
-              "CS1",
-              "CS2"
-            ]
-          ]
-        },
-        "200bar": {
-          "seq": [
-            "CS1",
-            "CS2"
-          ],
-          "ts1_width_pct": 0.0,
-          "transitions": [
-            [
-              0.7788944723618091,
-              "CS1",
-              "CS2"
-            ]
-          ]
-        },
-        "500bar": {
-          "seq": [
-            "CS1",
-            "CS2"
-          ],
-          "ts1_width_pct": 0.0,
-          "transitions": [
-            [
-              0.8442211055276382,
-              "CS1",
-              "CS2"
-            ]
-          ]
-        },
-        "1000bar": {
-          "seq": [
-            "CS1",
-            "Water"
-          ],
-          "ts1_width_pct": 0.0,
-          "transitions": [
-            [
-              0.9045226130653267,
-              "CS1",
-              "Water"
             ]
           ]
         }

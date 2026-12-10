@@ -1,0 +1,488 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[
+  hidelinks,
+  pdftitle={Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates},
+  pdfauthor={Masakazu Matsumoto}
+]{hyperref}
+
+\graphicspath{{../results/}}
+
+\title{Design Rules for Real Low-Reactivity Guest Molecules Forming\\
+Tetragonal Structure I (TS-I) Clathrate Hydrates}
+
+\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}; ORCID: \texttt{0000-0002-6799-6813}}\\
+\small Research Institute for Interdisciplinary Science, Okayama University,\\
+\small 3-1-1 Tsushima-naka, Kita-ku, Okayama 700-8530, Japan}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We systematically screened 46 real, low-reactivity guest molecules to identify candidates capable of forming tetragonal structure I (TS-I) clathrate hydrates and inducing multistep structural phase transitions among cubic structure I (CS-I), TS-I, and cubic structure II (CS-II) in binary mixtures. By integrating full-atomistic configurational free-energy integration, explicit resolution of all nine crystallographically inequivalent cages, and real-fluid vapor--liquid equilibrium (VLE) calculations, we establish three independent design criteria required for single-phase multistep transitions: (i) steric selectivity balanced across 14-, 15-, and 16-hedra, (ii) selective stabilization within the slightly expanded Wyckoff \texttt{8j} 14-hedron of TS-I, and (iii) a low critical temperature ($T_c \lesssim 375\text{--}400\,\mathrm{K}$) that avoids VLE arrest. Explicit Wyckoff splitting dramatically widens the intrinsic TS-I stability window of fluorinated candidates while completely eliminating the spurious TS-I window of propane. Real-fluid phase diagrams calibrated solely to pure-component experimental dissociation pressures predict broad single-phase TS-I domains in mixtures of $\mathrm{CH_3CF_3}$ with $\mathrm{CO_2}$ or $\mathrm{C_2H_6}$ across $260\text{--}280\,\mathrm{K}$ and $2\text{--}50\,\mathrm{MPa}$. Together with multi-force-field verification and validation against high-pressure experiments on pure $\mathrm{CH_2FCF_3}$, these results provide concrete experimental protocols for \textit{in situ} high-pressure powder X-ray diffraction verification.
+\end{abstract}
+
+%====================================================================
+\section{Introduction}
+%====================================================================
+
+Clathrate hydrates (gas hydrates) are crystalline inclusion compounds in which guest molecules are enclathrated inside polyhedral cages formed by hydrogen-bonded water frameworks~\cite{sloan2008}. Single-component hydrates of small molecules such as methane and carbon dioxide typically crystallize in cubic structure I (CS-I, space group $Pm\bar{3}n$, 46 water molecules per unit cell; also denoted sI in the literature), whereas slightly larger guests such as propane and carbon tetrachloride form cubic structure II (CS-II, space group $Fd\bar{3}m$, 136 water molecules per unit cell; also denoted sII). The vast majority of naturally occurring and laboratory gas hydrates belong to these two cubic polymorphs. In contrast, tetragonal structure I (TS-I, space group $P4_2/mnm$, 172 water molecules per unit cell) is an exceptionally rare polymorph dual to the Frank--Kasper $\sigma$ phase. For neutral guest molecules, single-crystal confirmation of TS-I has long been limited to bromine ($\mathrm{Br_2}$) hydrate~\cite{allen1963,udachin1997}. Note that the non-cubic structure reported for dimethyl ether hydrate~\cite{udachin2001} is Structure T, which lacks $5^{12}$ cages and is crystallographically distinct from TS-I.
+
+To understand polymorph selection in clathrate hydrates, Matsumoto and Tanaka~\cite{matsumoto2011} performed a chemical-potential analysis based on the van der Waals--Platteeuw (vdWP) statistical thermodynamic theory~\cite{vdwp1959} and established the thermodynamic conditions under which $\mathrm{Br_2}$ hydrate selects TS-I over CS-I and CS-II. Subsequently, Matsumoto and Tanaka~\cite{matsumoto2022} extended this framework to binary mixed-gas hydrates, showing that mixing $\mathrm{CH_4}$ or $\mathrm{CO_2}$ with a hypothetical guest $Q$ having balanced cage free energies in the 14-hedron ($5^{12}6^2$) and 15-hedron ($5^{12}6^3$) induces multistep structural transitions $\mathrm{CS\text{-}I} \leftrightarrow \mathrm{TS\text{-}I} \leftrightarrow \mathrm{CS\text{-}II}$ as composition or pressure varies. They termed a hypothetical guest capable of converting the crystal structure of a host hydrate even at trace concentration a \emph{Phase Change Agent}.
+
+Identifying real, low-reactivity molecules that form TS-I and constructing experimentally testable phase diagrams, however, left three critical challenges unresolved:
+\begin{enumerate}
+  \item \textbf{Neglect of crystallographic cage-geometry differences across polymorphs}: Previous theoretical studies~\cite{matsumoto2011,matsumoto2022} assumed idealized spherical guests and treated the 14-hedra of CS-I and TS-I as identical. In TS-I ($P4_2/mnm$), however, the 16 tetrakaidecahedra per unit cell are not all equivalent; they split into two distinct eightfold Wyckoff sites (\texttt{8i} and \texttt{8j}). The thermodynamic impact of this subtle geometric splitting on real nonspherical molecules had not been quantified.
+  \item \textbf{Real-fluid vapor--liquid equilibrium (VLE) constraints}: Because the ideal-gas approximation was used previously~\cite{matsumoto2022}, guest chemical potentials increased without bound upon pressurization. Real molecules that liquefy near ambient temperature undergo phase separation at their saturation vapor pressure $P_{\mathrm{sat}}$; above $P_{\mathrm{sat}}$, the guest chemical potential increases only weakly via the liquid Poynting term proportional to the liquid molar volume. In binary mixtures, two-phase VLE coexistence pins the chemical potentials of both components along tie lines. Whether TS-I regions predicted under ideal-gas assumptions survive in real fluids was therefore an open question.
+  \item \textbf{Lack of systematic screening for low-reactivity real guests}: Bromine hydrate has been investigated extensively via polarizable molecular dynamics (MD) simulations~\cite{schofield2009}, coarse-grained direct-coexistence MD~\cite{nguyen2013}, and density functional theory (DFT) and MD analyses of halogen bonding~\cite{udachin2013,dureckova2016,dureckova2017}. Yet $\mathrm{Br_2}$ is highly reactive, corrosive, and exhibits a very low vapor pressure ($8.05\,\mathrm{kPa}$ at $273.15\,\mathrm{K}$). Whether safer, low-reactivity halocarbons or hydrofluorocarbons (HFCs) can stabilize TS-I and drive multistep structural transitions under real-fluid conditions had not been systematically explored.
+\end{enumerate}
+
+Experimental studies of HFC hydrates have focused predominantly on low-pressure regimes ($P \lesssim 5\text{--}10\,\mathrm{MPa}$, where CS-II forms) aimed at cold-energy storage and $\mathrm{CO_2}$ capture~\cite{hashimoto2010}. A notable exception is Katsuta et al.~\cite{katsuta2013}, who pressurized pure HFC-134a ($\mathrm{CH_2FCF_3}$) hydrate up to $293\,\mathrm{MPa}$ and observed a high-pressure structural phase transition at $65 \pm 1\,\mathrm{MPa}$ ($282.2\,\mathrm{K}$). By contrast, high-pressure behavior above $10\,\mathrm{MPa}$ for HFC-143a ($\mathrm{CH_3CF_3}$) and the chlorofluorocarbon (CFC) CFC-13 ($\mathrm{CF_3Cl}$), as well as their high-pressure binary phase diagrams with $\mathrm{CO_2}$ or $\mathrm{C_2H_6}$, remain largely unexplored.
+
+The objective of this work is to combine full-atomistic cage configurational free-energy integration, exact separation of all nine crystallographically inequivalent cage types, and rigorous Peng--Robinson equation-of-state (PR-EOS) binary VLE calculations to establish quantitative design rules for real, low-reactivity TS-I-forming guests. Through robustness checks against force-field models and lattice expansion, together with zero-fitting validation against the pure HFC-134a high-pressure experiment, we propose concrete thermodynamic conditions for \textit{in situ} high-pressure powder X-ray diffraction (PXRD) verification.
+
+%====================================================================
+\section{Theory and Computational Methods}
+%====================================================================
+
+\subsection{Full Nine-Cage Crystallographically Resolved vdWP Theory}
+
+We consider four competing clathrate hydrate polymorphs, $S \in \{\mathrm{CS\text{-}I}, \mathrm{CS\text{-}II}, \mathrm{TS\text{-}I}, \mathrm{HS\text{-}I}\}$, where HS-I denotes hexagonal structure I (80 water molecules per unit cell). Without lumping cages of the same face count across different polymorphs or Wyckoff sites, we explicitly distinguish all nine crystallographically inequivalent cages $c$ and their cage-to-water stoichiometric ratios $\alpha_c^S$:
+\begin{itemize}
+  \item \textbf{CS-I} ($Pm\bar{3}n$, 46 $\mathrm{H_2O}$): dodecahedron \texttt{CS-I(12)} ($5^{12}$, $\alpha = 2/46$) and tetrakaidecahedron \texttt{CS-I(14)} ($5^{12}6^2$, $\alpha = 6/46$).
+  \item \textbf{CS-II} ($Fd\bar{3}m$, 136 $\mathrm{H_2O}$): dodecahedron \texttt{CS-II(12)} ($5^{12}$, $\alpha = 16/136$) and hexakaidecahedron \texttt{CS-II(16)} ($5^{12}6^4$, $\alpha = 8/136$).
+  \item \textbf{TS-I} ($P4_2/mnm$, 172 $\mathrm{H_2O}$): two distinct dodecahedra, \texttt{TS-I(12a)} ($5^{12}$, $\alpha = 8/172$) and \texttt{TS-I(12b)} ($5^{12}$, $\alpha = 2/172$); two distinct tetrakaidecahedra, \texttt{TS-I(14i)} ($5^{12}6^2$, Wyckoff \texttt{8i}, $\alpha = 8/172$) and \texttt{TS-I(14j)} ($5^{12}6^2$, Wyckoff \texttt{8j}, $\alpha = 8/172$); and the pentakaidecahedron \texttt{TS-I(15)} ($5^{12}6^3$, $\alpha = 4/172$).
+  \item \textbf{HS-I} (competing check phase, 80 $\mathrm{H_2O}$): $5^{12}$ ($\alpha = 6/80$), $5^{12}6^2$ ($\alpha = 4/80$), and $5^{12}6^3$ ($\alpha = 4/80$). HS-I never became the most stable polymorph under any condition explored in this study.
+\end{itemize}
+
+In single-occupancy vdWP statistical thermodynamic theory~\cite{vdwp1959}, at absolute temperature $T$ and guest chemical-potential vector $\boldsymbol{\mu} = (\mu_1, \dots, \mu_K)$ for a $K$-component fluid mixture, the guest-induced change in the water chemical potential of polymorph $S$ is
+\begin{equation}
+  \Delta\mu_{\mathrm{guest}}^S(T, \boldsymbol{\mu}) = -RT \sum_{c \in S} \alpha_c^S \ln\!\left[ 1 + \sum_{k=1}^{K} \exp\!\left( \frac{\mu_k - f_{k,c}(T)}{RT} \right) \right] ,
+  \label{eq:vdwp_wyckoff}
+\end{equation}
+where $R$ is the gas constant, $k \in \{1, \dots, K\}$ indexes the guest species, $\mu_k$ is the configurational chemical potential of species $k$, the sum runs over all crystallographically inequivalent cages $c \in S$, and $f_{k,c}(T)$ is the single-guest configurational free energy of species $k$ in cage $c$.
+
+Including the molar-volume contribution of the empty hydrate lattice at total pressure $P$, the total chemical potential per mole of water in polymorph $S$ is
+\begin{equation}
+  \mu_w^S(T, P, \boldsymbol{\mu}) = \mu_e^S(P_0) + V_m^S (P - P_0) + \Delta\mu_{\mathrm{guest}}^S(T, \boldsymbol{\mu}) ,
+  \label{eq:mu_w_total}
+\end{equation}
+where $P_0 = 5.0\,\mathrm{MPa}$ is the reference pressure, $\mu_e^S(P_0)$ is the empty-lattice water chemical potential at $P_0$ ($273\,\mathrm{K}$), and $V_m^S$ is the molar volume of the empty host framework per mole of water. We adopt the TIP4P/Ice~\cite{abascal2005} empty-lattice values reported previously~\cite{matsumoto2022}: $\mu_e^{\mathrm{CS\text{-}I}} = -59.8415$, $\mu_e^{\mathrm{CS\text{-}II}} = -59.9226$, $\mu_e^{\mathrm{TS\text{-}I}} = -59.7754$, and $\mu_e^{\mathrm{HS\text{-}I}} = -59.6085\,\mathrm{kJ/mol}$, with $V_m^{\mathrm{CS\text{-}I}} = 22.723$, $V_m^{\mathrm{CS\text{-}II}} = 23.040$, $V_m^{\mathrm{TS\text{-}I}} = 22.789$, and $V_m^{\mathrm{HS\text{-}I}} = 22.827\,\mathrm{cm^3/mol}$.
+
+To determine hydrate formation and dissociation boundaries, the reference chemical potential of the pure water phase (ice $\mathrm{I}_h$ or liquid water $L$), $\mu_w^{\mathrm{ref}}(T, P)$, is defined following the Parrish--Prausnitz and Holder formulation~\cite{parrish1972,holder1980}:
+\begin{equation}
+  \mu_w^{\mathrm{ref}}(T, P) = \mu_e^{\mathrm{CS\text{-}I}}(P) - \max\!\left[\Delta\mu_w^{\beta_{\mathrm{CS\text{-}I}} - L}(T, P),\; \Delta\mu_w^{\beta_{\mathrm{CS\text{-}I}} - \mathrm{ice}}(T, P)\right] ,
+  \label{eq:mu_w_ref}
+\end{equation}
+where $\mu_e^{\mathrm{CS\text{-}I}}(P) = \mu_e^{\mathrm{CS\text{-}I}}(P_0) + V_m^{\mathrm{CS\text{-}I}}(P - P_0)$ is the empty CS-I chemical potential at pressure $P$, and $\Delta\mu_w^{\beta_{\mathrm{CS\text{-}I}} - L}(T, P)$ and $\Delta\mu_w^{\beta_{\mathrm{CS\text{-}I}} - \mathrm{ice}}(T, P)$ denote the chemical-potential differences between the empty CS-I framework ($\beta_{\mathrm{CS\text{-}I}}$) and liquid water ($L$) or ice $\mathrm{I}_h$ ($\mathrm{ice}$), respectively. Equation~\eqref{eq:mu_w_ref} automatically switches between ice $\mathrm{I}_h$ and liquid water along the pressure-dependent melting line while preserving the exact molar-volume differences between each hydrate polymorph and pure water or ice in $\mu_w^S - \mu_w^{\mathrm{ref}}$. Empty-lattice chemical-potential differences $\mu_e^S - \mu_e^{\mathrm{CS\text{-}I}}$ were treated as constant over $260\text{--}285\,\mathrm{K}$ because vibrational entropy differences among tetrahedral hydrogen-bond networks are small. At each $(T, P, \mathbf{y})$ state point, the polymorph minimizing $\mu_w^S$ is stable if $\min_S \mu_w^S < \mu_w^{\mathrm{ref}}$; otherwise pure liquid water or ice is stable.
+
+\subsection{Atomistic Cage Configurational Free-Energy Integration}
+
+Host water molecules were modeled with the rigid four-site TIP4P/Ice potential~\cite{abascal2005}, widely used for reproducing ice and clathrate hydrate phase equilibria. Proton-disordered empty host lattices obeying the Bernal--Fowler ice rules were generated using GenIce~\cite{matsumoto2018}. For each of the nine crystallographically inequivalent cage types, $M = 4$ independent proton-disordered cage environments were prepared, and six-dimensional configurational integrals over the three translational and three rotational degrees of freedom of rigid polyatomic guests were evaluated to obtain the proton-disordered ensemble-averaged configurational free energy $f_{k,c}^{\mathrm{cfg}}(T)$.
+
+We precomputed temperature-independent configurational density-of-states histograms, enabling rapid and accurate temperature reweighting of $f_{k,c}^{\mathrm{cfg}}(T)$ at arbitrary $T$ (implemented in the Python library \texttt{vdwp}). Statistical standard errors in the primary occupied cages lie in the range $0.01\text{--}0.25\,\mathrm{kJ/mol}$. Full details of the three-dimensional host potential-field decomposition and numerical integration algorithm are described in a separate methodological study~\cite{matsumoto2026c}.
+
+\subsection{Real-Fluid Equation of State, Binary VLE, and Experimental Dissociation-Pressure Calibration}
+
+The configurational chemical potential $\mu_k$ of component $k$ in gas, liquid, or supercritical real fluids was obtained from the component fugacity $\hat{f}_k(T, P, \mathbf{y})$ given by the PR-EOS~\cite{peng1976}:
+\begin{equation}
+  \mu_k(T, P, \mathbf{y}) = -RT \ln\!\left( \frac{k_{\mathrm{B}} T}{\hat{f}_k(T, P, \mathbf{y})} \right) ,
+  \label{eq:mu_pr}
+\end{equation}
+where $k_{\mathrm{B}}$ is the Boltzmann constant and $\mathbf{y} = (y_1, \dots, y_K)$ is the fluid mole-fraction composition (represented by the additive guest mole fraction $y$ in binary mixtures). Standard National Institute of Standards and Technology (NIST) values were used for critical temperatures $T_c$, critical pressures $P_c$, and acentric factors $\omega$, with binary interaction parameters set to the standard value $k_{ij} = 0$. For binary mixtures, the lower convex hull (Maxwell common tangent) of the molar Gibbs energy across $y \in [0, 1]$ was constructed to eliminate unstable and metastable branches strictly, yielding the exact VLE two-phase coexistence dome and the pinned chemical potentials $\mu_k^{\mathrm{VLE}}$ along equilibrium tie lines.
+
+Configurational free energies $f_{k,c}^{\mathrm{cfg}}(T)$ computed on rigid TIP4P/Ice lattices with nonpolarizable pair potentials carry a systematic uniform offset $\delta f_k$ arising from cross-species dispersion combining rules and the empty-lattice reference. We therefore apply a cage-independent shift $\delta f_k$ for each guest species $k$:
+\begin{equation}
+  f_{k,c}(T) = f_{k,c}^{\mathrm{cfg}}(T) + \delta f_k .
+  \label{eq:df_shift}
+\end{equation}
+Because $\delta f_k$ is uniform across all cages $c$, every intracompound cage free-energy difference $f_{k,c} - f_{k,c'}$ is strictly invariant. To avoid arbitrary fitting parameters, $\delta f_k$ was uniquely determined by numerical root-finding so that each pure component reproduces its experimental dissociation pressure $P_{\mathrm{diss}}^{\mathrm{exp}}(273.15\,\mathrm{K})$ or its upper quadruple point $Q_2$ (hydrate--liquid water--liquid guest--vapor four-phase coexistence). The sensitivity and physical origin of $\delta f_k$ are examined in Sections~3.4 and 3.7.
+
+\subsection{Screened Molecular Library and Force-Field Validation Suite}
+
+In the primary screening, we evaluated 31 C1 and C2 halomethanes, haloethanes, fluoroalkenes, and reference control molecules spanning the CS-I/CS-II boundary size regime (maximum molecular length $\sim 5.3\text{--}6.2\,\text{\AA}$) using the standard all-atom OPLS-AA force field~\cite{jorgensen1996,watkins2001} with Lorentz--Berthelot combining rules. In the secondary screening, guided by the VLE constraint established below, we evaluated 25 low-critical-temperature molecules ($T_c \le 400\,\mathrm{K}$), comprising HFCs, hydrofluoroolefins (HFOs), fluorinated ethers, cyclic hydrocarbons, and inorganic fluorides. Removing overlaps yields 46 unique screened molecules in total.
+
+For the $\mathrm{Br_2}$ reference, in addition to a two-site Lennard-Jones (LJ) model (bond length $2.283\,\text{\AA}$), we evaluated the $\mathrm{O}\cdots\mathrm{Br}$ exponential Buckingham potential combined with a five-site static $\sigma$-hole charge model parameterized by Dureckova et al.~\cite{dureckova2016}. Because the Buckingham potential cannot be decomposed directly onto a 3D LJ grid, six-dimensional configurational integrals were evaluated by direct guest--water pairwise summation on the same rigid TIP4P/Ice empty lattices.
+
+Six partner gases were considered for binary mixtures: $\mathrm{CO_2}$ (EPM2 model~\cite{harris1995}), $\mathrm{C_2H_6}$ (TraPPE-UA~\cite{martin1998}), $\mathrm{CH_4}$, $\mathrm{Xe}$, $\mathrm{Ar}$, and $\mathrm{N_2}$. Furthermore, to test robustness against force fields and host-lattice flexibility, we evaluated 30 models in total across the leading candidates ($\mathrm{CH_3CF_3}$, $\mathrm{CF_3Cl}$, $\mathrm{c\text{-}C_3H_6}$), the propane negative control ($\mathrm{C_3H_8}$), and partners ($\mathrm{CO_2}$, $\mathrm{C_2H_6}$), spanning GAFF~\cite{wang2004}, TraPPE-UA~\cite{martin1998}, uncharged LJ-only ($q = 0$) models, geometric combining rules, charges scaled to experimental gas-phase dipoles, a chlorine $\sigma$-hole virtual-site model for $\mathrm{CF_3Cl}$, and isotropic lattice expansions ($+1.0\%$ and $+1.5\%$).
+
+%====================================================================
+\section{Results and Discussion}
+%====================================================================
+
+\subsection{Real-Molecule Screening and Wyckoff \texttt{8i}/\texttt{8j} Splitting in TS-I}
+
+We first validated our full-atomistic configurational integration against the 31 primary-screening molecules~\cite{stackelberg1954,davidson1973,kubota1984,sloan2008,hashimoto2010} (the complete comparison table for all 31 molecules is provided in Appendix~A, Table~\ref{tab:wave1_validation}). Across all 22 molecules whose pure hydrates adopt a single experimentally established cubic structure (CS-I or CS-II), the predicted lowest-free-energy polymorph at dissociation matched experiment with 100\% accuracy (22/22). For the three borderline molecules reported to form both CS-I and CS-II ($\mathrm{CH_2\!=\!CHCl}$, $\mathrm{C_2H_5F}$, and $\mathrm{CH_3CHF_2}$), the prediction also matched one of the two reported phases.
+
+Next, we analyzed the crystallographic geometry of the 16 tetrakaidecahedra ($5^{12}6^2$) in the TS-I ($P4_2/mnm$) unit cell. Comparing the cage-center-to-oxygen distance distributions—specifically the lower quartile $q_{25}$, which governs steric repulsion, alongside $r_{\min}$ and $r_{\max}$—against \texttt{CS-I(14)} ($q_{25} = 4.065\,\text{\AA}$) reveals a pronounced site splitting:
+\begin{itemize}
+  \item \texttt{TS-I(14i)} (Wyckoff \texttt{8i}): slightly narrower around the equator ($r_{\min} = 3.933\,\text{\AA}$, $q_{25} = 4.023\,\text{\AA}$) and elongated along the major axis ($r_{\max} = 4.767\,\text{\AA}$).
+  \item \texttt{TS-I(14j)} (Wyckoff \texttt{8j}): wider lower-quartile wall radius $q_{25} = 4.127\,\text{\AA}$ ($r_{\max} = 4.720\,\text{\AA}$), expanded by $+0.062\,\text{\AA}$ relative to \texttt{CS-I(14)}.
+\end{itemize}
+
+To quantify the thermodynamic impact of this geometric splitting, we define the intrinsic TS-I stability window width $W$ as the span of pure-guest chemical potential $\mu$ over which $\mu_w^{\mathrm{TS\text{-}I}}$ lies strictly below both $\mu_w^{\mathrm{CS\text{-}I}}$ and $\mu_w^{\mathrm{CS\text{-}II}}$. We denote the isotropic approximation (assigning \texttt{CS-I(14)} to all 14-hedra) as $W_{\mathrm{iso}}$ and the exact Wyckoff-resolved window as $W_{\mathrm{wyk}}$. We also define the Wyckoff splitting energies $\Delta(8i) = f_{14}(\text{8i}) - f_{14}(\mathrm{CS\text{-}I})$ and $\Delta(8j) = f_{14}(\text{8j}) - f_{14}(\mathrm{CS\text{-}I})$. Table~\ref{tab:wave2_wyckoff} and Fig.~\ref{fig:low_tc_map} summarize the leading low-$T_c$ candidates and the propane negative control.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Cage configurational free-energy differences at $273.15\,\mathrm{K}$ ($f_{14}, f_{15}, f_{16}$ refer to \texttt{CS-I(14)}, \texttt{TS-I(15)}, and \texttt{CS-II(16)}), Wyckoff \texttt{8i}/\texttt{8j} splittings, and intrinsic TS-I stability window widths (energies in $\mathrm{kJ/mol}$; $T_c$ in $\mathrm{K}$) for leading low-$T_c$ candidates and the propane negative control.}
+  \label{tab:wave2_wyckoff}
+  \small
+  \begin{tabular}{lrrrrrrrl}
+    \toprule
+    Molecule (Refrigerant) & $T_c$ & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & $\Delta(8i)$ & $\Delta(8j)$ & $W_{\mathrm{iso}}$ & $W_{\mathrm{wyk}}$ & Exp.\ pure phase \\
+    \midrule
+    $\mathrm{CH_3CF_3}$ (HFC-143a)   & 345.9 & 11.01 & 3.68 & $+0.58$ & $-2.45$ & 0.19 & \textbf{7.93} & CS-II \\
+    $\mathrm{CF_3Cl}$ (CFC-13)       & 302.0 & 11.91 & 3.97 & $+0.53$ & $-2.73$ & 0.78 & \textbf{9.80} & CS-II \\
+    $\mathrm{CHF_2CHF_2}$ (HFC-134)  & 391.7 & 13.73 & 4.32 & $+0.67$ & $-2.46$ & 2.35 & \textbf{9.72} & CS-II \\
+    $\mathrm{CH_2FCF_3}$ (HFC-134a)  & 374.2 & 12.46 & 4.50 & $+0.93$ & $-2.19$ & 0.90 & \textbf{6.01} & CS-II (HP trans.) \\
+    $\mathrm{CF_3Br}$ (Halon-1301)   & 340.1 & 17.29 & 6.07 & $+0.67$ & $-6.05$ & 4.07 & \textbf{9.83} & CS-II \\
+    $\mathrm{c\text{-}C_3H_6}$       & 398.3 & 10.67 & 1.90 & $+0.25$ & $-0.20$ & 1.64 & 1.46 & CS-II / CS-I \\
+    $\mathrm{CHF_2Cl}$ (HCFC-22)     & 369.3 &  7.26 & 1.99 & $-0.12$ & $-0.69$ & 0.00 & 1.35 & CS-I \\
+    $\mathrm{CH_3CHF_2}$ (HFC-152a)  & 386.4 &  7.82 & 1.82 & $-0.08$ & $-0.97$ & 0.00 & 3.25 & CS-I / CS-II \\
+    \midrule
+    $\mathrm{C_3H_8}$ (neg.\ control) & 369.9 & 15.52 & 6.96 & $+0.24$ & $+0.99$ & 1.45 & \textbf{0.00} & CS-II only \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{low_tc_phase_agent_map.png}
+  \caption{Three-axis design map for the 25 low-$T_c$ molecules. Left (A): mean TS-I 14-hedron minus 15-hedron free energy $\bar{f}_{14}^{\mathrm{TS1}}-f_{15}$ versus $f_{15}-f_{16}$, colored by $T_c$ with marker size proportional to $W_{\mathrm{wyk}}$. Right (B): Wyckoff \texttt{8i}/\texttt{8j} stabilization diagram (net TS-I stabilization occurs below the red dotted line $\Delta f_{14}(8i)+\Delta f_{14}(8j)=0$).}
+  \label{fig:low_tc_map}
+\end{figure}
+
+The $+0.062\,\text{\AA}$ expansion of the \texttt{8j} site produces a dramatic thermodynamic amplification. For bulky tetrahedral halomethanes and fluorinated ethanes ($\mathrm{CH_3CF_3}$, $\mathrm{CF_3Cl}$, $\mathrm{CHF_2CHF_2}$, $\mathrm{CH_2FCF_3}$, and $\mathrm{CF_3Br}$), \texttt{TS-I(14j)} is stabilized by $2.2\text{--}6.1\,\mathrm{kJ/mol}$ relative to \texttt{CS-I(14)}, expanding the intrinsic TS-I window from $W_{\mathrm{iso}} = 0.2\text{--}2.4\,\mathrm{kJ/mol}$ to $W_{\mathrm{wyk}} = 6.0\text{--}9.8\,\mathrm{kJ/mol}$.
+
+Conversely, propane ($\mathrm{C_3H_8}$) provides a decisive negative control. Under the isotropic approximation, propane exhibits a spurious TS-I window ($W_{\mathrm{iso}} = 1.45\,\mathrm{kJ/mol}$). Upon explicitly resolving Wyckoff \texttt{8i}/\texttt{8j}, however, shape mismatch of the bent alkane chain destabilizes both sites ($\Delta(8i) = +0.24\,\mathrm{kJ/mol}$, $\Delta(8j) = +0.99\,\mathrm{kJ/mol}$), driving $W_{\mathrm{wyk}}$ strictly to $0.00$ in exact agreement with the experimental observation that propane forms CS-II exclusively. For the small partner gases ($\mathrm{CO_2}$, $\mathrm{C_2H_6}$, $\mathrm{CH_4}$, and $\mathrm{Xe}$), full nine-cage calculations confirmed that 14-hedron splittings remain within $0.10\,\mathrm{kJ/mol}$ and differences among the four 12-hedra (\texttt{CS-I(12)}, \texttt{CS-II(12)}, \texttt{TS-I(12a)}, \texttt{TS-I(12b)}) are thermodynamically negligible.
+
+\subsection{Real-Fluid VLE Constraints, Trajectories on the Generalized Phase Plane, and Three-Axis Design Rules}
+
+Under the ideal-gas approximation, high-boiling halocarbons ($\mathrm{CH_2Cl_2}$, $T_c = 510\,\mathrm{K}$; $\mathrm{C_2H_5Cl}$, $460\,\mathrm{K}$; $\mathrm{CH_3I}$, $528\,\mathrm{K}$) also appear as boundary-regime candidates (with $\mathrm{CH_2Cl_2}$ and $\mathrm{CH_3I}$ visiting TS-I when pressure is uncapped). Introducing PR-EOS and exact binary VLE fundamentally alters this picture. Table~\ref{tab:vle_comparison} compares the real-fluid chemical-potential gain $\Delta\mu$ at $273.15\,\mathrm{K}$ and the occurrence of single-phase binary TS-I across high-$T_c$ and low-$T_c$ guests. Because high-$T_c$ molecules liquefy at $P_{\mathrm{sat}} \lesssim 1\,\mathrm{bar}$, pressurizing from $1$ to $100\,\mathrm{bar}$ raises $\mu$ by only $0.42\text{--}0.67\,\mathrm{kJ/mol}$ (less than $1/15$ of the ideal-gas gain $RT\ln 100 = 10.46\,\mathrm{kJ/mol}$), and even compression to $1000\,\mathrm{bar}$ yields only $4.2\text{--}6.5\,\mathrm{kJ/mol}$ via the liquid Poynting term. In contrast, low-$T_c$ fluorinated molecules ($\mathrm{CF_3Cl}$, $\mathrm{CH_3CF_3}$, $\mathrm{CH_2FCF_3}$) gain $3.09\text{--}6.84\,\mathrm{kJ/mol}$ from $1$ to $100\,\mathrm{bar}$ and $9.56\text{--}12.87\,\mathrm{kJ/mol}$ up to $1000\,\mathrm{bar}$, becoming completely miscible single-phase fluids with $\mathrm{CO_2}$ or $\mathrm{C_2H_6}$ above $21\text{--}35\,\mathrm{bar}$.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Comparison of PR-EOS real-fluid chemical-potential gains $\Delta\mu$ (in $\mathrm{kJ/mol}$) at $273.15\,\mathrm{K}$ and single-phase binary TS-I occurrence (full nine-cage Wyckoff + PR-EOS + VLE) between high-$T_c$ and low-$T_c$ guests.}
+  \label{tab:vle_comparison}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{lrrrrc}
+    \toprule
+    Molecule & $T_c$ [K] & $P_{\mathrm{sat}}$ [bar] & $\Delta\mu(1\!\to\!100\,\mathrm{bar})$ & $\Delta\mu(1\!\to\!1000\,\mathrm{bar})$ & Real-fluid 1-phase binary TS-I \\
+    \midrule
+    Ideal gas (ref.) & --- & None & 10.46 & 15.69 & --- \\
+    \midrule
+    $\mathrm{Br_2}$       & 588.0 & 0.081 & 0.42 &  4.15 & None (all VLE-pinned) \\
+    $\mathrm{CH_3I}$      & 528.0 & 0.19  & 0.53 &  5.22 & None (vanishes) \\
+    $\mathrm{CH_2Cl_2}$   & 510.0 & 0.19  & 0.63 &  6.19 & None (vanishes) \\
+    $\mathrm{C_2H_5Cl}$   & 460.4 & 0.62  & 0.67 &  6.54 & None (vanishes) \\
+    \midrule
+    $\mathrm{CH_2FCF_3}$ (HFC-134a) & 374.2 &  2.93 & 3.09 &  9.56 & Yes (6 conditions) \\
+    $\mathrm{CH_3CF_3}$ (HFC-143a)  & 345.9 &  6.23 & 4.68 & 11.32 & Yes (31 conditions) \\
+    $\mathrm{CF_3Cl}$ (CFC-13)      & 302.0 & 19.7  & 6.84 & 12.87 & Yes (35 conditions) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+This liquefaction-induced arrest can be visualized directly by projecting our atomistic results onto the generalized structure-selectivity plane (MT2022 plane) introduced by Matsumoto and Tanaka~\cite{matsumoto2022}. Under the isotropic cage-ratio assumption, the four polymorphs satisfy the exact affine identity
+\begin{equation}
+  \Delta\mu_{\mathrm{guest}}^{\mathrm{TS\text{-}I, iso}} = \frac{23}{43}\,\Delta\mu_{\mathrm{guest}}^{\mathrm{CS\text{-}I}} + \frac{20}{43}\,\Delta\mu_{\mathrm{guest}}^{\mathrm{HS\text{-}I}} .
+  \label{eq:mt2022_affine}
+\end{equation}
+Consequently, the phase boundaries in the $(X, Y) = (\Delta\mu_{\mathrm{guest}}^{\mathrm{CS\text{-}I}} - \Delta\mu_{\mathrm{guest}}^{\mathrm{HS\text{-}I}},\, \Delta\mu_{\mathrm{guest}}^{\mathrm{CS\text{-}II}} - \Delta\mu_{\mathrm{guest}}^{\mathrm{HS\text{-}I}})$ plane are exact regardless of how cage free energies are computed. Moreover, the full nine-cage Wyckoff splitting separates cleanly as $\delta\mu_{\mathrm{wyk}} = \Delta\mu_{\mathrm{guest}}^{\mathrm{TS\text{-}I}} - \Delta\mu_{\mathrm{guest}}^{\mathrm{TS\text{-}I, iso}}$. Both the sign and magnitude of $\delta\mu_{\mathrm{wyk}}$ depend on guest identity and mixture composition: for guests with $\Delta(8i)+\Delta(8j) < 0$ such as $\mathrm{CH_3CF_3}$ and $\mathrm{CF_3Cl}$, $\delta\mu_{\mathrm{wyk}}$ reaches approximately $-0.09\,\mathrm{kJ/mol\ H_2O}$ at high occupancy—comparable to the empty-lattice gap $\mu_e^{\mathrm{TS\text{-}I}} - \mu_e^{\mathrm{CS\text{-}I}} = +0.066\,\mathrm{kJ/mol\ H_2O}$—dramatically expanding the TS-I domain toward the lower left, whereas for guests with $\Delta(8i)+\Delta(8j) > 0$ such as propane, $\delta\mu_{\mathrm{wyk}} > 0$ shrinks or eliminates the TS-I domain.
+
+Figure~\ref{fig:mt2022_vle} contrasts ideal-gas (dashed) and PR-EOS real-fluid (solid) trajectories on this generalized plane. Along pure pressurization ($P = 1 \to 1000\,\mathrm{bar}$, Fig.~\ref{fig:mt2022_vle}A), ideal-gas trajectories of high-$T_c$ $\mathrm{CH_2Cl_2}$ and $\mathrm{CH_3I}$ advance deep into TS-I and CS-I, whereas their real-fluid trajectories stall upon liquefaction and remain trapped inside CS-II. By contrast, low-$T_c$ $\mathrm{CH_3CF_3}$ and $\mathrm{CF_3Cl}$ advance across the plane into the Wyckoff-expanded TS-I domain. Similarly, along binary $\mathrm{CO_2}$ mixture scans at $P = 50\,\mathrm{bar}$ ($= P_0$, Fig.~\ref{fig:mt2022_vle}B), high-$T_c$ real-fluid trajectories bend downward below TS-I and transition directly from CS-I to CS-II, whereas single-phase $\mathrm{CH_3CF_3 + CO_2}$ traverses cleanly from CS-I through the Wyckoff-expanded TS-I band into CS-II.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{mt2022_vle_trajectories.png}
+  \caption{Ideal-gas (dashed) versus PR-EOS real-fluid (solid) trajectories projected onto the generalized MT2022 structure-selectivity plane~\cite{matsumoto2022} at $273.15\,\mathrm{K}$ ($P_0 = 50\,\mathrm{bar}$ reference). Black solid lines mark exact isotropic boundaries; the red-dashed shaded zone illustrates the Wyckoff-expanded TS-I domain at the high-pressure $\mathrm{CH_3CF_3}$ representative shift ($\delta\mu_{\mathrm{wyk}} = -0.093\,\mathrm{kJ/mol\ H_2O}$; note that $\delta\mu_{\mathrm{wyk}}$ is guest- and composition-dependent and is positive for $\mathrm{CH_2Cl_2}$). Left (A): pure pressurization ($1 \to 1000\,\mathrm{bar}$; open symbols at $1\,\mathrm{bar}$, filled symbols at $1000\,\mathrm{bar}$). Right (B): binary $\mathrm{CO_2}$ mixtures at $P = 50\,\mathrm{bar}$ ($y: 0 \to 1$).}
+  \label{fig:mt2022_vle}
+\end{figure}
+
+Synthesizing these findings yields three quantitative design criteria for real guests that stabilize TS-I and drive multistep structural transitions in single-phase fluids:
+\begin{enumerate}
+  \item \textbf{Steric cage selectivity}: Free-energy gaps across 14-, 15-, and 16-hedra lie in the CS-I/CS-II boundary size regime (classification threshold $10 \le f_{14}-f_{15} \le 18\,\mathrm{kJ/mol}$ and $1.8 \le f_{15}-f_{16} \le 7.5\,\mathrm{kJ/mol}$; optimal band $f_{14}-f_{15} \approx 11\text{--}14$ and $f_{15}-f_{16} \approx 3.7\text{--}4.5\,\mathrm{kJ/mol}$).
+  \item \textbf{Wyckoff \texttt{8j} selective stabilization}: $\Delta(8j) \le -1.2\,\mathrm{kJ/mol}$ with net stabilization $\Delta(8i)+\Delta(8j) < 0$ (optimal $\Delta(8j) \lesssim -2\,\mathrm{kJ/mol}$), securing a broad intrinsic window $W_{\mathrm{wyk}} \gtrsim 5\,\mathrm{kJ/mol}$.
+  \item \textbf{Low critical temperature}: $T_c \le 400\,\mathrm{K}$ (recommended $T_c \lesssim 375\,\mathrm{K}$), enabling single-phase miscibility above the VLE dome at accessible pressures.
+\end{enumerate}
+
+These three criteria are mutually independent rather than redundant. On the MT2022 plane (Fig.~\ref{fig:mt2022_vle}), Criterion~(i) (overall molecular size) steers the trajectory toward the TS-I corridor, Criterion~(ii) (molecular shape matching the \texttt{8j} site) expands or collapses the TS-I domain itself, and Criterion~(iii) ($T_c$) governs whether liquefaction arrests the trajectory before it reaches TS-I. Table~\ref{tab:design_8class} classifies 37 evaluated molecules into all eight Boolean classes of the three criteria (the complete underlying dataset is compiled in Appendix~B, Table~\ref{tab:all_design_data}). Real counterexamples populate every failing class (Classes~2--8), confirming that all three criteria must be satisfied simultaneously (Class~1) to obtain robust single-phase TS-I formers.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Eight-class classification of 37 evaluated molecules according to the three design criteria: (i) steric selectivity, (ii) Wyckoff \texttt{8j} stabilization, and (iii) low critical temperature ($T_c \le 400\,\mathrm{K}$). Underlying values for all 37 molecules are listed in Appendix~B (Table~\ref{tab:all_design_data}).}
+  \label{tab:design_8class}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{cccc>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.5cm}}
+    \toprule
+    Class & (i) Steric & (ii) \texttt{8j} & (iii) Low $T_c$ & Representative molecules & Real-fluid thermodynamic outcome \\
+    \midrule
+    \textbf{1} & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & \textbf{$\mathrm{CH_3CF_3}$, $\mathrm{CF_3Cl}$, $\mathrm{CHF_2CHF_2}$, $\mathrm{CH_2FCF_3}$, $\mathrm{CF_3Br}$} (weak: $\mathrm{CHF_2CF_3}$) & \textbf{Broad single-phase TS-I and multistep transitions (target)} \\
+    2 & $\bigcirc$ & $\bigcirc$ & $\times$ & $\mathrm{CH_3I}$, $\mathrm{CHF_2Br}$ & Liquefaction/VLE arrests trajectory; TS-I vanishes \\
+    3 & $\bigcirc$ & $\times$ & $\bigcirc$ & $\mathrm{C_3H_8}$, $\mathrm{C_3H_6}$, $\mathrm{c\text{-}C_3H_6}$ & Wyckoff mismatch eliminates or destabilizes TS-I \\
+    4 & $\bigcirc$ & $\times$ & $\times$ & $\mathrm{CH_2Cl_2}$, $\mathrm{C_2H_5Cl}$, $\mathrm{CHCl_2F}$, $\mathrm{CH_2\!=\!CHCl}$, $\mathrm{CH_3OCH_3}$ & Both Wyckoff mismatch and liquefaction lock CS-II \\
+    5 & $\times$ & $\bigcirc$ & $\bigcirc$ & $\mathrm{C_2F_6}$, $\mathrm{C_2F_5Cl}$, HFO-1234yf, HFO-1234ze(E), $\mathrm{CF_3I}$ & Oversized ($f_{15}\!-\!f_{16} \ge 10\,\mathrm{kJ/mol}$); CS-II dominates \\
+    6 & $\times$ & $\bigcirc$ & $\times$ & $\mathrm{CH_3Br}$ & Undersized (CS-I regime) and high-$T_c$ VLE limit \\
+    7 & $\times$ & $\times$ & $\bigcirc$ & $\mathrm{NF_3}$, $\mathrm{SO_2F_2}$, $\mathrm{SF_6}$, $\mathrm{C_2F_4}$, $\mathrm{CF_3OCH_3}$, $\mathrm{CHF_2Cl}$, $\mathrm{CH_3CHF_2}$ & Undersized (CS-I) or spherical oversized (CS-II), weak \texttt{8j} \\
+    8 & $\times$ & $\times$ & $\times$ & $\mathrm{CHCl_3}$, $\mathrm{CH_3Cl}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$$^*$ & Fails all criteria ($^*$$\mathrm{Br_2}$ pair-potential; requires other physics) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Mechanistic Contrast with Bromine (\texorpdfstring{$\mathrm{Br_2}$}{Br2}) Hydrate}
+
+We now contrast the classical TS-I former $\mathrm{Br_2}$ with the low-$T_c$ fluorinated molecules identified above. Evaluating both the two-site LJ model and the Dureckova et al.~\cite{dureckova2016} $\mathrm{O}\cdots\mathrm{Br}$ Buckingham plus five-site static $\sigma$-hole model across all rigid TIP4P/Ice cages improved the ideal-gas dissociation pressure fivefold from $96\,\mathrm{kPa}$ to $19\,\mathrm{kPa}$. However, because $\mathrm{Br_2}$ is a slender rod-like diatomic, $f_{14}-f_{15} = 4.86\text{--}5.15\,\mathrm{kJ/mol}$ and $\Delta(8j) = -0.63\text{--}(-0.49)\,\mathrm{kJ/mol}$, yielding $W_{\mathrm{wyk}} = 0.00$ (no TS-I) for every pair-potential model tested. Moreover, $\mathrm{Br_2}$ is severely restricted by VLE ($T_c = 588\,\mathrm{K}$, $P_{\mathrm{sat}} = 8.05\,\mathrm{kPa}$ at $273.15\,\mathrm{K}$).
+
+Thus, rigid-lattice nonpolarizable pair potentials cannot account for TS-I stabilization in $\mathrm{Br_2}$ hydrate, underscoring the necessity of directional charge-transfer halogen bonding, many-body polarization, and local host-lattice relaxation highlighted in earlier studies~\cite{schofield2009,udachin2013,dureckova2016,dureckova2017}. By contrast, the low-$T_c$ fluorinated molecules stabilize TS-I via generic Wyckoff \texttt{8j} steric geometry and favorable critical constants, offering practical, low-reactivity, and transferable TS-I-forming guests.
+
+\subsection{Real-Fluid Binary Phase Diagrams and Multistep Structural Transitions at 273.15 K}
+
+Table~\ref{tab:anchors} lists the calibration shifts $\delta f_k$ uniquely determined from pure-component experimental dissociation pressures or upper quadruple points $Q_2$ on the full nine-cage Wyckoff + PR-EOS model. Note that all detailed phase diagrams, temperature scans, and force-field comparisons in Sections~3.4--3.7 share one common high-precision nine-cage density-of-states ensemble ($M = 4$ independent proton configurations), which accounts for minor statistical and 12-hedron-resolution differences relative to the screening table (Table~\ref{tab:wave2_wyckoff}). Anchoring $\mathrm{CO_2}$ to its experimental dissociation pressure of $12.56\,\mathrm{bar}$~\cite{sloan2008} ($\delta f_{\mathrm{CO_2}} = -3.892\,\mathrm{kJ/mol}$) removes the artificial low-pressure water pocket completely. Anchoring $\mathrm{CH_3CF_3}$ directly to the quadruple point $Q_2 = (283.33\,\mathrm{K}, 0.838\,\mathrm{MPa})$ reported by Hashimoto et al.~\cite{hashimoto2010} yields $P_{\mathrm{diss}}(273.15\,\mathrm{K}) = 0.841\,\mathrm{bar}$ and a Clausius--Clapeyron dissociation enthalpy of $145.3\,\mathrm{kJ/mol}$, within $3.8\%$ of the experimental value ($\sim 140\,\mathrm{kJ/mol}$~\cite{hashimoto2010}). Furthermore, the predicted pure $\mathrm{CH_3CF_3}$ $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ transition at $273.15\,\mathrm{K}$ occurs at $21.2\,\mathrm{MPa}$, fully consistent with Hashimoto et al.~\cite{hashimoto2010} observing only CS-II up to $10.0\,\mathrm{MPa}$.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Calibration shifts $\delta f_k$ at $273.15\,\mathrm{K}$ uniquely anchored to pure-component experimental dissociation pressures or upper quadruple points $Q_2$ on the unified full nine-cage Wyckoff + PR-EOS model.}
+  \label{tab:anchors}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{llccc}
+    \toprule
+    Molecule & Experimental anchor (Ref.) & $P_{\mathrm{diss}}(273.15\,\mathrm{K})$ [bar] & $\delta f_k$ (OPLS/base) [kJ/mol] & Phase at $P_{\mathrm{diss}}$ \\
+    \midrule
+    $\mathrm{CO_2}$   & $12.56\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{sloan2008} & 12.56 & $-3.892$ & CS-I \\
+    $\mathrm{C_2H_6}$ & $5.20\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{sloan2008}  &  5.20 & $-2.268$ & CS-I \\
+    $\mathrm{CH_3CF_3}$ (HFC-143a) & $Q_2 = (283.33\,\mathrm{K}, 0.838\,\mathrm{MPa})$~\cite{hashimoto2010} & 0.841 & $-8.908$ (GAFF: $-6.401$) & CS-II \\
+    $\mathrm{CF_3Cl}$ (CFC-13)     & $3.50\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{kubota1984} &  3.50 & $-6.658$ (GAFF: $-4.716$) & CS-II \\
+    $\mathrm{c\text{-}C_3H_6}$   & $0.65\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{majid1969}  &  0.65 & $-6.671$ (GAFF: $-5.792$) & CS-II \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{flagship_py_fully_anchored.png}
+  \caption{Real-fluid binary $P$--$y$ phase diagrams at $T = 273.15\,\mathrm{K}$ with all pure guests anchored to experimental $P_{\mathrm{diss}}$ or $Q_2$ (zero free parameters). The horizontal axis is the additive guest fluid mole fraction $y$, and hatched regions denote the binary fluid VLE two-phase dome.}
+  \label{fig:flagship_py}
+\end{figure}
+
+Figure~\ref{fig:flagship_py} shows the fully experimentally anchored $P$--$y$ phase diagrams at $T = 273.15\,\mathrm{K}$ for four representative binary mixtures:
+\begin{itemize}
+  \item \textbf{$\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{CO_2}$} (non-ozone-depleting HFC, flagship system): Above the VLE dome apex ($\sim 32\,\mathrm{bar}$), a clear two-step single-phase transition $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ emerges from $36\,\mathrm{bar}$ ($3.6\,\mathrm{MPa}$). The TS-I composition width expands from $13\,\mathrm{mol\%}$ at $50\,\mathrm{bar}$ ($y = 0.322\text{--}0.452$) to $23\,\mathrm{mol\%}$ at $100\,\mathrm{bar}$ ($y = 0.312\text{--}0.543$) and $62\,\mathrm{mol\%}$ at $200\,\mathrm{bar}$ ($y = 0.291\text{--}0.915$). Above $500\,\mathrm{bar}$, TS-I persists up to $y = 1$, giving $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I}$.
+  \item \textbf{$\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{C_2H_6}$}: Above the VLE ceiling ($\sim 21\,\mathrm{bar}$), single-phase $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ begins at $23\,\mathrm{bar}$ ($2.3\,\mathrm{MPa}$), spanning $23\text{--}40\,\mathrm{mol\%}$ across $50\text{--}200\,\mathrm{bar}$.
+  \item \textbf{$\mathrm{CF_3Cl}$ (CFC-13) + $\mathrm{C_2H_6}$}: Except for a narrow VLE sliver near $20\text{--}22\,\mathrm{bar}$, virtually the entire diagram is a single fluid phase, maintaining continuous single-phase $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ transitions from $50\,\mathrm{bar}$ ($5.0\,\mathrm{MPa}$) to $500\,\mathrm{bar}$ ($y = 0.734\text{--}0.950$, width $21\,\mathrm{mol\%}$).
+  \item \textbf{$\mathrm{c\text{-}C_3H_6}$ + $\mathrm{CO_2}$}: Because the pure $\mathrm{c\text{-}C_3H_6}$ $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ boundary drops near saturation pressure, $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I}$ appears over $15\text{--}90\,\mathrm{bar}$, above which CS-I spans the full composition range. As shown in Section~3.6, $\mathrm{c\text{-}C_3H_6}$ is a fragile borderline candidate with narrow $W_{\mathrm{wyk}}$.
+\end{itemize}
+
+To assess calibration sensitivity, we swept $-\delta f_{\mathrm{agent}} \in [4, 10]\,\mathrm{kJ/mol}$ continuously while holding partner gases fixed at their experimental anchors (Fig.~\ref{fig:sensitivity}). Both $\mathrm{CH_3CF_3}$ and $\mathrm{CF_3Cl}$ mixtures retain single-phase TS-I domains across the entire sweep range, demonstrating that the qualitative prediction of single-phase TS-I is insensitive to modest uncertainties in $\delta f_{\mathrm{agent}}$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{flagship_delta_f_sensitivity.png}
+  \caption{Sensitivity of the minimum single-phase TS-I onset pressure (left) and composition window width (right) to the additive calibration shift $-\delta f_{\mathrm{agent}} \in [4, 10]\,\mathrm{kJ/mol}$ with partner gases anchored to experiment. Vertical dotted lines denote the experimental $P_{\mathrm{diss}}$/$Q_2$ anchors.}
+  \label{fig:sensitivity}
+\end{figure}
+
+\subsection{Temperature Dependence Across the Ice Melting Point and Experimental Proposals}
+
+Using histogram temperature reweighting with the fixed $273.15\,\mathrm{K}$ calibration shifts, we computed phase behavior across $T = 255\text{--}285\,\mathrm{K}$. As an external validation, the predicted pure dissociation pressures were $7.44\,\mathrm{bar}$ ($260\,\mathrm{K}$, ice), $12.62\,\mathrm{bar}$ ($273.15\,\mathrm{K}$), and $30.52\,\mathrm{bar}$ ($280\,\mathrm{K}$, liquid water) for $\mathrm{CO_2}$, and $2.88$, $5.22$, and $12.50\,\mathrm{bar}$ for $\mathrm{C_2H_6}$, in close agreement with experimental dissociation curves~\cite{sloan2008}. The propane negative control naturally captured melting above its experimental $Q_2$ ($278.8\,\mathrm{K}$) at $280\,\mathrm{K}$ while maintaining $W_{\mathrm{wyk}}(T) = 0.00$ across $255\text{--}285\,\mathrm{K}$.
+
+Figure~\ref{fig:temp_grid} presents the $P$--$y$ phase diagram grid at $T = 260.0$, $273.15$, and $280.0\,\mathrm{K}$, and Fig.~\ref{fig:temp_summary} tracks $W_{\mathrm{wyk}}(T)$ and single-phase TS-I widths across $255\text{--}285\,\mathrm{K}$. The intrinsic Wyckoff windows of $\mathrm{CH_3CF_3}$ ($W_{\mathrm{wyk}} = 8.23\text{--}8.58\,\mathrm{kJ/mol}$) and $\mathrm{CF_3Cl}$ ($8.25\text{--}8.51\,\mathrm{kJ/mol}$) are nearly temperature-invariant. Importantly, in $\mathrm{CH_3CF_3 + CO_2}$ and $\mathrm{CH_3CF_3 + C_2H_6}$ (matching $Q_2 = 283.33\,\mathrm{K}$~\cite{hashimoto2010}), broad single-phase $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ transitions persist not only in the ice regime at $260\,\mathrm{K}$ (onset $17\text{--}26\,\mathrm{bar}$) but also in the liquid-water regime at $280\,\mathrm{K}$ ($+7\,^\circ\mathrm{C}$, onset $29\text{--}44\,\mathrm{bar}$), reaching TS-I composition widths of $31\,\mathrm{mol\%}$ ($\mathrm{CO_2}$) and $33\,\mathrm{mol\%}$ ($\mathrm{C_2H_6}$) at $200\,\mathrm{bar}$ before melting above $Q_2$ at $285\,\mathrm{K}$. Meanwhile, $\mathrm{CF_3Cl + C_2H_6}$ forms single-phase TS-I from just $11\,\mathrm{bar}$ ($1.1\,\mathrm{MPa}$) at $260\,\mathrm{K}$ and retains single-phase TS-I over $220\text{--}500\,\mathrm{bar}$ at $280\,\mathrm{K}$. Table~\ref{tab:exp_proposals} summarizes recommended experimental conditions for \textit{in situ} high-pressure PXRD and Raman spectroscopy.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{temperature_dependence_py_grid.png}
+  \caption{Real-fluid binary $P$--$y$ phase diagram grid across the ice melting point ($T = 260.0$, $273.15$, and $280.0\,\mathrm{K}$). Both $\mathrm{CH_3CF_3 + CO_2}$ and $\mathrm{CH_3CF_3 + C_2H_6}$ maintain broad single-phase TS-I domains even in the liquid-water regime ($280\,\mathrm{K}$).}
+  \label{fig:temp_grid}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{temperature_dependence_summary.png}
+  \caption{Temperature dependence across $T = 255\text{--}285\,\mathrm{K}$ of the intrinsic Wyckoff TS-I window $W_{\mathrm{wyk}}(T)$ (left) and single-phase binary TS-I composition widths for fully experimentally anchored mixtures (right).}
+  \label{fig:temp_summary}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{Recommended experimental conditions for verifying single-phase $\mathrm{CS\text{-}I} \leftrightarrow \mathrm{TS\text{-}I} \leftrightarrow \mathrm{CS\text{-}II}$ transitions by \textit{in situ} high-pressure PXRD and Raman spectroscopy.}
+  \label{tab:exp_proposals}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    Recommended mixture & $T$ [K] & Target $P$ [MPa] & 1-phase TS-I onset & TS-I width (representative $P$) \\
+    \midrule
+    $\mathrm{CH_3CF_3 + CO_2}$ (primary, liquid water) & 273--280 & 5--20 & 3.6--4.4 MPa & 23--62 mol\% (10--20 MPa, 273 K) \\
+    $\mathrm{CH_3CF_3 + CO_2}$ (powdered ice)          & 260--270 & 3--10 & 2.6 MPa      & 44--51 mol\% (3.5--5 MPa, 260 K) \\
+    $\mathrm{CH_3CF_3 + C_2H_6}$ (liquid water)        & 273--280 & 3.5--20 & 2.3--2.9 MPa & 22--40 mol\% (10--20 MPa) \\
+    $\mathrm{CF_3Cl + C_2H_6}$ (broad 1-phase)         & 260--273 & 2--50 & 1.1--4.9 MPa & 10--25 mol\% (10--50 MPa) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Robustness Against Force-Field Variations and Lattice Expansion}
+
+To verify that our predicted selectivity is not an artifact of OPLS-AA, we evaluated 25 full nine-cage models across $\mathrm{CH_3CF_3}$ (8 models), $\mathrm{CF_3Cl}$ (8 models), $\mathrm{c\text{-}C_3H_6}$ (5 models), and $\mathrm{C_3H_8}$ (4 models) (Fig.~\ref{fig:ff_valid}; together with 5 comparison models for $\mathrm{CO_2}$ and $\mathrm{C_2H_6}$ in Section~3.7, 30 models total). Variants included baseline OPLS-AA, uncharged LJ-only ($q = 0$), geometric LJ diameter combining rules ($\sigma_{i\mathrm{O}} = \sqrt{\sigma_i \sigma_{\mathrm{O}}}$), experimental gas-phase dipoles ($\mathrm{CH_3CF_3}$: $2.34\,\mathrm{D}$; $\mathrm{CF_3Cl}$: $0.50\,\mathrm{D}$), GAFF~\cite{wang2004}, a chlorine $\sigma$-hole virtual-site model for $\mathrm{CF_3Cl}$ (\texttt{+Cl sigma-hole}), TraPPE-UA~\cite{martin1998} ($\mathrm{C_3H_8}$), and isotropic lattice expansions of $+1.0\%$ and $+1.5\%$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{forcefield_wyckoff_validation.png}
+  \caption{Cross-check of Wyckoff \texttt{8j} stabilization $\Delta(8j)$ (left) and intrinsic TS-I window $W_{\mathrm{wyk}}$ (right) across force fields, dipole scaling, combining rules, Cl $\sigma$-hole sites, and isotropic lattice expansion (full nine-cage model, $273.15\,\mathrm{K}$).}
+  \label{fig:ff_valid}
+\end{figure}
+
+Two key conclusions emerge. First, TS-I selectivity of the flagship candidates $\mathrm{CH_3CF_3}$ and $\mathrm{CF_3Cl}$ is force-field invariant: $\mathrm{CH_3CF_3}$ retains $\Delta(8j) = -2.95\text{--}(-1.79)\,\mathrm{kJ/mol}$ and $W_{\mathrm{wyk}} = 4.37\text{--}10.35\,\mathrm{kJ/mol}$ across all 8 models, and $\mathrm{CF_3Cl}$ retains $\Delta(8j) = -3.55\text{--}(-1.62)\,\mathrm{kJ/mol}$ and $W_{\mathrm{wyk}} = 3.55\text{--}10.15\,\mathrm{kJ/mol}$ across all 8 models. Because $W_{\mathrm{wyk}} \ge 5.05\,\mathrm{kJ/mol}$ persists even for uncharged LJ-only models, Wyckoff \texttt{8j} stabilization is driven primarily by steric and dispersion interactions and further reinforced by molecular polarity. In contrast, propane yields $W_{\mathrm{wyk}} = 0.00$ across OPLS-AA, GAFF, TraPPE-UA, and expanded lattices, while $\mathrm{c\text{-}C_3H_6}$ collapses to $W_{\mathrm{wyk}} = 0.00$ (CS-I dominant) under $+1.0\%$ expansion—consistent with the direct experimental $\mathrm{CS\text{-}II} \to \mathrm{CS\text{-}I}$ transition of cyclopropane~\cite{majid1969}.
+
+Second, the rigid-lattice approximation systematically overestimates the minimum TS-I onset pressure. Because GAFF assigns a larger fluorine LJ diameter ($\sigma_{\mathrm{F}} = 3.118\,\text{\AA}$) than OPLS-AA ($2.95\,\text{\AA}$), rigid-cage steric repulsion in 14- and 15-hedra increases, shifting GAFF onset pressures upward (while still reproducing single-phase TS-I with a $15.1\,\mathrm{mol\%}$ width in $Q_2$-anchored $\mathrm{CH_3CF_3 + C_2H_6}$). Conversely, realistic lattice breathing ($+1.0\%$ isotropic expansion, $\Delta r \approx +0.04\,\text{\AA}$) preferentially relaxes the tighter 14- and 15-hedra over the spacious \texttt{CS-II(16)}, lowering \texttt{CS-I(14)} free energies by $2.3\text{--}2.6\,\mathrm{kJ/mol}$ relative to \texttt{CS-II(16)} and shifting binary TS-I onset pressures downward relative to rigid-lattice predictions.
+
+\subsection{Physical Origin of the Calibration Shift \texorpdfstring{$\delta f_k$}{delta f}}
+
+In Table~\ref{tab:anchors}, the per-guest shift magnitude $|\delta f_k|$ for CS-II-forming large guests ($6.6\text{--}8.9\,\mathrm{kJ/mol}$ in OPLS-AA) appears larger than for CS-I-forming $\mathrm{CO_2}$ ($3.9\,\mathrm{kJ/mol}$) or $\mathrm{C_2H_6}$ ($2.3\,\mathrm{kJ/mol}$). Figure~\ref{fig:deltaf_origin} decomposes the physical origin of this difference.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{deltaf_physical_origin.png}
+  \caption{Physical decomposition of the experimental calibration shift $\delta f_k$ (denoted $\delta f_{\mathrm{anchor}}$ in the figure). Left (A): per-guest shift under baseline OPLS-AA versus GAFF~\cite{wang2004} (with experimental dipoles) and the dipolar host-water reaction-field contribution for $\mathrm{CH_3CF_3}$. Right (B): convergence of the per-water chemical-potential offset $-\alpha_c^S \delta f_k$ (with $\alpha_c^S$ denoted $\nu_c$ in the figure).}
+  \label{fig:deltaf_origin}
+\end{figure}
+
+Direct evaluation of the TIP4P/Ice electrostatic field inside the cage interior ($r \le 1.2\,\text{\AA}$) gives root-mean-square (RMS) fields of $E_{\mathrm{rms}} = 0.28\text{--}0.75\,\mathrm{V/nm}$. Using NIST molecular polarizabilities $\alpha_{\mathrm{pol}}$, the guest induction energy $-\frac{1}{2}\alpha_{\mathrm{pol}}\langle E^2\rangle$ is small ($-0.05\text{--}(-0.01)\,\mathrm{kJ/mol}$), whereas the host-water dipolar reaction field for strongly polar $\mathrm{CH_3CF_3}$ ($2.34\,\mathrm{D}$) reaches $\sim -1.0\,\mathrm{kJ/mol}$. Switching from OPLS-AA to GAFF, which features deeper dispersion wells, substantially reduces the required $-\delta f_k$ from $8.91$ to $6.40\,\mathrm{kJ/mol}$ for $\mathrm{CH_3CF_3}$ and from $6.66$ to $4.72\,\mathrm{kJ/mol}$ for $\mathrm{CF_3Cl}$ (Fig.~\ref{fig:deltaf_origin}A).
+
+Crucially, multiplying by each polymorph's large-cage stoichiometric ratio $\alpha_c^S$ ($\alpha_{14}^{\mathrm{CS\text{-}I}} = 6/46$ vs.\ $\alpha_{16}^{\mathrm{CS\text{-}II}} = 8/136$) converts the shift into a per-water chemical-potential offset $-\alpha_c^S \delta f_k$ (Fig.~\ref{fig:deltaf_origin}B). On this per-water basis, all GAFF candidates ($0.28\text{--}0.38\,\mathrm{kJ/mol\ H_2O}$) collapse onto the same $0.3\text{--}0.5\,\mathrm{kJ/mol\ H_2O}$ band as $\mathrm{C_2H_6}$ ($0.30\,\mathrm{kJ/mol\ H_2O}$) and $\mathrm{CO_2}$ ($0.51\,\mathrm{kJ/mol\ H_2O}$). The larger apparent per-guest $|\delta f_k|$ of CS-II guests arises primarily from the $2.2$-fold stoichiometric leverage ($1/\alpha_{16}^{\mathrm{CS\text{-}II}} = 17$ vs.\ $1/\alpha_{14}^{\mathrm{CS\text{-}I}} = 7.67$ waters per large cage) combined with systematic rigid-TIP4P/Ice dispersion and empty-lattice reference offsets.
+
+\subsection{Validation Against High-Pressure Structural Transition in Pure HFC-134a}
+
+To test our framework directly against existing high-pressure experiments, we computed the $P$--$T$ phase diagram of pure HFC-134a ($\mathrm{CH_2FCF_3}$, $W_{\mathrm{wyk}} = 5.10\text{--}7.10\,\mathrm{kJ/mol}$) from $0.4$ to $300\,\mathrm{MPa}$. Here $\delta f$ was anchored strictly to the single low-pressure quadruple point $Q_2 = (283.19\,\mathrm{K}, 0.416\,\mathrm{MPa})$~\cite{hashimoto2010} ($-10.47\,\mathrm{kJ/mol}$ for OPLS-AA; $-8.37\,\mathrm{kJ/mol}$ for GAFF), with zero fitting to the high-pressure transition of Katsuta et al.~\cite{katsuta2013} ($65 \pm 1\,\mathrm{MPa}$, $282.2 \pm 0.1\,\mathrm{K}$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{katsuta_hfc134a_pt_validation.png}
+  \caption{Zero-parameter validation against the high-pressure pure HFC-134a experiment of Katsuta et al.~\cite{katsuta2013}. Left (A): $Q_2$-anchored OPLS-AA $P$--$T$ phase map. Right (B): calculated three-phase ($H$--$L_w$--$L_{\mathrm{HFC}}$) dissociation curves compared with the experimental transition point (yellow star: $65 \pm 1\,\mathrm{MPa}$, $282.2\,\mathrm{K}$).}
+  \label{fig:katsuta}
+\end{figure}
+
+Figure~\ref{fig:katsuta} confirms three key points:
+\begin{enumerate}
+  \item \textbf{Reproduction of the negative CS-II slope}: Extending from $Q_2$ ($283.19\,\mathrm{K}$), the three-phase CS-II dissociation curve ($H$--$L_w$--$L_{\mathrm{HFC}}$) exhibits a negative slope $dT/dP < 0$ passing within $\sim 0.1\,\mathrm{K}$ of the experimental transition $(65\,\mathrm{MPa}, 282.2\,\mathrm{K})$, with a predicted dissociation enthalpy of $143.5\,\mathrm{kJ/mol}$ (experimental $\sim 140\,\mathrm{kJ/mol}$~\cite{hashimoto2010}).
+  \item \textbf{Bracketing of the high-pressure transition via lattice breathing}: The $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ slope-kink transition is predicted at $99\,\mathrm{MPa}$ ($280.9\,\mathrm{K}$; followed by $\mathrm{TS\text{-}I} \to \mathrm{CS\text{-}I}$ at $183\,\mathrm{MPa}$) for rigid OPLS-AA and at $27\,\mathrm{MPa}$ ($283.3\,\mathrm{K}$) under $+1.0\%$ isotropic expansion. The experimental transition at $65\,\mathrm{MPa}$ ($282.2\,\mathrm{K}$) lies midway between these bounds, corresponding to a realistic lattice relaxation of $\sim +0.5\%$ ($\Delta r \approx +0.02\,\text{\AA}$).
+  \item \textbf{Testable hypothesis for \textit{in situ} high-pressure PXRD}: At $100\,\mathrm{MPa}$ and $280\,\mathrm{K}$ in TS-I, large-cage occupancies are $\theta_{14i} = 99.6\%$, $\theta_{14j} = 99.9\%$, and $\theta_{15} = 100.0\%$, while small cages remain vacant ($\theta_{12a} = 0.0\%$). Because $80\%$ of occupied cages in TS-I are 14-hedra with empty small cages, Raman spectroscopy alone cannot readily distinguish TS-I from large-cage-only CS-I. Consequently, the high-pressure phase reported above $65\,\mathrm{MPa}$ by Katsuta et al.~\cite{katsuta2013}—or an intermediate window over $65\text{--}160\,\mathrm{MPa}$—may harbor an unrecognized TS-I polymorph, a hypothesis directly testable by \textit{in situ} high-pressure PXRD.
+\end{enumerate}
+
+%====================================================================
+\section{Conclusions and Outlook}
+%====================================================================
+
+By integrating full-atomistic cage configurational free-energy integration, exact nine-cage Wyckoff-resolved vdWP theory, and rigorous PR-EOS binary VLE thermodynamics, we established design rules for real, low-reactivity guest molecules forming TS-I clathrate hydrates:
+\begin{enumerate}
+  \item Inducing multistep structural transitions ($\mathrm{CS\text{-}I} \leftrightarrow \mathrm{TS\text{-}I} \leftrightarrow \mathrm{CS\text{-}II}$) in single-phase real fluids requires three independent criteria simultaneously: (i) balanced steric selectivity across 14-, 15-, and 16-hedra, (ii) selective stabilization in the $+0.062\,\text{\AA}$-expanded Wyckoff \texttt{8j} 14-hedron of TS-I, and (iii) a low critical temperature ($T_c \lesssim 375\text{--}400\,\mathrm{K}$) that avoids liquefaction-induced trajectory arrest on the generalized MT2022 plane.
+  \item Resolving Wyckoff \texttt{8i}/\texttt{8j} splitting expands the intrinsic TS-I window of $\mathrm{CH_3CF_3}$ and $\mathrm{CF_3Cl}$ to $6\text{--}10\,\mathrm{kJ/mol}$ while eliminating the spurious TS-I window of propane across all temperatures and force fields. In contrast, rigid-lattice nonpolarizable pair potentials fail to reproduce TS-I for $\mathrm{Br_2}$, confirming the distinct role of directional halogen bonding, polarization, and host relaxation in bromine hydrate.
+  \item Real-fluid phase diagrams anchored solely to pure experimental $P_{\mathrm{diss}}$ and $Q_2$ predict broad ($10\text{--}62\,\mathrm{mol\%}$) single-phase TS-I domains and multistep transitions in mixtures of the non-ozone-depleting HFC $\mathrm{CH_3CF_3}$ (HFC-143a) with $\mathrm{CO_2}$ or $\mathrm{C_2H_6}$, as well as $\mathrm{CF_3Cl}$ (CFC-13) with $\mathrm{C_2H_6}$, from the ice regime ($260\,\mathrm{K}$) into the liquid-water regime ($280\,\mathrm{K}$) across $2\text{--}50\,\mathrm{MPa}$.
+  \item Across 30 force-field and lattice-expansion models, TS-I selectivity of the leading candidates is robust, realistic lattice breathing lowers TS-I onset pressures, and per-water calibration offsets $-\alpha_c^S \delta f_k$ collapse onto a universal $0.3\text{--}0.5\,\mathrm{kJ/mol\ H_2O}$ band. Moreover, the $65\,\mathrm{MPa}$ high-pressure transition of pure HFC-134a~\cite{katsuta2013} is bracketed quantitatively using $Q_2$ anchoring alone, providing concrete guidance for \textit{in situ} high-pressure PXRD experiments.
+\end{enumerate}
+
+Future work will focus on (1) refining high-pressure phase boundaries of $\mathrm{CH_3CF_3 + CO_2}$ and pure HFC-134a via flexible-lattice MD free-energy calculations, (2) independently dissecting many-body halogen bonding in $\mathrm{Br_2}$ hydrate, and (3) extending the closed-system three-dimensional non-stoichiometric grand-potential phase-diagram framework developed for two-structure CS-I/CS-II competition~\cite{matsumoto2026,matsumoto2026b} to three-structure CS-I/TS-I/CS-II competition, enabling complete prediction of multiphase coexistence and multistep transitions in closed high-pressure cells.
+
+\section*{Data and Code Availability}
+
+The cage configurational free-energy integration and thermodynamic phase-diagram implementation is available in the open-source Python library \texttt{vdwp} (\url{https://github.com/vitroid/vdwp}, revision tagged \texttt{M2026D}), and all analysis datasets and plotting scripts for this study are archived in the repository \texttt{M2026D} (\url{https://github.com/vitroid/M2026D}).
+
+\section*{Conflicts of Interest}
+
+The author declares no competing financial interest.
+
+\section*{Acknowledgments and Declaration of Generative AI Use}
+
+This work was supported by JSPS KAKENHI (Grant No.\ 24K22187), the JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS, JPJS00420230010), and the Research Center for Computational Science, Okazaki, Japan (Project No.\ 26-IMS-C031). The author thanks Hideki Tanaka and colleagues for insightful discussions on clathrate hydrate structure selectivity and thermodynamics. During the preparation of this work, the author collaborated with an AI assistant (Google Gemini) for software engineering, numerical verification scripting, literature cross-checking, and manuscript drafting. The author designed and directed all physical formulations and analyses, independently verified all numerical results, figures, and citations, and takes full responsibility for the scientific content of this paper.
+
+\appendix
+\section{Structure Validation of the 31 Primary-Screening Molecules}
+
+Table~\ref{tab:wave1_validation} compares the computed cage free-energy differences, predicted lowest-free-energy polymorph at dissociation, and experimentally reported crystal structures~\cite{stackelberg1954,davidson1973,kubota1984,sloan2008,hashimoto2010} for all 31 primary-screening molecules (OPLS-AA all-atom model, $T = 273.15\,\mathrm{K}$). Predictions match experiment for all 22 molecules with a single established structure (22/22) and coincide with one of the reported phases for all three polymorphic borderline molecules. For low-vapor-pressure liquid halomethanes ($\mathrm{CH_3I}$, $\mathrm{CH_2Cl_2}$, $\mathrm{CHCl_3}$), the established CS-II large-cage classification—including classical double hydrates with helper gases—is listed~\cite{stackelberg1954,davidson1973}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Cage configurational free-energy differences ($\mathrm{kJ/mol}$), predicted crystal structures, and experimentally reported structures~\cite{stackelberg1954,davidson1973,kubota1984,sloan2008,hashimoto2010} for all 31 primary-screening molecules ($273.15\,\mathrm{K}$, OPLS-AA).}
+  \label{tab:wave1_validation}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{lrrcc|lrrcc}
+    \toprule
+    Molecule (Refrig.) & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & Pred. & Exp. & Molecule (Refrig.) & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & Pred. & Exp. \\
+    \midrule
+    $\mathrm{CH_3F}$ (R-41)        &  1.26 & $-0.42$ & CS-I  & CS-I  & $\mathrm{CHCl_3}$ (R-20)$^\dagger$ & 20.64 & 20.28 & CS-II & CS-II \\
+    $\mathrm{CH_2F_2}$ (R-32)      &  2.11 & $-0.53$ & CS-I  & CS-I  & $\mathrm{CH_2\!=\!CHF}$ (R-1141)   &  4.34 &  0.73 & CS-I  & Unrep. \\
+    $\mathrm{CHF_3}$ (R-23)        &  2.86 & $-0.04$ & CS-I  & CS-I  & $\mathrm{CH_2\!=\!CF_2}$ (R-1132a) &  5.00 &  2.14 & CS-I  & Unrep. \\
+    $\mathrm{CF_4}$ (R-14)         &  4.34 &   0.85  & CS-I  & CS-I  & \textit{trans}-$\mathrm{CHF\!=\!CHF}$ & 6.12 & 0.70 & CS-I & Unrep. \\
+    $\mathrm{CH_3Cl}$ (R-40)       &  4.64 &   0.18  & CS-I  & CS-I  & \textit{cis}-$\mathrm{CHF\!=\!CHF}$   & 5.67 & 1.53 & CS-I & Unrep. \\
+    $\mathrm{CH_3Br}$ (R-40B1)     &  6.74 &   0.88  & CS-I  & CS-I  & $\mathrm{CH_2\!=\!CHCl}$ (R-1140)  & 10.13 &  4.39 & CS-II & CS-I/II \\
+    $\mathrm{CH_3I}$$^\dagger$     & 12.12 &   3.74  & CS-II & CS-II & $\mathrm{CF_2\!=\!CF_2}$ (TFE)     &  5.80 &  5.78 & CS-II & Unrep. \\
+    $\mathrm{CH_2ClF}$ (R-31)      &  6.34 &   0.48  & CS-I  & CS-I  & $\mathrm{C_2H_5F}$ (R-161)         &  6.77 &  0.75 & CS-I  & CS-I/II \\
+    $\mathrm{CHF_2Cl}$ (R-22)      &  7.30 &   1.94  & CS-I  & CS-I  & $\mathrm{CH_3CHF_2}$ (R-152a)      &  7.90 &  1.79 & CS-I  & CS-I/II \\
+    $\mathrm{CF_3Cl}$ (R-13)       & 11.82 &   3.97  & CS-II & CS-II & $\mathrm{CH_3CF_3}$ (R-143a)       & 10.81 &  3.70 & CS-II & CS-II \\
+    $\mathrm{CF_3Br}$ (Halon-1301) & 17.28 &   6.06  & CS-II & CS-II & $\mathrm{CH_2FCF_3}$ (R-134a)      & 12.48 &  4.50 & CS-II & CS-II \\
+    $\mathrm{CF_3I}$ (FIC-13I1)    & 33.85 &  11.59  & CS-II & CS-II & $\mathrm{C_2F_6}$ (R-116)          & 14.75 & 10.10 & CS-II & CS-II \\
+    $\mathrm{CHF_2Br}$ (Halon-1201)& 10.09 &   3.43  & CS-II & Unrep.& $\mathrm{C_2H_5Cl}$ (R-160)        & 14.07 &  4.58 & CS-II & CS-II \\
+    $\mathrm{CH_2Cl_2}$ (R-30)$^\dagger$ & 12.97 & 2.96 & CS-II & CS-II & $\mathrm{Cl_2}$ (control)    &  2.35 &  0.24 & CS-I  & CS-I \\
+    $\mathrm{CHCl_2F}$ (R-21)      & 13.04 &   6.38  & CS-II & CS-II & $\mathrm{SF_6}$ (control)          &  7.46 &  3.72 & CS-II & CS-II \\
+    $\mathrm{CF_2Cl_2}$ (R-12)     & 16.03 &  10.09  & CS-II & CS-II &                                    &       &       &       &       \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  {\scriptsize $^\dagger$ Low-vapor-pressure liquid halomethanes classified as CS-II large-cage guests including classical helper-gas double hydrates~\cite{stackelberg1954,davidson1973}.}
+\end{table}
+
+\section{Underlying Dataset for the Eight-Class Design-Rule Classification}
+
+Table~\ref{tab:all_design_data} compiles the NIST critical temperatures $T_c$, cage configurational free-energy differences, Wyckoff \texttt{8i}/\texttt{8j} splittings, and assigned classes for all 37 molecules underlying Table~\ref{tab:design_8class} (the 25 low-$T_c$ secondary-screening molecules, 11 high-$T_c$/supplementary primary-screening molecules, and the $\mathrm{Br_2}$ Buckingham control).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Underlying dataset for the eight-class classification in Table~\ref{tab:design_8class} ($273.15\,\mathrm{K}$; energies in $\mathrm{kJ/mol}$, $T_c$ in $\mathrm{K}$). Classification criteria: (i) $10 \le f_{14}\!-\!f_{15} \le 18$ and $1.8 \le f_{15}\!-\!f_{16} \le 7.5$; (ii) $\Delta(8j) \le -1.2$ and $\Delta(8i)+\Delta(8j) < 0$; (iii) $T_c \le 400$.}
+  \label{tab:all_design_data}
+  \scriptsize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{clrrrrr|clrrrrr}
+    \toprule
+    Cls & Molecule & $T_c$ & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & $\Delta(8i)$ & $\Delta(8j)$ & Cls & Molecule & $T_c$ & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & $\Delta(8i)$ & $\Delta(8j)$ \\
+    \midrule
+    1 & $\mathrm{CF_3Br}$        & 340.1 & 17.29 &  6.07 & $+0.67$ & $-6.05$ & 5 & HFO-1234ze(E)          & 382.5 & 57.35 & 26.96 & $-2.22$ & $-16.72$ \\
+    1 & $\mathrm{CF_3Cl}$        & 302.0 & 11.91 &  3.97 & $+0.53$ & $-2.73$ & 5 & $\mathrm{CF_3I}$       & 396.5 & 33.85 & 11.59 & $+1.07$ & $-14.82$ \\
+    1 & $\mathrm{CHF_2CHF_2}$    & 391.7 & 13.73 &  4.32 & $+0.67$ & $-2.46$ & 6 & $\mathrm{CH_3Br}$      & 431.4 &  6.74 &  0.88 & $+0.28$ & $-1.35$ \\
+    1 & $\mathrm{CH_3CF_3}$      & 345.9 & 11.01 &  3.68 & $+0.58$ & $-2.45$ & 7 & $\mathrm{CH_2FCH_2F}$  & 386.7 &  8.67 &  1.59 & $+0.11$ & $-1.04$ \\
+    1 & $\mathrm{CH_2FCF_3}$     & 374.2 & 12.46 &  4.50 & $+0.93$ & $-2.19$ & 7 & $\mathrm{CH_3CHF_2}$   & 386.4 &  7.82 &  1.82 & $-0.08$ & $-0.97$ \\
+    1 & $\mathrm{CHF_2CF_3}$     & 339.2 & 12.97 &  7.23 & $+1.16$ & $-1.75$ & 7 & $\mathrm{CHF_2Cl}$     & 369.3 &  7.26 &  1.99 & $-0.12$ & $-0.69$ \\
+    2 & $\mathrm{CHF_2Br}$       & 412.0 & 10.09 &  3.43 & $-0.43$ & $-1.75$ & 7 & $\mathrm{NF_3}$        & 239.3 &  2.13 &  0.00 & $+0.12$ & $-0.12$ \\
+    2 & $\mathrm{CH_3I}$         & 528.0 & 12.12 &  3.74 & $+1.34$ & $-1.82$ & 7 & $\mathrm{CH_2\!=\!CF_2}$ & 303.3 & 5.11 & 2.15 & $+0.30$ & $-0.07$ \\
+    3 & $\mathrm{c\text{-}C_3H_6}$ & 398.3 & 10.67 & 1.90 & $+0.25$ & $-0.20$ & 7 & $\mathrm{C_2F_4}$      & 307.3 &  5.77 &  5.81 & $+1.00$ & $+2.17$ \\
+    3 & $\mathrm{C_3H_6}$        & 364.2 & 12.56 &  5.97 & $+0.76$ & $-0.84$ & 7 & $\mathrm{SF_6}$        & 318.8 &  7.38 &  3.74 & $+1.05$ & $-0.03$ \\
+    3 & $\mathrm{C_3H_8}$        & 369.9 & 15.52 &  6.96 & $+0.24$ & $+0.99$ & 7 & $\mathrm{CF_2\!=\!CFH}$ & 331.7 & 6.53 & 2.86 & $+0.15$ & $+0.66$ \\
+    4 & $\mathrm{CH_3OCH_3}$     & 400.4 & 10.54 &  5.30 & $+0.51$ & $-0.50$ & 7 & $\mathrm{SO_2F_2}$     & 369.7 &  5.91 &  1.02 & $+0.48$ & $+0.03$ \\
+    4 & $\mathrm{CH_2\!=\!CHCl}$ & 425.0 & 10.13 &  4.39 & $+1.04$ & $+1.07$ & 7 & $\mathrm{CF_3OCH_3}$   & 377.9 & 25.31 & 12.29 & $+0.56$ & $+1.05$ \\
+    4 & $\mathrm{CHCl_2F}$       & 451.6 & 13.04 &  6.38 & $-0.54$ & $+1.77$ & 7 & $\mathrm{CF_2\!=\!CFCl}$ & 378.9 & 17.84 & 14.17 & $-1.98$ & $+6.36$ \\
+    4 & $\mathrm{C_2H_5Cl}$      & 460.4 & 14.07 &  4.58 & $+0.48$ & $+2.02$ & 8 & $\mathrm{CH_3Cl}$      & 416.3 &  4.64 &  0.18 & $+0.17$ & $-0.74$ \\
+    4 & $\mathrm{CH_2Cl_2}$      & 510.0 & 12.97 &  2.96 & $-0.84$ & $+1.31$ & 8 & $\mathrm{Cl_2}$        & 417.0 &  2.35 &  0.24 & $+0.27$ & $-0.26$ \\
+    5 & $\mathrm{C_2F_6}$        & 293.0 & 14.71 & 10.17 & $+2.32$ & $-3.51$ & 8 & $\mathrm{CHCl_3}$      & 536.4 & 20.64 & 20.28 & $+1.30$ & $+4.58$ \\
+    5 & $\mathrm{C_2F_5Cl}$      & 353.1 & 32.01 & 20.13 & $+1.28$ & $-1.92$ & 8 & $\mathrm{Br_2}$ (Buck.) & 588.0 & 5.05 & 2.11 & $+0.32$ & $-0.59$ \\
+    5 & HFO-1234yf               & 367.9 & 38.68 & 17.23 & $+3.70$ & $-7.50$ &   &                        &       &       &       &         &         \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

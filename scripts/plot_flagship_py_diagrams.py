@@ -39,6 +39,7 @@ LOW_TC_JSON = ROOT / "results" / "low_tc_screening.json"
 BR2_JSON = ROOT / "results" / "br2_study.json"
 WYCK14_JSON = ROOT / "results" / "ts1_wyckoff_14hedra.json"
 SPEC12_JSON = ROOT / "results" / "structure_specific_12hedra.json"
+TEMP_DEP_JSON = ROOT / "results" / "temperature_dependence.json"
 OUT_PY_PNG = ROOT / "results" / "flagship_py_phase_diagrams.png"
 OUT_PY_ANCHORED_PNG = ROOT / "results" / "flagship_py_fully_anchored.png"
 OUT_SENS_PNG = ROOT / "results" / "flagship_delta_f_sensitivity.png"
@@ -128,6 +129,16 @@ def build_full_f_table() -> dict[str, dict[str, float]]:
             "TS1_15": float(f["15"]),
             "CS2_16": float(f["16"]),
         }
+
+    # Override with unified high-precision 9-cage ensemble at 273.15 K so Fig. 2/3,
+    # Fig. 4/5 (temperature_dependence), and Fig. 6/7 (forcefield_and_deltaf_study)
+    # share the exact same baseline free energies and experimental anchors.
+    if TEMP_DEP_JSON.exists():
+        temp_dep = json.loads(TEMP_DEP_JSON.read_text())
+        for code, mdata in temp_dep.get("molecules", {}).items():
+            f273 = mdata.get("f_by_T", {}).get("273.15")
+            if f273:
+                table[code] = {k: float(v) for k, v in f273.items()}
     return table
 
 

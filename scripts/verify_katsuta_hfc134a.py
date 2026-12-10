@@ -43,8 +43,11 @@ from vdwp import chempot, eos, physconst as pc
 from vdwp.cage import (
     CagePotentialField,
     RigidMolecule,
+    build_cage_potential_field,
     build_rigid_molecule,
     combine_cage_histograms,
+    extract_cage_environment,
+    generate_tip4pice_lattice,
     integrate_cage,
 )
 
@@ -363,8 +366,49 @@ def analyze_pt_behavior(label: str, vdata: dict) -> dict:
     }
 
 
+def _ensure_ts1_wyckoff_caches() -> None:
+    """Build missing TS-I Wyckoff 12a/12b and 14i/14j cached 3D fields if needed."""
+    DEFAULT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    needed_12 = [
+        DEFAULT_CACHE_DIR / f"TS1_c12_{tag}_s1_r{r}_h12_a36.npz"
+        for tag in ("8fold", "2fold") for r in range(4)
+    ]
+    needed_14 = [
+        DEFAULT_CACHE_DIR / f"TS1_c14_{tag}_s1_r{r}_h12_a36.npz"
+        for tag in ("8i", "8j") for r in range(4)
+    ]
+    if all(p.exists() for p in needed_12 + needed_14):
+        return
+    print("Building missing TS-I Wyckoff 3D potential field caches...", flush=True)
+    ts1 = generate_tip4pice_lattice("TS1", seed=1)
+    pos, sizes, box = ts1.cage_centers, ts1.cage_types, np.diag(ts1.cell)
+
+    def pbc_dist(a: np.ndarray, b: np.ndarray) -> float:
+        d = a - b
+        d -= box * np.round(d / box)
+        return float(np.linalg.norm(d))
+
+    idx_12a, idx_12b = [], []
+    for i in ts1.cage_indices(12):
+        n12 = sum(1 for j in range(len(pos)) if j != i and sizes[j] == 12 and pbc_dist(pos[i], pos[j]) < 7.2)
+        (idx_12b if n12 == 4 else idx_12a).append(i)
+    idx_8i, idx_8j = [], []
+    for i in ts1.cage_indices(14):
+        n15 = sum(1 for j in range(len(pos)) if j != i and sizes[j] == 15 and pbc_dist(pos[i], pos[j]) < 7.8)
+        (idx_8j if n15 == 3 else idx_8i).append(i)
+
+    for tag, idxs, prefix in (("8fold", idx_12a, "TS1_c12"), ("2fold", idx_12b, "TS1_c12"), ("8i", idx_8i, "TS1_c14"), ("8j", idx_8j, "TS1_c14")):
+        for r in range(4):
+            p = DEFAULT_CACHE_DIR / f"{prefix}_{tag}_s1_r{r}_h12_a36.npz"
+            if not p.exists():
+                env = extract_cage_environment(ts1, idxs[r])
+                fld = build_cage_potential_field(env, spacing_aa=0.12, ewald_alpha=0.36)
+                fld.save_npz(p)
+
+
 def main() -> None:
     t0 = time.perf_counter()
+    _ensure_ts1_wyckoff_caches()
     entries = {e.code: e for e in build_low_tc_library()}
     for e in entries.values():
         EOS_GUESTS[e.code] = e.to_eos_guest()
@@ -433,7 +477,7 @@ def main() -> None:
     ax1.set_ylabel("Pressure $P$ [MPa]", fontsize=10.5)
     ax1.set_title("A. Predicted Pure HFC-134a $P$–$T$ Phase Map (OPLS-AA, $Q_2$-Anchored)", fontsize=10.5, fontweight="bold")
     ax1.set_xlim(265.0, 288.0)
-    ax1.set_ylim(0.0, 300.0)
+    ax1.set_ylim(-6.0, 300.0)
     ax1.grid(True, alpha=0.25, color="black", ls=":")
     leg_patches = [
         Patch(facecolor=PHASE_COLORS[2], edgecolor="black", label="CS-II (sII)"),
@@ -446,13 +490,13 @@ def main() -> None:
 
     # Panel B: Zoomed H - Lw - LHFC three-phase dissociation curves comparing OPLS-AA, GAFF, +1% cage vs Katsuta (2013)
     styles = [
-        ("OPLS-AA (baseline)", "#e15759", "-", 2.2),
-        ("GAFF (Wang 2004, mu=2.06D)", "#4e79a7", "--", 2.0),
-        ("OPLS-AA (Cage +1.0%)", "#59a14f", "-.", 2.0),
+        ("OPLS-AA (baseline)", "OPLS-AA (baseline)", "#e15759", "-", 2.2),
+        ("GAFF (Wang 2004, mu=2.06D)", r"GAFF (Wang 2004, $\mu = 2.06\,\mathrm{D}$)", "#4e79a7", "--", 2.0),
+        ("OPLS-AA (Cage +1.0%)", "OPLS-AA (Cage +1.0%)", "#59a14f", "-.", 2.0),
     ]
-    for lbl, col, ls, lw in styles:
-        an = analyses[lbl]
-        ax2.plot(an["diss_curve_T_K"], an["diss_curve_P_MPa"], color=col, ls=ls, lw=lw, label=lbl)
+    for key, disp_lbl, col, ls, lw in styles:
+        an = analyses[key]
+        ax2.plot(an["diss_curve_T_K"], an["diss_curve_P_MPa"], color=col, ls=ls, lw=lw, label=disp_lbl)
         for tr in an["transitions_along_diss"]:
             ax2.scatter([tr["T_K"]], [tr["P_MPa"]], color=col, edgecolor="black", s=65, zorder=6)
             ax2.annotate(
@@ -474,9 +518,9 @@ def main() -> None:
     ax2.set_ylabel("Pressure $P$ [MPa]", fontsize=10.5)
     ax2.set_title(r"B. $H$–$L_w$–$L_{\mathrm{HFC}}$ Boundary & Slope Kink vs Katsuta (2013)", fontsize=10.5, fontweight="bold")
     ax2.set_xlim(276.0, 288.0)
-    ax2.set_ylim(0.0, 300.0)
+    ax2.set_ylim(-6.0, 300.0)
     ax2.grid(True, alpha=0.3)
-    ax2.legend(fontsize=7.8, loc="upper left", framealpha=0.92)
+    ax2.legend(fontsize=7.8, loc="center right", bbox_to_anchor=(0.99, 0.72), framealpha=0.94)
 
     fig.suptitle(
         "Zero-Parameter High-Pressure Validation Against Katsuta et al. (2013): Pure HFC-134a (CH2FCF3) Hydrate up to 300 MPa",

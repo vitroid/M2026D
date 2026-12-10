@@ -4,7 +4,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage[hidelinks,pdftitle={正方晶構造 I（TS-I）包接水和物を形成する実在低反応性ゲスト分子の設計則},pdfauthor={Masakazu Matsumoto}]{hyperref}
 \usepackage[numbers,sort&compress]{natbib}
 
 \graphicspath{{../results/}}
@@ -29,7 +30,7 @@
 
 包接水和物（ガスハイドレート）は、水素結合で結ばれた水分子が作る多面体ケージの内部にゲスト分子が包接された結晶である~\cite{sloan2008}。単成分の低分子ガスハイドレートでは、メタンや二酸化炭素などが立方晶構造 I（CS-I、空間群 $Pm\bar{3}n$、単位胞あたり 46 水分子；文献では sI とも表記される）を形成する。一方、プロパンや四塩化炭素などのやや大きい分子は立方晶構造 II（CS-II、空間群 $Fd\bar{3}m$、単位胞あたり 136 水分子；sII とも表記される）を形成する。天然および実験室で観測されるガスハイドレートの大部分は、これら 2 種類の立方晶である。これに対し、正方晶構造 I（TS-I、空間群 $P4_2/mnm$、単位胞あたり 172 水分子）は Frank--Kasper $\sigma$ 相の双対構造をもつ極めて希少な結晶多形である。中性ゲスト分子が TS-I を形成する単結晶構造は、長らく臭素（$\mathrm{Br_2}$）ハイドレートでのみ確立されてきた~\cite{allen1963,udachin1997}。なお、ジメチルエーテル水和物で報告された非立方晶構造~\cite{udachin2001} は $5^{12}$ ケージを欠く Structure T であり、TS-I とは異なる結晶構造である。
 
-包接水和物がどの結晶構造を選択するかという問題に対し、松本と田中（2011）は van der Waals--Platteeuw（vdWP）統計熱力学理論~\cite{vdwp1959} に基づく化学ポテンシャルの解析を行い、$\mathrm{Br_2}$ ハイドレートが CS-I や CS-II ではなく TS-I を選択する熱力学的条件を明らかにした~\cite{matsumoto2011}。さらに松本と田中（2022）はこの理論を二成分混合ガスハイドレートへ拡張した~\cite{matsumoto2022}。その結果、TS-I を構成する 14 面体（$5^{12}6^2$）および 15 面体（$5^{12}6^3$）に対して適切な自由エネルギーの均衡をもつ仮想ゲスト $Q$ を $\mathrm{CH_4}$ や $\mathrm{CO_2}$ に混合すると、組成や圧力の変化に伴って結晶構造が $\mathrm{CS\text{-}I} \leftrightarrow \mathrm{TS\text{-}I} \leftrightarrow \mathrm{CS\text{-}II}$ と多段に転移することが示された。さらに彼らは、極めて微量の添加でもメタンハイドレートなどの結晶構造を転換できる仮想ゲストを相変化剤（Phase Change Agent）と呼んだ。
+包接水和物がどの結晶構造を選択するかという問題に対し、松本と田中~\cite{matsumoto2011} は van der Waals--Platteeuw（vdWP）統計熱力学理論~\cite{vdwp1959} に基づく化学ポテンシャルの解析を行い、$\mathrm{Br_2}$ ハイドレートが CS-I や CS-II ではなく TS-I を選択する熱力学的条件を明らかにした。さらに松本と田中~\cite{matsumoto2022} はこの理論を二成分混合ガスハイドレートへ拡張した。その結果、TS-I を構成する 14 面体（$5^{12}6^2$）および 15 面体（$5^{12}6^3$）に対して適切な自由エネルギーの均衡をもつ仮想ゲスト $Q$ を $\mathrm{CH_4}$ や $\mathrm{CO_2}$ に混合すると、組成や圧力の変化に伴って結晶構造が $\mathrm{CS\text{-}I} \leftrightarrow \mathrm{TS\text{-}I} \leftrightarrow \mathrm{CS\text{-}II}$ と多段に転移することが示された。さらに彼らは、極めて微量の添加でもメタンハイドレートなどの結晶構造を転換できる仮想ゲストを相変化剤（Phase Change Agent）と呼んだ。
 
 しかし、TS-I を形成する実在の低反応性分子を見出し、実験で検証可能な相図を構築するためには、以下の 3 つの課題が残されていた。
 \begin{enumerate}
@@ -38,7 +39,7 @@
   \item \textbf{低反応性な実在候補の未探索}：$\mathrm{Br_2}$ ハイドレートについては、分極可能力場による分子動力学（molecular dynamics, MD）シミュレーション~\cite{schofield2009}、粗視化水モデルによる直接共存 MD~\cite{nguyen2013}、および密度汎関数理論（density functional theory, DFT）と MD によるハロゲン結合の解析~\cite{udachin2013,dureckova2016,dureckova2017} が報告されている。しかし $\mathrm{Br_2}$ は反応性と腐食性が高く、蒸気圧も非常に低い（$273.15\,\mathrm{K}$ で $8.05\,\mathrm{kPa}$）。より安全で反応性の低いハロゲン化炭素やハイドロフルオロカーボン（hydrofluorocarbon, HFC）の中に、実在流体条件下で TS-I および多段構造相転移を誘起する分子が存在するかは未調査であった。
 \end{enumerate}
 
-従来の HFC ハイドレートに関する実験研究は、冷熱蓄熱や $\mathrm{CO_2}$ 分離を目的とした低圧条件（$P \lesssim 5\text{--}10\,\mathrm{MPa}$、CS-II を形成）に集中してきた~\cite{hashimoto2010}。例外として、Katsuta ら（2013）は純 HFC-134a（$\mathrm{CH_2FCF_3}$）ハイドレートを $293\,\mathrm{MPa}$ まで加圧し、$65 \pm 1\,\mathrm{MPa}$（$282.2\,\mathrm{K}$）で高圧構造相転移が生じることを報告している~\cite{katsuta2013}。一方、HFC-143a（$\mathrm{CH_3CF_3}$）やクロロフルオロカーボン（chlorofluorocarbon, CFC）である CFC-13（$\mathrm{CF_3Cl}$）の $10\,\mathrm{MPa}$ を超える高圧領域、および $\mathrm{CO_2}$ や $\mathrm{C_2H_6}$ との高圧混合相図は体系的に調べられていない。
+従来の HFC ハイドレートに関する実験研究は、冷熱蓄熱や $\mathrm{CO_2}$ 分離を目的とした低圧条件（$P \lesssim 5\text{--}10\,\mathrm{MPa}$、CS-II を形成）に集中してきた~\cite{hashimoto2010}。例外として、Katsuta ら~\cite{katsuta2013} は純 HFC-134a（$\mathrm{CH_2FCF_3}$）ハイドレートを $293\,\mathrm{MPa}$ まで加圧し、$65 \pm 1\,\mathrm{MPa}$（$282.2\,\mathrm{K}$）で高圧構造相転移が生じることを報告している。一方、HFC-143a（$\mathrm{CH_3CF_3}$）やクロロフルオロカーボン（chlorofluorocarbon, CFC）である CFC-13（$\mathrm{CF_3Cl}$）の $10\,\mathrm{MPa}$ を超える高圧領域、および $\mathrm{CO_2}$ や $\mathrm{C_2H_6}$ との高圧混合相図は体系的に調べられていない。
 
 本研究の目的は、全原子モデルによるケージ配置自由エネルギー計算、全 9 種類の結晶学的非等価ケージの厳密な分離、および Peng--Robinson 状態方程式（PR-EOS）に基づく厳密な二成分 VLE 計算を組み合わせ、TS-I 包接水和物を形成する実在の低反応性ゲスト分子の設計則を確立することである。また、力場や格子膨張に対する予測の頑健性、および既存の純 HFC-134a 高圧実験に対する検証を通じて、高圧その場粉末 X 線回折（powder X-ray diffraction, PXRD）による実証に適した実験条件を具体的に提案する。
 
@@ -101,9 +102,11 @@
 
 \subsection{探索分子ライブラリと力場検証セット}
 
-一次スクリーニングでは、CS-I と CS-II の境界サイズ領域（最大分子長およそ $5.3\text{--}6.2\,\text{\AA}$）に位置する 31 種類の C1 および C2 ハロメタン、ハロエタン、フルオロアルケン、ならびに既知の対照分子を対象とした。相互作用には標準的な全原子力場である OPLS-AA（Optimized Potentials for Liquid Simulations -- All-Atom）力場~\cite{jorgensen1996,watkins2001} と Lorentz--Berthelot 結合則を用いた。続く二次スクリーニングでは、後述の VLE 制約を踏まえて $T_c \le 400\,\mathrm{K}$ を満たす 25 種類の低臨界温度分子（HFC、ハイドロフルオロオレフィン（hydrofluoroolefin, HFO）、含フッ素エーテル、環状炭化水素、および無機フッ化物）を評価した。重複を除いたスクリーニング分子の総数は 46 種であり、これに加えて $\mathrm{Br_2}$ を比較対照として評価した。
+一次スクリーニングでは、CS-I と CS-II の境界サイズ領域（最大分子長およそ $5.3\text{--}6.2\,\text{\AA}$）に位置する 31 種類の C1 および C2 ハロメタン、ハロエタン、フルオロアルケン、ならびに既知の対照分子を対象とした。相互作用には標準的な全原子力場である OPLS-AA（Optimized Potentials for Liquid Simulations -- All-Atom）力場~\cite{jorgensen1996,watkins2001} と Lorentz--Berthelot 結合則を用いた。続く二次スクリーニングでは、後述の VLE 制約を踏まえて $T_c \le 400\,\mathrm{K}$ を満たす 25 種類の低臨界温度分子（HFC、ハイドロフルオロオレフィン（hydrofluoroolefin, HFO）、含フッ素エーテル、環状炭化水素、および無機フッ化物）を評価した。重複を除いたスクリーニング分子の総数は 46 種である。
 
-混合系のパートナーガスとしては、$\mathrm{CO_2}$（Elementary Physical Model 2, EPM2 モデル~\cite{harris1995}）、$\mathrm{C_2H_6}$（Transferable Potentials for Phase Equilibria -- United-Atom, TraPPE-UA 力場~\cite{martin1998}）、$\mathrm{CH_4}$、$\mathrm{Xe}$、$\mathrm{Ar}$、および $\mathrm{N_2}$ の 6 種を検討した。さらに、最有力候補およびプロパン陰性対照について、GAFF（General AMBER Force Field）~\cite{wang2004}、TraPPE-UA~\cite{martin1998}、部分電荷をゼロとした Lennard-Jones（LJ）単独モデル、幾何平均結合則、実験気相双極子に一致させた電荷モデル、塩素原子の $\sigma$-hole 仮想サイトモデル、および等方格子膨張モデル（$+1.0\%$ および $+1.5\%$）の計 30 モデルを用いて力場と格子柔軟性に対する頑健性を検証した。
+比較対照の $\mathrm{Br_2}$ については、2 サイト LJ モデル（結合長 $2.283\,\text{\AA}$）に加えて、Dureckova ら~\cite{dureckova2016} による $\mathrm{O}\cdots\mathrm{Br}$ 間の指数型 Buckingham ポテンシャルと分子軸上の 5 サイト静的 $\sigma$-hole 電荷モデルを採用した。Buckingham ポテンシャルは 3 次元 LJ 場へ直接分解できないため、同じ剛体 TIP4P/Ice 空格子上でゲスト–水原子対の直接和により 6 次元配置積分を実行した。
+
+混合系のパートナーガスとしては、$\mathrm{CO_2}$（Elementary Physical Model 2, EPM2 モデル~\cite{harris1995}）、$\mathrm{C_2H_6}$（Transferable Potentials for Phase Equilibria -- United-Atom, TraPPE-UA 力場~\cite{martin1998}）、$\mathrm{CH_4}$、$\mathrm{Xe}$、$\mathrm{Ar}$、および $\mathrm{N_2}$ の 6 種を検討した。さらに、主要候補（$\mathrm{CH_3CF_3}$、$\mathrm{CF_3Cl}$、および $\mathrm{c\text{-}C_3H_6}$）、プロパン陰性対照（$\mathrm{C_3H_8}$）、ならびにパートナーガス（$\mathrm{CO_2}$ および $\mathrm{C_2H_6}$）について、GAFF（General AMBER Force Field）~\cite{wang2004}、TraPPE-UA~\cite{martin1998}、部分電荷をゼロとした Lennard-Jones（LJ）単独モデル、幾何平均結合則、実験気相双極子に一致させた電荷モデル、$\mathrm{CF_3Cl}$ の塩素原子に $\sigma$-hole 仮想サイトを加えたモデル、および等方格子膨張モデル（$+1.0\%$ および $+1.5\%$）の計 30 モデルを用いて力場と格子柔軟性に対する頑健性を検証した。
 
 %====================================================================
 \section{結果と考察}
@@ -111,7 +114,7 @@
 
 \subsection{実在分子のスクリーニングと TS-I における Wyckoff \texttt{8i}/\texttt{8j} 分裂}
 
-まず、一次スクリーニングの 31 分子のうち純成分水和物の結晶構造が実験的に既知である 20 分子について、全原子配置積分に基づく最安定構造予測と実験結果を比較した。その結果、20 分子すべて（20/20、100\%）で予測構造が実験と一致した。これにより、全原子配置積分モデルが実在分子の結晶構造選択性を高い信頼度で再現することが確認された。
+まず、一次スクリーニングの 31 分子のうち、純成分水和物の単一結晶構造（CS-I または CS-II）が実験的に既知である 22 分子~\cite{stackelberg1954,davidson1973,kubota1984,sloan2008,hashimoto2010} について、全原子配置積分に基づく最安定構造予測と実験結果を比較した（全 31 分子の計算値および実験報告構造の一覧は付録の表~\ref{tab:wave1_validation} に示す）。その結果、22 分子すべて（22/22、100\%）で予測構造が実験と一致し、両構造の形成が報告されている 3 分子（$\mathrm{CH_2CHCl}$、$\mathrm{C_2H_5F}$、および $\mathrm{CH_3CHF_2}$）についても予測はそのいずれかに一致した。これにより、全原子配置積分モデルが実在分子の結晶構造選択性を高い信頼度で再現することが確認された。
 
 次に、正方晶 TS-I（$P4_2/mnm$）に含まれる 16 個の 14 面体（$5^{12}6^2$）の結晶学的幾何形状を詳細に解析した。各ケージの中心から骨格酸素原子までの距離分布において、立体反発に最も敏感な下位 25\% 点（第 1 四分位数 $q_{25}$）および最小・最大距離（$r_{\min}$, $r_{\max}$）を比較した。CS-I の 14 面体 \texttt{CS-I(14)} では $q_{25} = 4.065\,\text{\AA}$ であるのに対し、TS-I の 2 種類の Wyckoff サイトは以下の特徴を示した。
 \begin{itemize}
@@ -155,26 +158,90 @@
 
 これに対し、プロパン（$\mathrm{C_3H_8}$）は本理論の妥当性を検証する重要な陰性対照となる。等方近似ではプロパンにも偽の TS-I 窓（$W_{\mathrm{iso}} = 1.45\,\mathrm{kJ/mol}$）が現れてしまう。しかし Wyckoff \texttt{8i}/\texttt{8j} を厳密に分離すると、折れ曲がった炭化水素鎖とケージ形状の不整合により $\Delta(8i) = +0.24\,\mathrm{kJ/mol}$ および $\Delta(8j) = +0.99\,\mathrm{kJ/mol}$ と不安定化され、$W_{\mathrm{wyk}} = 0.00$ へ完全に消失する。この結果は、プロパンが実験的に CS-II のみを形成し TS-I を形成しない事実と厳密に一致する。なお、小型のパートナーガス（$\mathrm{CO_2}$、$\mathrm{C_2H_6}$、$\mathrm{CH_4}$、および $\mathrm{Xe}$）については、全 9 ケージの計算により 14 面体間の差が $0.10\,\mathrm{kJ/mol}$ 以内、4 種類の 12 面体（\texttt{CS-I(12)}、\texttt{CS-II(12)}、\texttt{TS-I(12a)}、および \texttt{TS-I(12b)}）間の差も熱力学的に無視できるほど小さいことを確認した。
 
-\subsection{実在流体の気液平衡制約と 3 軸設計則}
+\subsection{実在流体の気液平衡制約と一般化相図上の軌道、および 3 軸設計則}
 
-理想気体近似では、高沸点のハロゲン化炭素（$\mathrm{CH_2Cl_2}$ $T_c = 510\,\mathrm{K}$、$\mathrm{C_2H_5Cl}$ $460\,\mathrm{K}$、$\mathrm{CH_3I}$ $528\,\mathrm{K}$）も TS-I 候補として抽出された。しかし PR-EOS と厳密な二成分 VLE 計算を導入すると、状況は大きく変化する。これらの高 $T_c$ 分子は $273.15\,\mathrm{K}$ において $P_{\mathrm{sat}} \lesssim 1\,\mathrm{bar}$ で液化するため、圧力を $1\,\mathrm{bar}$ から $1000\,\mathrm{bar}$ まで増加させても、液体ポインティング項による化学ポテンシャルの上昇は $5\text{--}6\,\mathrm{kJ/mol}$ に留まる。二成分混合流体でも広い組成範囲が VLE の二相共存領域に入り、化学ポテンシャルが固定されるため、理想気体近似で見えた混合 TS-I 相は実在流体中では消失する。
+理想気体近似では、高沸点のハロゲン化炭素（$\mathrm{CH_2Cl_2}$ $T_c = 510\,\mathrm{K}$、$\mathrm{C_2H_5Cl}$ $460\,\mathrm{K}$、$\mathrm{CH_3I}$ $528\,\mathrm{K}$）も境界領域の候補（特に $\mathrm{CH_2Cl_2}$ および $\mathrm{CH_3I}$ は圧力上限なしで TS-I を経る候補）として抽出された。しかし PR-EOS と厳密な二成分 VLE 計算を導入すると、状況は大きく変化する。表~\ref{tab:vle_comparison} に、$273.15\,\mathrm{K}$ における高 $T_c$ 分子群と低 $T_c$ 含フッ素分子群の実在流体化学ポテンシャル上昇量 $\Delta\mu$ および二成分混合系での単相 TS-I 出現の有無を比較する。高 $T_c$ 分子は $P_{\mathrm{sat}} \lesssim 1\,\mathrm{bar}$ で液化するため、圧力を $1\,\mathrm{bar}$ から $100\,\mathrm{bar}$ へ上げても化学ポテンシャルの上昇はわずか $0.42\text{--}0.67\,\mathrm{kJ/mol}$（理想気体 $RT\ln 100 = 10.46\,\mathrm{kJ/mol}$ の 1/15 以下）、$1000\,\mathrm{bar}$ まで加圧しても液体ポインティング項による上昇は $4.2\text{--}6.5\,\mathrm{kJ/mol}$ に留まる。これに対し、低 $T_c$ 分子（$\mathrm{CF_3Cl}$、$\mathrm{CH_3CF_3}$、$\mathrm{CH_2FCF_3}$）は $1 \to 100\,\mathrm{bar}$ で $3.09\text{--}6.84\,\mathrm{kJ/mol}$、$1 \to 1000\,\mathrm{bar}$ で $9.56\text{--}12.87\,\mathrm{kJ/mol}$ の上昇が得られ、$21\text{--}35\,\mathrm{bar}$ 以上でパートナーガス（$\mathrm{CO_2}$ または $\mathrm{C_2H_6}$）と完全に混和した単相流体となる。
 
-一方、臨界温度の低い分子（$\mathrm{CF_3Cl}$ $302.0\,\mathrm{K}$、$\mathrm{CH_3CF_3}$ $345.9\,\mathrm{K}$、$\mathrm{CH_2FCF_3}$ $374.2\,\mathrm{K}$ など）は、$21\text{--}35\,\mathrm{bar}$ 以上の圧力でパートナーガス（$\mathrm{CO_2}$ または $\mathrm{C_2H_6}$）と完全に混和した単相の高密度流体となる。この単相領域では VLE による制限を受けずに $\mu_k(P, y)$ を連続的に増加させることができる。以上の結果から、実在分子が単相流体下で TS-I を形成し混合系で多段構造相転移を誘起するための 3 軸設計則を以下のように定式化した。
+\begin{table}[tbp]
+  \centering
+  \caption{$273.15\,\mathrm{K}$ における高臨界温度分子と低臨界温度分子の PR-EOS 実在流体化学ポテンシャル上昇量 $\Delta\mu$、および二成分混合系（全 9 ケージ Wyckoff + PR-EOS + VLE）での単相 TS-I 出現の比較。}
+  \label{tab:vle_comparison}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{lrrrrc}
+    \toprule
+    分子 & $T_c$ [K] & $P_{\mathrm{sat}}$ [bar] & $\Delta\mu(1\!\to\!100\,\mathrm{bar})$ [kJ/mol] & $\Delta\mu(1\!\to\!1000\,\mathrm{bar})$ [kJ/mol] & 実在流体・単相混合 TS-I \\
+    \midrule
+    理想気体（参照） & --- & なし & 10.46 & 15.69 & --- \\
+    \midrule
+    $\mathrm{Br_2}$       & 588.0 & 0.081 & 0.42 &  4.15 & なし（全 VLE 共存） \\
+    $\mathrm{CH_3I}$      & 528.0 & 0.19  & 0.53 &  5.22 & なし（消失） \\
+    $\mathrm{CH_2Cl_2}$   & 510.0 & 0.19  & 0.63 &  6.19 & なし（消失） \\
+    $\mathrm{C_2H_5Cl}$   & 460.4 & 0.62  & 0.67 &  6.54 & なし（消失） \\
+    \midrule
+    $\mathrm{CH_2FCF_3}$ (HFC-134a) & 374.2 &  2.93 & 3.09 &  9.56 & あり（6 条件） \\
+    $\mathrm{CH_3CF_3}$ (HFC-143a)  & 345.9 &  6.23 & 4.68 & 11.32 & あり（31 条件） \\
+    $\mathrm{CF_3Cl}$ (CFC-13)      & 302.0 & 19.7  & 6.84 & 12.87 & あり（35 条件） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+この気体液化による軌道停止は、先行研究~\cite{matsumoto2022} が導入した一般化構造選択性平面（MT2022 平面）上へ本研究の全原子計算を直接射影することで幾何学的に可視化できる。4 種類の結晶構造のケージ比の間には等方近似のもとで厳密なアフィン恒等式
+\begin{equation}
+  \Delta\mu_{\mathrm{guest}}^{\mathrm{TS\text{-}I, iso}} = \frac{23}{43}\,\Delta\mu_{\mathrm{guest}}^{\mathrm{CS\text{-}I}} + \frac{20}{43}\,\Delta\mu_{\mathrm{guest}}^{\mathrm{HS\text{-}I}}
+  \label{eq:mt2022_affine}
+\end{equation}
+が成り立つため、$X = \Delta\mu_{\mathrm{guest}}^{\mathrm{CS\text{-}I}} - \Delta\mu_{\mathrm{guest}}^{\mathrm{HS\text{-}I}}$ および $Y = \Delta\mu_{\mathrm{guest}}^{\mathrm{CS\text{-}II}} - \Delta\mu_{\mathrm{guest}}^{\mathrm{HS\text{-}I}}$ の 2 次元平面上の相境界は、ケージ配置自由エネルギーの算出手法によらず厳密に定まる。さらに、全 9 ケージの Wyckoff 分裂の効果は $\delta\mu_{\mathrm{wyk}} = \Delta\mu_{\mathrm{guest}}^{\mathrm{TS\text{-}I}} - \Delta\mu_{\mathrm{guest}}^{\mathrm{TS\text{-}I, iso}}$ として厳密に分離できる。$\delta\mu_{\mathrm{wyk}}$ の符号と大きさはゲスト分子種および混合組成に依存し、$\mathrm{CH_3CF_3}$ や $\mathrm{CF_3Cl}$ のように $\Delta(8i)+\Delta(8j) < 0$ となる分子では $\delta\mu_{\mathrm{wyk}} < 0$（飽和極限で約 $-0.09\,\mathrm{kJ/mol\ H_2O}$、空骨格差 $\mu_e^{\mathrm{TS\text{-}I}}-\mu_e^{\mathrm{CS\text{-}I}} = +0.066\,\mathrm{kJ/mol\ H_2O}$ に匹敵）となって一般化相図上の TS-I 安定領域を左下方向へ大きく拡大する一方、プロパンのように $\Delta(8i)+\Delta(8j) > 0$ となる分子では逆に TS-I 領域を縮小・消失させる。
+
+図~\ref{fig:mt2022_vle} に、この一般化相図上における理想気体（破線）と PR-EOS 実在流体（実線）の軌道を対比して示す。純成分の加圧軌道（$P = 1 \to 1000\,\mathrm{bar}$、図~\ref{fig:mt2022_vle}A）では、高 $T_c$ 分子（$\mathrm{CH_2Cl_2}$ および $\mathrm{CH_3I}$）は理想気体ならば左斜め上へ大きく進んで TS-I 帯へ達するものの、実在流体では気体の液化により軌道が行き詰まり、CS-II 領域の奥底から抜け出せない。これに対し、低 $T_c$ 分子（$\mathrm{CH_3CF_3}$ および $\mathrm{CF_3Cl}$）は実在流体でも軌道が大きく進み、Wyckoff \texttt{8j} 安定化（$\delta\mu_{\mathrm{wyk}} = -0.093\,\mathrm{kJ/mol\ H_2O}$）で拡大した TS-I 領域へ突入する。さらに基準圧 $P = 50\,\mathrm{bar}$（$= P_0$）での $\mathrm{CO_2}$ 混合軌道（$y: 0 \to 1$、図~\ref{fig:mt2022_vle}B）でも、高 $T_c$ 分子は理想気体では TS-I を横切るのに、実在流体では液化に伴って軌道が下方へ折れ曲がり TS-I 帯の下を通過して CS-II へ直接転移する。一方、$\mathrm{CH_3CF_3 + CO_2}$ は単相流体として高い化学ポテンシャルを保ち、CS-I から Wyckoff 拡大 TS-I 帯を横断して CS-II へ至る。
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{mt2022_vle_trajectories.png}
+  \caption{松本と田中~\cite{matsumoto2022} の一般化構造選択性平面（$273.15\,\mathrm{K}$、$P_0 = 50\,\mathrm{bar}$ 基準）上における理想気体（破線）と PR-EOS 実在流体（実線）の軌道比較。黒実線は等方 MT2022 相境界、赤破線領域は $\mathrm{CH_3CF_3}$ の高圧代表値（$\delta\mu_{\mathrm{wyk}} = -0.093\,\mathrm{kJ/mol\ H_2O}$）における Wyckoff \texttt{8j} 拡大 TS-I 領域の目安を示す（$\delta\mu_{\mathrm{wyk}}$ は分子種・組成に依存し、$\mathrm{CH_2Cl_2}$ などでは正値となり拡大しない）。左（A）：純成分の加圧軌道（$1 \to 1000\,\mathrm{bar}$、白抜き点が $1\,\mathrm{bar}$、塗りつぶし点が $1000\,\mathrm{bar}$）。右（B）：$P = 50\,\mathrm{bar}$ における $\mathrm{CO_2}$ との二成分混合軌道（$y: 0 \to 1$）。}
+  \label{fig:mt2022_vle}
+\end{figure}
+
+以上の結果から、実在分子が単相流体下で TS-I を形成し混合系で多段構造相転移を誘起するための 3 軸設計則を以下のように定式化した。
 \begin{enumerate}
-  \item \textbf{立体ケージ選択性}：14 面体、15 面体、および 16 面体の配置自由エネルギー差が $f_{14}-f_{15} \approx 11\text{--}14\,\mathrm{kJ/mol}$ および $f_{15}-f_{16} \approx 3.7\text{--}4.5\,\mathrm{kJ/mol}$ の範囲（または CS-I と CS-II の境界付近）にあること。
-  \item \textbf{Wyckoff \texttt{8j} 選択的安定化}：$\Delta(8j) \lesssim -2\,\mathrm{kJ/mol}$ を満たし、固有 TS-I 安定窓幅 $W_{\mathrm{wyk}} \gtrsim 5\,\mathrm{kJ/mol}$ を確保すること。
-  \item \textbf{低臨界温度}：$T_c \lesssim 375\text{--}400\,\mathrm{K}$ を満たし、実用的な圧力範囲で VLE 共存領域を抜けて単相流体に到達すること。
+  \item \textbf{立体ケージ選択性}：14 面体、15 面体、および 16 面体の配置自由エネルギー差が CS-I と CS-II の境界サイズ領域（定量分類基準として $10 \le f_{14}-f_{15} \le 18\,\mathrm{kJ/mol}$ かつ $1.8 \le f_{15}-f_{16} \le 7.5\,\mathrm{kJ/mol}$；最有力域は $f_{14}-f_{15} \approx 11\text{--}14$、$f_{15}-f_{16} \approx 3.7\text{--}4.5\,\mathrm{kJ/mol}$）にあること。
+  \item \textbf{Wyckoff \texttt{8j} 選択的安定化}：$\Delta(8j) \le -1.2\,\mathrm{kJ/mol}$ かつ正味安定化 $\Delta(8i)+\Delta(8j) < 0$（最有力域は $\Delta(8j) \lesssim -2\,\mathrm{kJ/mol}$）を満たし、広い固有 TS-I 安定窓幅 $W_{\mathrm{wyk}} \gtrsim 5\,\mathrm{kJ/mol}$ を確保すること。
+  \item \textbf{低臨界温度}：$T_c \le 400\,\mathrm{K}$（推奨域 $T_c \lesssim 375\,\mathrm{K}$）を満たし、実用的な圧力範囲で VLE 共存領域を抜けて単相流体に到達すること。
 \end{enumerate}
+
+これら 3 条件は互いに連動する冗長条件ではなく独立な必要条件である。図~\ref{fig:mt2022_vle} の一般化相図に対応させると、条件 ①（全体サイズ）は軌道が TS-I 帯の方向へ向かうか、条件 ②（分子形状と \texttt{8j} サイトの整合）は TS-I 領域自体が拡大するか縮小するか、条件 ③（臨界温度）は気体の液化で行き詰まらずに軌道をそこまで押し切れるか、をそれぞれ独立に支配する。表~\ref{tab:design_8class} に、3 条件の成否による全 8 区分へ本研究の評価分子（計 37 分子；基礎データ全一覧は付録 B の表~\ref{tab:all_design_data} に収録）を分類した結果を示す。片方または 2 条件のみを満たす区分（区分 2--7）にはすべて具体的な失敗例が存在し、3 条件すべてを満たす区分 1 からのみ実在の単相 TS-I 候補が得られることが確認できる。
+
+\begin{table}[tbp]
+  \centering
+  \caption{3 軸設計則（① 立体ケージ選択性、② Wyckoff \texttt{8j} 選択的安定化、③ 低臨界温度 $T_c \le 400\,\mathrm{K}$）の成否による 8 区分分類と代表分子（全 37 分子の基礎データは付録 B の表~\ref{tab:all_design_data} を参照）。}
+  \label{tab:design_8class}
+  \footnotesize
+  \setlength{\tabcolsep}{4.0pt}
+  \begin{tabular}{cccc>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.5cm}}
+    \toprule
+    区分 & ① 立体 & ② \texttt{8j} & ③ 低 $T_c$ & 代表分子（評価セットより） & 実在流体下での熱力学的帰結 \\
+    \midrule
+    \textbf{1} & $\bigcirc$ & $\bigcirc$ & $\bigcirc$ & \textbf{$\mathrm{CH_3CF_3}$, $\mathrm{CF_3Cl}$, $\mathrm{CHF_2CHF_2}$, $\mathrm{CH_2FCF_3}$, $\mathrm{CF_3Br}$}（弱: $\mathrm{CHF_2CF_3}$） & \textbf{広い単相 TS-I 安定域と多段転移（設計目標）} \\
+    2 & $\bigcirc$ & $\bigcirc$ & $\times$ & $\mathrm{CH_3I}$, $\mathrm{CHF_2Br}$ & 液化・VLE 制約で軌道が停止し TS-I が消失 \\
+    3 & $\bigcirc$ & $\times$ & $\bigcirc$ & $\mathrm{C_3H_8}$, $\mathrm{C_3H_6}$, $\mathrm{c\text{-}C_3H_6}$ & Wyckoff 不整合により TS-I が消失または脆弱 \\
+    4 & $\bigcirc$ & $\times$ & $\times$ & $\mathrm{CH_2Cl_2}$, $\mathrm{C_2H_5Cl}$, $\mathrm{CHCl_2F}$, $\mathrm{CH_2\!=\!CHCl}$, $\mathrm{CH_3OCH_3}$ & Wyckoff 不整合と液化制約の二重阻害で CS-II 固定 \\
+    5 & $\times$ & $\bigcirc$ & $\bigcirc$ & $\mathrm{C_2F_6}$, $\mathrm{C_2F_5Cl}$, HFO-1234yf, HFO-1234ze(E), $\mathrm{CF_3I}$ & 過大サイズ（$f_{15}\!-\!f_{16}\ge 10$）で CS-II 優位が圧倒的 \\
+    6 & $\times$ & $\bigcirc$ & $\times$ & $\mathrm{CH_3Br}$ & 過小サイズ（CS-I 領域）かつ高 $T_c$ 制約 \\
+    7 & $\times$ & $\times$ & $\bigcirc$ & $\mathrm{NF_3}$, $\mathrm{SO_2F_2}$, $\mathrm{SF_6}$, $\mathrm{C_2F_4}$, $\mathrm{CF_3OCH_3}$, $\mathrm{CHF_2Cl}$, $\mathrm{CH_3CHF_2}$ & 過小（CS-I）または球状過大（CS-II）、\texttt{8j} 安定化不足 \\
+    8 & $\times$ & $\times$ & $\times$ & $\mathrm{CHCl_3}$, $\mathrm{CH_3Cl}$, $\mathrm{Cl_2}$, $\mathrm{Br_2}$$^*$ & 全条件不適合（$^*$$\mathrm{Br_2}$ は対ポテンシャル；別機構が必要） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \subsection{臭素（\texorpdfstring{$\mathrm{Br_2}$}{Br2}）ハイドレートとの機構的な違い}
 
 ここで、古典的な TS-I 形成ゲストである $\mathrm{Br_2}$ と、本研究で見出した低臨界温度の含フッ素分子群との機構的な違いを整理する。$\mathrm{Br_2}$ について、2 サイト LJ モデルおよび Dureckova ら~\cite{dureckova2016} による $\mathrm{O}\cdots\mathrm{Br}$ Buckingham ポテンシャル＋5 サイト静的 $\sigma$-hole モデルを剛体 TIP4P/Ice の全ケージで評価した。Buckingham ポテンシャルの導入により理想気体近似での解離圧は $96\,\mathrm{kPa}$ から $19\,\mathrm{kPa}$ へ 5 倍改善された。しかし、$\mathrm{Br_2}$ は細長い棒状分子であるため $f_{14}-f_{15} = 4.86\text{--}5.15\,\mathrm{kJ/mol}$ および $\Delta(8j) = -0.63\text{--}(-0.49)\,\mathrm{kJ/mol}$ に留まり、いずれの対ポテンシャルモデルでも $W_{\mathrm{wyk}} = 0.00$（TS-I は出現しない）となった。加えて $\mathrm{Br_2}$ は $T_c = 588\,\mathrm{K}$（$273.15\,\mathrm{K}$ での蒸気圧 $8.05\,\mathrm{kPa}$）という強い VLE 制約を受ける。
 
-すなわち、$\mathrm{Br_2}$ が TS-I を形成する機構は、剛体格子と対ポテンシャルでは表現できない方向性のある電荷移動ハロゲン結合と水骨格の局所緩和に依存している。これに対し、本研究で特定した低臨界温度の含フッ素分子群は、Wyckoff \texttt{8j} サイトの立体幾何学と臨界定数則という一般的な物理原理のみに基づいて TS-I を安定化する。したがって、これらの分子は安全性と設計の汎用性の両面で実用的な TS-I 形成ゲスト候補である。
+したがって、剛体格子と非分極対ポテンシャルに基づく本計算では $\mathrm{Br_2}$ の TS-I 安定化は再現できず、先行研究で指摘されている方向性のある電荷移動ハロゲン結合や分極、ならびに水骨格の局所緩和などの寄与が不可欠であると考えられる~\cite{schofield2009,udachin2013,dureckova2016,dureckova2017}。これに対し、本研究で特定した低臨界温度の含フッ素分子群は、Wyckoff \texttt{8j} サイトの立体幾何学と臨界定数則という一般的な機構によって TS-I を安定化する。したがって、これらの分子は安全性と設計の汎用性の両面で実用的な TS-I 形成ゲスト候補である。
 
 \subsection{273.15 K における二成分混合系の実在流体相図と多段構造相転移}
 
-表~\ref{tab:anchors} に、全 9 ケージの厳密 Wyckoff モデルと PR-EOS を用いて、各純成分の文献実験解離圧または上側四重点 $Q_2$ から一意に決定した較正シフト $\delta f_k$ を示す。$\mathrm{CO_2}$ を実験解離圧 $12.56\,\mathrm{bar}$~\cite{sloan2008} に較正すると（$\delta f_{\mathrm{CO_2}} = -3.901\,\mathrm{kJ/mol}$）、低圧側に生じていた不自然な水相領域は完全に解消される。また、$\mathrm{CH_3CF_3}$ を Hashimoto ら~\cite{hashimoto2010} の厳密な四重点 $Q_2 = (283.33\,\mathrm{K}, 0.838\,\mathrm{MPa})$ に直接較正すると、$273.15\,\mathrm{K}$ での解離圧は $0.841\,\mathrm{bar}$ となる。このときの Clausius--Clapeyron 式による解離エンタルピーは $145.3\,\mathrm{kJ/mol}$ であり、実験報告値（約 $140\,\mathrm{kJ/mol}$~\cite{hashimoto2010}）と $3.8\%$ 以内で一致する。さらに、純 $\mathrm{CH_3CF_3}$ の $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ 転移圧は $273.15\,\mathrm{K}$ で $21.2\,\mathrm{MPa}$ と予測され、Hashimoto ら（2010）が $10.0\,\mathrm{MPa}$ まで CS-II のみを観測した実験結果とも矛盾しない。
+表~\ref{tab:anchors} に、全 9 ケージの厳密 Wyckoff モデルと PR-EOS を用いて、各純成分の文献実験解離圧または上側四重点 $Q_2$ から一意に決定した較正シフト $\delta f_k$ を示す。なお、第 3.4--3.7 節の主要候補に関する相図・温度依存性・力場比較では、すべて共通の全 9 ケージ高精度配置状態密度アンサンブル（$M = 4$ 独立プロトン配置）を使用しているため、表~\ref{tab:wave2_wyckoff} のスクリーニング段階とは独立サンプリングの統計誤差および 12 面体分離に由来するわずかな差が生じる。$\mathrm{CO_2}$ を実験解離圧 $12.56\,\mathrm{bar}$~\cite{sloan2008} に較正すると（$\delta f_{\mathrm{CO_2}} = -3.892\,\mathrm{kJ/mol}$）、低圧側に生じていた不自然な水相領域は完全に解消される。また、$\mathrm{CH_3CF_3}$ を Hashimoto ら~\cite{hashimoto2010} の厳密な四重点 $Q_2 = (283.33\,\mathrm{K}, 0.838\,\mathrm{MPa})$ に直接較正すると、$273.15\,\mathrm{K}$ での解離圧は $0.841\,\mathrm{bar}$ となる。このときの Clausius--Clapeyron 式による解離エンタルピーは $145.3\,\mathrm{kJ/mol}$ であり、実験報告値（約 $140\,\mathrm{kJ/mol}$~\cite{hashimoto2010}）と $3.8\%$ 以内で一致する。さらに、純 $\mathrm{CH_3CF_3}$ の $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ 転移圧は $273.15\,\mathrm{K}$ で $21.2\,\mathrm{MPa}$ と予測され、Hashimoto ら~\cite{hashimoto2010} が $10.0\,\mathrm{MPa}$ まで CS-II のみを観測した実験結果とも矛盾しない。
 
 \begin{table}[tbp]
   \centering
@@ -186,11 +253,11 @@
     \toprule
     分子 & 実験基準（文献） & $P_{\mathrm{diss}}(273.15\,\mathrm{K})$ [bar] & $\delta f_k$ (OPLS/基準) [kJ/mol] & 解離相 \\
     \midrule
-    $\mathrm{CO_2}$   & $12.56\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{sloan2008} & 12.56 & $-3.901$ & CS-I \\
-    $\mathrm{C_2H_6}$ & $5.20\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{sloan2008}  &  5.20 & $-2.267$ & CS-I \\
-    $\mathrm{CH_3CF_3}$ (HFC-143a) & $Q_2 = (283.33\,\mathrm{K}, 0.838\,\mathrm{MPa})$~\cite{hashimoto2010} & 0.841 & $-8.895$ (GAFF: $-6.401$) & CS-II \\
-    $\mathrm{CF_3Cl}$ (CFC-13)     & $3.50\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{kubota1984} &  3.50 & $-6.642$ (GAFF: $-4.720$) & CS-II \\
-    $\mathrm{c\text{-}C_3H_6}$   & $0.65\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{majid1969}  &  0.65 & $-6.667$ (GAFF: $-5.790$) & CS-II \\
+    $\mathrm{CO_2}$   & $12.56\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{sloan2008} & 12.56 & $-3.892$ & CS-I \\
+    $\mathrm{C_2H_6}$ & $5.20\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{sloan2008}  &  5.20 & $-2.268$ & CS-I \\
+    $\mathrm{CH_3CF_3}$ (HFC-143a) & $Q_2 = (283.33\,\mathrm{K}, 0.838\,\mathrm{MPa})$~\cite{hashimoto2010} & 0.841 & $-8.908$ (GAFF: $-6.401$) & CS-II \\
+    $\mathrm{CF_3Cl}$ (CFC-13)     & $3.50\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{kubota1984} &  3.50 & $-6.658$ (GAFF: $-4.716$) & CS-II \\
+    $\mathrm{c\text{-}C_3H_6}$   & $0.65\,\mathrm{bar}$ at $273.15\,\mathrm{K}$~\cite{majid1969}  &  0.65 & $-6.671$ (GAFF: $-5.792$) & CS-II \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -204,10 +271,10 @@
 
 図~\ref{fig:flagship_py} に、すべての純成分を実験値に較正した 4 種類の代表的な二成分混合系における $T = 273.15\,\mathrm{K}$ の $P$--$y$ 相図を示す。各系の相挙動は以下の通りである。
 \begin{itemize}
-  \item \textbf{$\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{CO_2}$}（非オゾン破壊 HFC・最有力系）：VLE ドームの上限（約 $32\,\mathrm{bar}$）より高い $36\,\mathrm{bar}$（$3.6\,\mathrm{MPa}$）から、単相流体下で明瞭な 2 段構造相転移 $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ が現れる。TS-I 安定域の組成幅は、$50\,\mathrm{bar}$ で $8\,\mathrm{mol\%}$（$y = 0.337\text{--}0.417$）、$100\,\mathrm{bar}$ で $23\,\mathrm{mol\%}$、$200\,\mathrm{bar}$ で $47\text{--}62\,\mathrm{mol\%}$（$y = 0.307\text{--}0.779$）へと広がる。$500\,\mathrm{bar}$ 以上では高組成側も TS-I となり、$\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I}$ の転移を示す。
-  \item \textbf{$\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{C_2H_6}$}：VLE 上限（約 $21\,\mathrm{bar}$）より高い $23\,\mathrm{bar}$（$2.3\,\mathrm{MPa}$）から単相の $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ 転移が現れ、$50\text{--}200\,\mathrm{bar}$ で幅 $20\text{--}40\,\mathrm{mol\%}$ の広い TS-I 領域を形成する。
-  \item \textbf{$\mathrm{CF_3Cl}$ (CFC-13) + $\mathrm{C_2H_6}$}：約 $20\text{--}22\,\mathrm{bar}$ のごく薄い VLE 共存領域を除くと、ほぼ全域が単相流体となる。$50\,\mathrm{bar}$（$5.0\,\mathrm{MPa}$）から $500\,\mathrm{bar}$（$y = 0.719\text{--}0.940$、幅 $22\,\mathrm{mol\%}$）まで連続的に単相の $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ 転移が維持される。
-  \item \textbf{$\mathrm{c\text{-}C_3H_6}$ + $\mathrm{CO_2}$}：純 $\mathrm{c\text{-}C_3H_6}$ の $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ 転移が蒸気圧付近へ降りるため、$15\text{--}200\,\mathrm{bar}$ で $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I}$ を示す。ただし第 3.6 節で示す通り、$\mathrm{c\text{-}C_3H_6}$ は $W_{\mathrm{wyk}}$ が狭く格子膨張に敏感な境界候補である。
+  \item \textbf{$\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{CO_2}$}（非オゾン破壊 HFC・最有力系）：VLE ドームの上限（約 $32\,\mathrm{bar}$）より高い $36\,\mathrm{bar}$（$3.6\,\mathrm{MPa}$）から、単相流体下で明瞭な 2 段構造相転移 $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ が現れる。TS-I 安定域の組成幅は、$50\,\mathrm{bar}$ で $13\,\mathrm{mol\%}$（$y = 0.322\text{--}0.452$）、$100\,\mathrm{bar}$ で $23\,\mathrm{mol\%}$（$y = 0.312\text{--}0.543$）、$200\,\mathrm{bar}$ で $62\,\mathrm{mol\%}$（$y = 0.291\text{--}0.915$）へと広がる。$500\,\mathrm{bar}$ 以上では高組成側も TS-I となり、$\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I}$ の転移を示す。
+  \item \textbf{$\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{C_2H_6}$}：VLE 上限（約 $21\,\mathrm{bar}$）より高い $23\,\mathrm{bar}$（$2.3\,\mathrm{MPa}$）から単相の $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ 転移が現れ、$50\text{--}200\,\mathrm{bar}$ で幅 $23\text{--}40\,\mathrm{mol\%}$ の広い TS-I 領域を形成する。
+  \item \textbf{$\mathrm{CF_3Cl}$ (CFC-13) + $\mathrm{C_2H_6}$}：約 $20\text{--}22\,\mathrm{bar}$ のごく薄い VLE 共存領域を除くと、ほぼ全域が単相流体となる。$50\,\mathrm{bar}$（$5.0\,\mathrm{MPa}$）から $500\,\mathrm{bar}$（$y = 0.734\text{--}0.950$、幅 $21\,\mathrm{mol\%}$）まで連続的に単相の $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ 転移が維持される。
+  \item \textbf{$\mathrm{c\text{-}C_3H_6}$ + $\mathrm{CO_2}$}：純 $\mathrm{c\text{-}C_3H_6}$ の $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ 転移が蒸気圧付近へ降りるため、$15\text{--}90\,\mathrm{bar}$ で $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I}$ を示すが、$100\,\mathrm{bar}$ 以上では全域が CS-I に転移する。第 3.6 節で示す通り、$\mathrm{c\text{-}C_3H_6}$ は $W_{\mathrm{wyk}}$ が狭く格子膨張に敏感な境界候補である。
 \end{itemize}
 
 較正シフトの不確実性が相図予測に与える影響を調べるため、パートナーガスを実験値に固定した状態で添加ゲストの較正シフトを $-\delta f_{\mathrm{agent}} \in [4, 10]\,\mathrm{kJ/mol}$ の範囲で連続的に掃引した。その結果を図~\ref{fig:sensitivity} に示す。$\mathrm{CH_3CF_3}$ 混合系および $\mathrm{CF_3Cl}$ 混合系は、この広い $\delta f_{\mathrm{agent}}$ 領域の全域にわたって単相 TS-I 領域を維持した。したがって、TS-I 出現の定性的な結論は較正値の小さな変動には依存しない。
@@ -223,7 +290,7 @@
 
 配置状態密度ヒストグラムによる温度再重み付けと固定の実験較正シフトを用いて、$T = 255\text{--}285\,\mathrm{K}$ の範囲で温度依存性を計算した。外部検証として純パートナーガスの解離圧を比較したところ、純 $\mathrm{CO_2}$ は $7.44\,\mathrm{bar}$（$260\,\mathrm{K}$、氷相）、$12.62\,\mathrm{bar}$（$273.15\,\mathrm{K}$）、および $30.52\,\mathrm{bar}$（$280\,\mathrm{K}$、液水相）となった。また純 $\mathrm{C_2H_6}$ は同じ 3 温度で $2.88$、$5.22$、および $12.50\,\mathrm{bar}$ となり、いずれも文献の実験解離曲線~\cite{sloan2008} とよく一致した。陰性対照のプロパンは、$280\,\mathrm{K}$ で上側四重点 $Q_2$（実験値 $278.8\,\mathrm{K}$）を超えることによる融解を自然に再現し、かつ $255\text{--}285\,\mathrm{K}$ の全温度で $W_{\mathrm{wyk}}(T) = 0.00$ を保った。
 
-図~\ref{fig:temp_grid} に $T = 260.0$、$273.15$、および $280.0\,\mathrm{K}$ の $P$--$y$ 相図グリッドを、図~\ref{fig:temp_summary} に固有窓幅と単相 TS-I 組成幅の温度変化を示す。$\mathrm{CH_3CF_3}$（$W_{\mathrm{wyk}} = 8.23\text{--}8.54\,\mathrm{kJ/mol}$）および $\mathrm{CF_3Cl}$（$8.32\text{--}8.51\,\mathrm{kJ/mol}$）の固有 Wyckoff 窓幅は、この温度範囲でほとんど変化しない。さらに、Hashimoto ら（2010）の $Q_2 = 283.33\,\mathrm{K}$ を再現する $\mathrm{CH_3CF_3 + CO_2}$ および $\mathrm{CH_3CF_3 + C_2H_6}$ 混合系では、氷領域の $260\,\mathrm{K}$（$17\text{--}26\,\mathrm{bar}$ から出現）だけでなく、氷融点より高い液水領域 $T = 280\,\mathrm{K}$（$+7\,^\circ\mathrm{C}$）においても $29\text{--}44\,\mathrm{bar}$ から広い単相 $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ 転移が出現する。$280\,\mathrm{K}$、$200\,\mathrm{bar}$ における TS-I の組成幅は、$\mathrm{CO_2}$ 系で $31\,\mathrm{mol\%}$、$\mathrm{C_2H_6}$ 系で $33\,\mathrm{mol\%}$ に達する。その後、$285\,\mathrm{K}$ で $Q_2$ を超えるため水和物相は消失する。一方、$\mathrm{CF_3Cl + C_2H_6}$ 系は $260\,\mathrm{K}$ で $11\,\mathrm{bar}$（$1.1\,\mathrm{MPa}$）という低い圧力から単相 TS-I を形成し、$280\,\mathrm{K}$ でも $220\text{--}500\,\mathrm{bar}$ で単相 TS-I を維持する。表~\ref{tab:exp_proposals} に、高圧その場 PXRD およびラマン分光による実験検証に適した推奨条件をまとめる。
+図~\ref{fig:temp_grid} に $T = 260.0$、$273.15$、および $280.0\,\mathrm{K}$ の $P$--$y$ 相図グリッドを、図~\ref{fig:temp_summary} に固有窓幅と単相 TS-I 組成幅の温度変化を示す。$\mathrm{CH_3CF_3}$（$W_{\mathrm{wyk}} = 8.23\text{--}8.58\,\mathrm{kJ/mol}$）および $\mathrm{CF_3Cl}$（$8.25\text{--}8.51\,\mathrm{kJ/mol}$）の固有 Wyckoff 窓幅は、この温度範囲でほとんど変化しない。さらに、Hashimoto ら~\cite{hashimoto2010} の $Q_2 = 283.33\,\mathrm{K}$ を再現する $\mathrm{CH_3CF_3 + CO_2}$ および $\mathrm{CH_3CF_3 + C_2H_6}$ 混合系では、氷領域の $260\,\mathrm{K}$（$17\text{--}26\,\mathrm{bar}$ から出現）だけでなく、氷融点より高い液水領域 $T = 280\,\mathrm{K}$（$+7\,^\circ\mathrm{C}$）においても $29\text{--}44\,\mathrm{bar}$ から広い単相 $\mathrm{CS\text{-}I} \to \mathrm{TS\text{-}I} \to \mathrm{CS\text{-}II}$ 転移が出現する。$280\,\mathrm{K}$、$200\,\mathrm{bar}$ における TS-I の組成幅は、$\mathrm{CO_2}$ 系で $31\,\mathrm{mol\%}$、$\mathrm{C_2H_6}$ 系で $33\,\mathrm{mol\%}$ に達する。その後、$285\,\mathrm{K}$ で $Q_2$ を超えるため水和物相は消失する。一方、$\mathrm{CF_3Cl + C_2H_6}$ 系は $260\,\mathrm{K}$ で $11\,\mathrm{bar}$（$1.1\,\mathrm{MPa}$）という低い圧力から単相 TS-I を形成し、$280\,\mathrm{K}$ でも $220\text{--}500\,\mathrm{bar}$ で単相 TS-I を維持する。表~\ref{tab:exp_proposals} に、高圧その場 PXRD およびラマン分光による実験検証に適した推奨条件をまとめる。
 
 \begin{figure}[tbp]
   \centering
@@ -252,14 +319,14 @@
     $\mathrm{CH_3CF_3 + CO_2}$（第一推奨・液水） & 273--280 & 5--20 & 3.6--4.4 MPa & 23--62 mol\% (10--20 MPa, 273 K) \\
     $\mathrm{CH_3CF_3 + CO_2}$（粉末氷）        & 260--270 & 3--10 & 2.6 MPa      & 44--51 mol\% (3.5--5 MPa, 260 K) \\
     $\mathrm{CH_3CF_3 + C_2H_6}$（液水）         & 273--280 & 3.5--20 & 2.3--2.9 MPa & 22--40 mol\% (10--20 MPa) \\
-    $\mathrm{CF_3Cl + C_2H_6}$（広域単相）       & 260--273 & 2--50 & 1.1--4.9 MPa & 10--22 mol\% (10--50 MPa) \\
+    $\mathrm{CF_3Cl + C_2H_6}$（広域単相）       & 260--273 & 2--50 & 1.1--4.9 MPa & 10--25 mol\% (10--50 MPa) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{力場依存性および格子膨張に対する頑健性}
 
-得られた構造選択性が OPLS-AA 力場に固有のアーティファクトでないことを確認するため、$\mathrm{CH_3CF_3}$、$\mathrm{CF_3Cl}$、$\mathrm{c\text{-}C_3H_6}$、および $\mathrm{C_3H_8}$ について計 30 通りのモデル（全 9 ケージ）を評価した。具体的には、無電荷 LJ 単独モデル（$q = 0$）、ゲスト原子 $i$ と水酸素原子 $\mathrm{O}$ の LJ 直径に幾何平均結合則（$\sigma_{i\mathrm{O}} = \sqrt{\sigma_i \sigma_{\mathrm{O}}}$）を適用したモデル、実験気相双極子（$\mathrm{CH_3CF_3}$: $2.34\,\mathrm{D}$、$\mathrm{CF_3Cl}$: $0.50\,\mathrm{D}$）、GAFF~\cite{wang2004}、塩素原子の $\sigma$-hole 仮想サイトモデル、TraPPE-UA~\cite{martin1998}、および格子定数を $+1.0\%$ または $+1.5\%$ 等方膨張させたモデルを比較した（図~\ref{fig:ff_valid}）。
+得られた構造選択性が OPLS-AA 力場に固有のアーティファクトでないことを確認するため、$\mathrm{CH_3CF_3}$（8 モデル）、$\mathrm{CF_3Cl}$（8 モデル）、$\mathrm{c\text{-}C_3H_6}$（5 モデル）、および $\mathrm{C_3H_8}$（4 モデル）の計 25 モデル（全 9 ケージ）を評価した（図~\ref{fig:ff_valid}；これらに第 3.7 節の $\mathrm{CO_2}$・$\mathrm{C_2H_6}$ 比較用 5 モデルを加えて計 30 モデル）。具体的には、基準の OPLS-AA、無電荷 LJ 単独モデル（$q = 0$）、ゲスト原子 $i$ と水酸素原子 $\mathrm{O}$ の LJ 直径に幾何平均結合則（$\sigma_{i\mathrm{O}} = \sqrt{\sigma_i \sigma_{\mathrm{O}}}$）を適用したモデル、実験気相双極子（$\mathrm{CH_3CF_3}$: $2.34\,\mathrm{D}$、$\mathrm{CF_3Cl}$: $0.50\,\mathrm{D}$）、GAFF~\cite{wang2004}、$\mathrm{CF_3Cl}$ の塩素原子に $\sigma$-hole 仮想サイトを加えたモデル（図中の \texttt{+Cl sigma-hole}）、TraPPE-UA~\cite{martin1998}（$\mathrm{C_3H_8}$）、および格子定数を $+1.0\%$ または $+1.5\%$ 等方膨張させたモデルを比較した。
 
 \begin{figure}[tbp]
   \centering
@@ -279,7 +346,7 @@
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=0.98\textwidth]{deltaf_physical_origin.png}
-  \caption{実験較正シフト $\delta f_k$（図中では $\delta f_{\mathrm{anchor}}$ と表記）の物理的起源の分解。左（A）：OPLS-AA 基準と GAFF（Wang 2004＋実験双極子）のゲスト 1 モルあたり較正シフト、および $\mathrm{CH_3CF_3}$ におけるホスト水反応場の寄与。右（B）：大型ケージ比 $\alpha_c^S$（図中では $\nu_c$ と表記）を乗じた水 1 モルあたりの化学ポテンシャル補正量 $-\alpha_c^S \delta f_k$ の収束。}
+  \caption{実験較正シフト $\delta f_k$（図中では $\delta f_{\mathrm{anchor}}$ と表記）の物理的起源の分解。左（A）：OPLS-AA 基準と GAFF~\cite{wang2004}（実験双極子を含む）のゲスト 1 モルあたり較正シフト、および $\mathrm{CH_3CF_3}$ におけるホスト水反応場の寄与。右（B）：大型ケージ比 $\alpha_c^S$（図中では $\nu_c$ と表記）を乗じた水 1 モルあたりの化学ポテンシャル補正量 $-\alpha_c^S \delta f_k$ の収束。}
   \label{fig:deltaf_origin}
 \end{figure}
 
@@ -294,15 +361,15 @@
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=0.98\textwidth]{katsuta_hfc134a_pt_validation.png}
-  \caption{Katsuta ら（2013）の純 HFC-134a 高圧実験に対する検証。左（A）：$Q_2$ のみで較正した OPLS-AA $P$--$T$ 相図。右（B）：三相解離曲線（水和物–液水–液体 HFC-134a）の計算結果と実験の転移点（黄星：$65 \pm 1\,\mathrm{MPa}$, $282.2\,\mathrm{K}$）との比較。}
+  \caption{Katsuta ら~\cite{katsuta2013} の純 HFC-134a 高圧実験に対する検証。左（A）：$Q_2$ のみで較正した OPLS-AA $P$--$T$ 相図。右（B）：三相解離曲線（水和物–液水–液体 HFC-134a）の計算結果と実験の転移点（黄星：$65 \pm 1\,\mathrm{MPa}$, $282.2\,\mathrm{K}$）との比較。}
   \label{fig:katsuta}
 \end{figure}
 
 図~\ref{fig:katsuta} に計算結果を示す。ここから以下の 3 点が確認された。
 \begin{enumerate}
-  \item \textbf{低圧 CS-II 負勾配の再現}：$Q_2$（$283.19\,\mathrm{K}$）から高圧側へ伸びる CS-II の三相解離曲線（水和物–液水–液体 HFC-134a）は負の勾配 $dT/dP < 0$ をもち、Katsuta ら（2013）の実験転移点 $(65\,\mathrm{MPa}, 282.2\,\mathrm{K})$ の約 $0.1\,\mathrm{K}$ 以内を通過する。また解離エンタルピーの計算値は $143.5\,\mathrm{kJ/mol}$ であり、実験値（約 $140\,\mathrm{kJ/mol}$）とよく一致する。
+  \item \textbf{低圧 CS-II 負勾配の再現}：$Q_2$（$283.19\,\mathrm{K}$）から高圧側へ伸びる CS-II の三相解離曲線（水和物–液水–液体 HFC-134a）は負の勾配 $dT/dP < 0$ をもち、Katsuta ら~\cite{katsuta2013} の実験転移点 $(65\,\mathrm{MPa}, 282.2\,\mathrm{K})$ の約 $0.1\,\mathrm{K}$ 以内を通過する。また解離エンタルピーの計算値は $143.5\,\mathrm{kJ/mol}$ であり、実験値（約 $140\,\mathrm{kJ/mol}$）とよく一致する。
   \item \textbf{高圧転移圧の予測と格子膨張による上下限}：三相解離曲線の勾配が負から正へ急変する $\mathrm{CS\text{-}II} \to \mathrm{TS\text{-}I}$ 転移は、剛体 OPLS-AA モデルで $99\,\mathrm{MPa}$（$280.9\,\mathrm{K}$；さらに $183\,\mathrm{MPa}$ で $\mathrm{TS\text{-}I} \to \mathrm{CS\text{-}I}$）、$+1.0\%$ 格子膨張モデルで $27\,\mathrm{MPa}$（$283.3\,\mathrm{K}$）と予測された。実験値の $65\,\mathrm{MPa}$（$282.2\,\mathrm{K}$）は両者の中間に位置しており、約 $+0.5\%$ の現実的な格子緩和（ケージ半径の増加 $\Delta r \approx +0.02\,\text{\AA}$）に対応する。
-  \item \textbf{高圧その場 PXRD による検証仮説}：$100\,\mathrm{MPa}$、$280\,\mathrm{K}$ の TS-I 相における各ケージの占有率 $\theta_c$ は、大ケージが $\theta_{14i} = 99.6\%$、$\theta_{14j} = 99.9\%$、$\theta_{15} = 100.0\%$ であるのに対し、小ケージは $\theta_{12a} = 0.0\%$ である。TS-I の占有ケージのうち 80\% は 14 面体であり、小ケージは空のままである。このため、ラマン分光法だけでは「大ケージのみを占有する CS-I」と TS-I を区別することが難しい。したがって、Katsuta ら（2013）が $65\,\mathrm{MPa}$ 以上で見出した高圧相、あるいは $65\text{--}160\,\mathrm{MPa}$ の中間圧力領域に未確認の TS-I 相が存在する可能性がある。この仮説は、高圧その場 PXRD 測定によって直接検証できる。
+  \item \textbf{高圧その場 PXRD による検証仮説}：$100\,\mathrm{MPa}$、$280\,\mathrm{K}$ の TS-I 相における各ケージの占有率 $\theta_c$ は、大ケージが $\theta_{14i} = 99.6\%$、$\theta_{14j} = 99.9\%$、$\theta_{15} = 100.0\%$ であるのに対し、小ケージは $\theta_{12a} = 0.0\%$ である。TS-I の占有ケージのうち 80\% は 14 面体であり、小ケージは空のままである。このため、ラマン分光法だけでは「大ケージのみを占有する CS-I」と TS-I を区別することが難しい。したがって、Katsuta ら~\cite{katsuta2013} が $65\,\mathrm{MPa}$ 以上で見出した高圧相、あるいは $65\text{--}160\,\mathrm{MPa}$ の中間圧力領域に未確認の TS-I 相が存在する可能性がある。この仮説は、高圧その場 PXRD 測定によって直接検証できる。
 \end{enumerate}
 
 %====================================================================
@@ -312,12 +379,95 @@
 本研究では、全原子ケージ配置自由エネルギー計算、全 9 種類の結晶学的非等価ケージを区別した vdWP 理論、および PR-EOS に基づく厳密な二成分 VLE 計算を統合し、TS-I 包接水和物を形成する実在の低反応性ゲスト分子の設計則を確立した。主要な結論は以下の 4 点である。
 \begin{enumerate}
   \item 実在分子が VLE に妨げられず単相流体下で多段構造相転移（$\mathrm{CS\text{-}I} \leftrightarrow \mathrm{TS\text{-}I} \leftrightarrow \mathrm{CS\text{-}II}$）を誘起するためには、① 14・15・16 面体間の適切な立体選択性、② TS-I における Wyckoff \texttt{8j} 14 面体（$+0.062\,\text{\AA}$ の拡張）での選択的安定化、および ③ 低臨界温度（$T_c \lesssim 375\text{--}400\,\mathrm{K}$）の 3 条件が同時に満たされる必要がある。
-  \item Wyckoff \texttt{8i}/\texttt{8j} 分裂を厳密に考慮すると、$\mathrm{CH_3CF_3}$ や $\mathrm{CF_3Cl}$ などの固有 TS-I 安定窓幅は $6\text{--}10\,\mathrm{kJ/mol}$ へ拡大する一方、プロパン陰性対照の偽 TS-I 窓は全温度および全力場で完全にゼロへ消失する。これに対し、$\mathrm{Br_2}$ の TS-I 形成は剛体格子と対ポテンシャルでは再現できない多体ハロゲン結合と格子緩和に依存する。
+  \item Wyckoff \texttt{8i}/\texttt{8j} 分裂を厳密に考慮すると、$\mathrm{CH_3CF_3}$ や $\mathrm{CF_3Cl}$ などの固有 TS-I 安定窓幅は $6\text{--}10\,\mathrm{kJ/mol}$ へ拡大する一方、プロパン陰性対照の偽 TS-I 窓は全温度および全力場で完全にゼロへ消失する。これに対し、$\mathrm{Br_2}$ では剛体格子と非分極対ポテンシャルでは TS-I が再現されず、ハロゲン結合や分極・格子緩和など別の機構の寄与が必要であることが示唆された。
   \item 純成分の実験解離圧および上側四重点 $Q_2$ のみで較正した実在流体相図計算により、非オゾン破壊 HFC である $\mathrm{CH_3CF_3}$（HFC-143a）と $\mathrm{CO_2}$ または $\mathrm{C_2H_6}$ の混合系、ならびに $\mathrm{CF_3Cl}$（CFC-13）と $\mathrm{C_2H_6}$ の混合系では、氷領域（$260\,\mathrm{K}$）から液水領域（$280\,\mathrm{K}$）にわたる $2\text{--}50\,\mathrm{MPa}$ の単相流体領域で幅 $10\text{--}62\,\mathrm{mol\%}$ の TS-I 安定域と多段構造相転移が出現することを予言した。
-  \item 30 種類の力場および格子膨張モデルによる検証から、最有力候補の TS-I 選択性が力場に依存しないこと、格子膨張を考慮すると TS-I 出現圧がさらに低圧側へ移動すること、および水 1 モルあたりの較正オフセット $-\alpha_c^S \delta f_k$ が共通の範囲に収束することを示した。さらに、純 HFC-134a の $65\,\mathrm{MPa}$ 高圧相転移（Katsuta ら、2013）を $Q_2$ のみの較正で定量的に挟むことを確認し、高圧その場 PXRD 検証への具体的な指針を提示した。
+  \item 30 種類の力場および格子膨張モデルによる検証から、最有力候補の TS-I 選択性が力場に依存しないこと、格子膨張を考慮すると TS-I 出現圧がさらに低圧側へ移動すること、および水 1 モルあたりの較正オフセット $-\alpha_c^S \delta f_k$ が共通の範囲に収束することを示した。さらに、純 HFC-134a の $65\,\mathrm{MPa}$ 高圧相転移~\cite{katsuta2013} を $Q_2$ のみの較正で定量的に挟むことを確認し、高圧その場 PXRD 検証への具体的な指針を提示した。
 \end{enumerate}
 
 今後の課題としては、第 1 に柔軟格子 MD と自由エネルギー計算による $\mathrm{CH_3CF_3 + CO_2}$ 混合系および純 HFC-134a 高圧相境界の精密化、第 2 に $\mathrm{Br_2}$ 固有の多体ハロゲン結合の独立解析が挙げられる。さらに第 3 の課題として、CS-I と CS-II の 2 構造系に対して構築した閉鎖系の 3 次元非化学量論グランドポテンシャル相図の枠組み~\cite{matsumoto2026,matsumoto2026b} を、本研究の CS-I・TS-I・CS-II の 3 構造競合系へ拡張することが挙げられる。この拡張により、実際の閉鎖高圧セルにおける仕込み水比や温度の変化が引き起こす複雑な多相共存および多段構造相転移の全体像が明らかになる。
+
+\section*{データおよびコードの公開}
+
+本研究のケージ配置自由エネルギー計算および熱力学相図解析に用いた実装は、オープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}）および本研究の解析・作図スクリプト一式を収録したリポジトリ \texttt{M2026D}（\url{https://github.com/vitroid/M2026D}）にて公開する。
+
+\section*{謝辞および生成 AI 利用の宣言}
+
+本研究は JSPS 科研費（24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS, JPJS00420230010）、および岡崎共通研究施設 計算科学研究センター（課題番号 26-IMS-C031）の支援を受けた。包接水和物の構造選択性および熱力学について有益な議論をいただいた田中秀樹氏ならびに関係各位に感謝する。本論文の作成にあたり、著者はソフトウェア開発、数値検証スクリプト作成、文献照合および草稿執筆において AI アシスタント（Google Gemini）と協働した。物理定式化、全解析の設計・指揮、ならびにすべての数値結果・図表・引用の独立検証は著者が行い、本稿の科学的内容に対する全責任は著者が負う。
+
+\appendix
+\section{一次スクリーニング 31 分子の結晶構造検証一覧}
+
+表~\ref{tab:wave1_validation} に、第 3.1 節で述べた一次スクリーニング対象 31 分子（OPLS-AA 全原子モデル、$T = 273.15\,\mathrm{K}$）のケージ配置自由エネルギー差、解離圧における最安定構造の予測、および文献で報告されている実験結晶構造~\cite{stackelberg1954,davidson1973,kubota1984,sloan2008,hashimoto2010} の比較一覧を示す。単一の結晶構造が報告されている 22 分子すべて（22/22）で予測と実験が一致し、境界サイズ領域で両相が報告されている 3 分子でも予測はそのいずれかに一致した。なお、$\mathrm{CH_3I}$、$\mathrm{CH_2Cl_2}$、および $\mathrm{CHCl_3}$ のように蒸気圧の低い液状ハロメタンについては、古典実験におけるヘルパーガス共存下の複水和物を含め CS-II の 16 面体占有ゲストとして確立されている構造を記載した~\cite{stackelberg1954,davidson1973}。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{一次スクリーニング対象 31 分子（$273.15\,\mathrm{K}$、OPLS-AA 全原子配置積分）におけるケージ自由エネルギー差（単位：$\mathrm{kJ/mol}$）、予測最安定構造、および文献実験構造~\cite{stackelberg1954,davidson1973,kubota1984,sloan2008,hashimoto2010} の比較。}
+  \label{tab:wave1_validation}
+  \scriptsize
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{lrrcc|lrrcc}
+    \toprule
+    分子（冷媒番号） & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & 予測 & 実験 & 分子（冷媒番号） & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & 予測 & 実験 \\
+    \midrule
+    $\mathrm{CH_3F}$ (R-41)        &  1.26 & $-0.42$ & CS-I  & CS-I  & $\mathrm{CHCl_3}$ (R-20)$^\dagger$ & 20.64 & 20.28 & CS-II & CS-II \\
+    $\mathrm{CH_2F_2}$ (R-32)      &  2.11 & $-0.53$ & CS-I  & CS-I  & $\mathrm{CH_2\!=\!CHF}$ (R-1141)   &  4.34 &  0.73 & CS-I  & 未報告 \\
+    $\mathrm{CHF_3}$ (R-23)        &  2.86 & $-0.04$ & CS-I  & CS-I  & $\mathrm{CH_2\!=\!CF_2}$ (R-1132a) &  5.00 &  2.14 & CS-I  & 未報告 \\
+    $\mathrm{CF_4}$ (R-14)         &  4.34 &   0.85  & CS-I  & CS-I  & \textit{trans}-$\mathrm{CHF\!=\!CHF}$ & 6.12 & 0.70 & CS-I & 未報告 \\
+    $\mathrm{CH_3Cl}$ (R-40)       &  4.64 &   0.18  & CS-I  & CS-I  & \textit{cis}-$\mathrm{CHF\!=\!CHF}$   & 5.67 & 1.53 & CS-I & 未報告 \\
+    $\mathrm{CH_3Br}$ (R-40B1)     &  6.74 &   0.88  & CS-I  & CS-I  & $\mathrm{CH_2\!=\!CHCl}$ (R-1140)  & 10.13 &  4.39 & CS-II & CS-I/II \\
+    $\mathrm{CH_3I}$$^\dagger$     & 12.12 &   3.74  & CS-II & CS-II & $\mathrm{CF_2\!=\!CF_2}$ (TFE)     &  5.80 &  5.78 & CS-II & 未報告 \\
+    $\mathrm{CH_2ClF}$ (R-31)      &  6.34 &   0.48  & CS-I  & CS-I  & $\mathrm{C_2H_5F}$ (R-161)         &  6.77 &  0.75 & CS-I  & CS-I/II \\
+    $\mathrm{CHF_2Cl}$ (R-22)      &  7.30 &   1.94  & CS-I  & CS-I  & $\mathrm{CH_3CHF_2}$ (R-152a)      &  7.90 &  1.79 & CS-I  & CS-I/II \\
+    $\mathrm{CF_3Cl}$ (R-13)       & 11.82 &   3.97  & CS-II & CS-II & $\mathrm{CH_3CF_3}$ (R-143a)       & 10.81 &  3.70 & CS-II & CS-II \\
+    $\mathrm{CF_3Br}$ (Halon-1301) & 17.28 &   6.06  & CS-II & CS-II & $\mathrm{CH_2FCF_3}$ (R-134a)      & 12.48 &  4.50 & CS-II & CS-II \\
+    $\mathrm{CF_3I}$ (FIC-13I1)    & 33.85 &  11.59  & CS-II & CS-II & $\mathrm{C_2F_6}$ (R-116)          & 14.75 & 10.10 & CS-II & CS-II \\
+    $\mathrm{CHF_2Br}$ (Halon-1201)& 10.09 &   3.43  & CS-II & 未報告 & $\mathrm{C_2H_5Cl}$ (R-160)        & 14.07 &  4.58 & CS-II & CS-II \\
+    $\mathrm{CH_2Cl_2}$ (R-30)$^\dagger$ & 12.97 & 2.96 & CS-II & CS-II & $\mathrm{Cl_2}$（対照）       &  2.35 &  0.24 & CS-I  & CS-I \\
+    $\mathrm{CHCl_2F}$ (R-21)      & 13.04 &   6.38  & CS-II & CS-II & $\mathrm{SF_6}$（対照）             &  7.46 &  3.72 & CS-II & CS-II \\
+    $\mathrm{CF_2Cl_2}$ (R-12)     & 16.03 &  10.09  & CS-II & CS-II &                                    &       &       &       &       \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  {\scriptsize $^\dagger$ 蒸気圧の低い液状ハロメタンはヘルパーガスとの複水和物を含め CS-II 大ケージ占有ゲストとして分類~\cite{stackelberg1954,davidson1973}。}
+\end{table}
+
+\section{3 軸設計則 8 区分分類の基礎データ一覧}
+
+表~\ref{tab:all_design_data} に、第 3.2 節の 8 区分分類表（表~\ref{tab:design_8class}）の根拠となる全 37 分子（二次スクリーニングの低臨界温度 25 分子、一次スクリーニングから抽出した高 $T_c$ 対照 11 分子、および $\mathrm{Br_2}$ Buckingham 対照モデル）の臨界温度 $T_c$（NIST 値）、ケージ配置自由エネルギー差、Wyckoff \texttt{8i}/\texttt{8j} 分裂、および分類区分をまとめて示す。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{表~\ref{tab:design_8class} の 8 区分分類に用いた全 37 分子の基礎データ一覧（$273.15\,\mathrm{K}$、エネルギー単位：$\mathrm{kJ/mol}$、$T_c$ の単位：$\mathrm{K}$）。分類基準：① $10 \le f_{14}\!-\!f_{15} \le 18$ かつ $1.8 \le f_{15}\!-\!f_{16} \le 7.5$、② $\Delta(8j) \le -1.2$ かつ $\Delta(8i)+\Delta(8j) < 0$、③ $T_c \le 400$。}
+  \label{tab:all_design_data}
+  \scriptsize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{clrrrrr|clrrrrr}
+    \toprule
+    区分 & 分子 & $T_c$ & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & $\Delta(8i)$ & $\Delta(8j)$ & 区分 & 分子 & $T_c$ & $f_{14}\!-\!f_{15}$ & $f_{15}\!-\!f_{16}$ & $\Delta(8i)$ & $\Delta(8j)$ \\
+    \midrule
+    1 & $\mathrm{CF_3Br}$        & 340.1 & 17.29 &  6.07 & $+0.67$ & $-6.05$ & 5 & HFO-1234ze(E)          & 382.5 & 57.35 & 26.96 & $-2.22$ & $-16.72$ \\
+    1 & $\mathrm{CF_3Cl}$        & 302.0 & 11.91 &  3.97 & $+0.53$ & $-2.73$ & 5 & $\mathrm{CF_3I}$       & 396.5 & 33.85 & 11.59 & $+1.07$ & $-14.82$ \\
+    1 & $\mathrm{CHF_2CHF_2}$    & 391.7 & 13.73 &  4.32 & $+0.67$ & $-2.46$ & 6 & $\mathrm{CH_3Br}$      & 431.4 &  6.74 &  0.88 & $+0.28$ & $-1.35$ \\
+    1 & $\mathrm{CH_3CF_3}$      & 345.9 & 11.01 &  3.68 & $+0.58$ & $-2.45$ & 7 & $\mathrm{CH_2FCH_2F}$  & 386.7 &  8.67 &  1.59 & $+0.11$ & $-1.04$ \\
+    1 & $\mathrm{CH_2FCF_3}$     & 374.2 & 12.46 &  4.50 & $+0.93$ & $-2.19$ & 7 & $\mathrm{CH_3CHF_2}$   & 386.4 &  7.82 &  1.82 & $-0.08$ & $-0.97$ \\
+    1 & $\mathrm{CHF_2CF_3}$     & 339.2 & 12.97 &  7.23 & $+1.16$ & $-1.75$ & 7 & $\mathrm{CHF_2Cl}$     & 369.3 &  7.26 &  1.99 & $-0.12$ & $-0.69$ \\
+    2 & $\mathrm{CHF_2Br}$       & 412.0 & 10.09 &  3.43 & $-0.43$ & $-1.75$ & 7 & $\mathrm{NF_3}$        & 239.3 &  2.13 &  0.00 & $+0.12$ & $-0.12$ \\
+    2 & $\mathrm{CH_3I}$         & 528.0 & 12.12 &  3.74 & $+1.34$ & $-1.82$ & 7 & $\mathrm{CH_2\!=\!CF_2}$ & 303.3 & 5.11 & 2.15 & $+0.30$ & $-0.07$ \\
+    3 & $\mathrm{c\text{-}C_3H_6}$ & 398.3 & 10.67 & 1.90 & $+0.25$ & $-0.20$ & 7 & $\mathrm{C_2F_4}$      & 307.3 &  5.77 &  5.81 & $+1.00$ & $+2.17$ \\
+    3 & $\mathrm{C_3H_6}$        & 364.2 & 12.56 &  5.97 & $+0.76$ & $-0.84$ & 7 & $\mathrm{SF_6}$        & 318.8 &  7.38 &  3.74 & $+1.05$ & $-0.03$ \\
+    3 & $\mathrm{C_3H_8}$        & 369.9 & 15.52 &  6.96 & $+0.24$ & $+0.99$ & 7 & $\mathrm{CF_2\!=\!CFH}$ & 331.7 & 6.53 & 2.86 & $+0.15$ & $+0.66$ \\
+    4 & $\mathrm{CH_3OCH_3}$     & 400.4 & 10.54 &  5.30 & $+0.51$ & $-0.50$ & 7 & $\mathrm{SO_2F_2}$     & 369.7 &  5.91 &  1.02 & $+0.48$ & $+0.03$ \\
+    4 & $\mathrm{CH_2\!=\!CHCl}$ & 425.0 & 10.13 &  4.39 & $+1.04$ & $+1.07$ & 7 & $\mathrm{CF_3OCH_3}$   & 377.9 & 25.31 & 12.29 & $+0.56$ & $+1.05$ \\
+    4 & $\mathrm{CHCl_2F}$       & 451.6 & 13.04 &  6.38 & $-0.54$ & $+1.77$ & 7 & $\mathrm{CF_2\!=\!CFCl}$ & 378.9 & 17.84 & 14.17 & $-1.98$ & $+6.36$ \\
+    4 & $\mathrm{C_2H_5Cl}$      & 460.4 & 14.07 &  4.58 & $+0.48$ & $+2.02$ & 8 & $\mathrm{CH_3Cl}$      & 416.3 &  4.64 &  0.18 & $+0.17$ & $-0.74$ \\
+    4 & $\mathrm{CH_2Cl_2}$      & 510.0 & 12.97 &  2.96 & $-0.84$ & $+1.31$ & 8 & $\mathrm{Cl_2}$        & 417.0 &  2.35 &  0.24 & $+0.27$ & $-0.26$ \\
+    5 & $\mathrm{C_2F_6}$        & 293.0 & 14.71 & 10.17 & $+2.32$ & $-3.51$ & 8 & $\mathrm{CHCl_3}$      & 536.4 & 20.64 & 20.28 & $+1.30$ & $+4.58$ \\
+    5 & $\mathrm{C_2F_5Cl}$      & 353.1 & 32.01 & 20.13 & $+1.28$ & $-1.92$ & 8 & $\mathrm{Br_2}$ (Buck.) & 588.0 & 5.05 & 2.11 & $+0.32$ & $-0.59$ \\
+    5 & HFO-1234yf               & 367.9 & 38.68 & 17.23 & $+3.70$ & $-7.50$ &   &                        &       &       &       &         &         \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

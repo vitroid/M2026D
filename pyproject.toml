@@ -1,8 +1,9 @@
 [project]
 name = "brch"
 version = "0.1.0"
-description = "Molecular screening of bromine and low-reactivity halocarbon phase-change agents for mixed clathrate hydrates"
-readme = "PLAN.md"
+description = "Real-molecule design rules and phase diagrams for tetragonal structure I (TS-I) clathrate hydrates"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0",
@@ -13,7 +14,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-vdwp = { path = "../vdwp", editable = true }
+vdwp = { git = "https://github.com/vitroid/vdwp.git", tag = "M2026D" }
 
 [build-system]
 requires = ["hatchling"]

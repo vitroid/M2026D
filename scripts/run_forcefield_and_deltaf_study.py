@@ -531,10 +531,10 @@ def render_deltaf_origin_figure(records: list[dict], pol_data: dict, out_png: Pa
 
     ax2.axhspan(
         0.25,
-        0.42,
+        0.52,
         color="#edc948",
         alpha=0.25,
-        label=r"Universal rigid-TIP4P/Ice band ($0.25\text{–}0.42\ \mathrm{kJ/mol\ H_2O}$)",
+        label=r"Universal rigid-TIP4P/Ice band ($0.25\text{–}0.52\ \mathrm{kJ/mol\ H_2O}$)",
     )
     ax2.bar(x - w / 2, opls_pw, w, color="#4e79a7", edgecolor="black", lw=0.7, label="Baseline (OPLS-AA / EPM2 / TraPPE)")
     ax2.bar(x[2:] + w / 2, gaff_pw[2:], w, color="#e15759", edgecolor="black", lw=0.7, label="GAFF (Wang 2004 + exp. dipole)")
@@ -562,6 +562,163 @@ def render_deltaf_origin_figure(records: list[dict], pol_data: dict, out_png: Pa
     print(f"Saved -> {out_png}")
 
 
+def render_ff_validation_figure(records: list[dict], out_png: Path) -> None:
+    rec_by_key = {(r["guest"], r["variant"]): r for r in records}
+    fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 6.2), dpi=180)
+    plot_groups = [
+        ("CH3CF3", ["OPLS-AA (baseline)", "OPLS-AA (LJ-only, q=0)", "OPLS-AA (Geom rule)", "OPLS-AA (Exp mu=2.34D)", "GAFF (Exp mu=2.34D)", "GAFF (1.14x mu=2.67D)", "OPLS-AA (Cage +1.0%)", "OPLS-AA (Cage +1.5%)"], "#e15759"),
+        ("CF3Cl", ["OPLS-AA (baseline)", "OPLS-AA (LJ-only, q=0)", "OPLS-AA (Geom rule)", "OPLS-AA (Exp mu=0.50D)", "GAFF (Exp mu=0.50D)", "GAFF (+Cl sigma-hole)", "OPLS-AA (Cage +1.0%)", "OPLS-AA (Cage +1.5%)"], "#4e79a7"),
+        ("cC3H6", ["OPLS-AA (baseline)", "OPLS-AA (LJ-only, q=0)", "OPLS-AA (Geom rule)", "GAFF (Wang 2004)", "OPLS-AA (Cage +1.0%)"], "#59a14f"),
+        ("C3H8", ["OPLS-AA (baseline)", "GAFF (Wang 2004)", "TraPPE-UA (1998)", "OPLS-AA (Cage +1.0%)"], "#7f7f7f"),
+    ]
+
+    y_labels, d8j_vals, w_vals, bar_cols = [], [], [], []
+    for g, variants, col in plot_groups:
+        for v in variants:
+            r = rec_by_key[(g, v)]
+            short_v = v.replace("OPLS-AA ", "OPLS ").replace("(baseline)", "(base)").replace("(LJ-only, q=0)", "(q=0)").replace("(Wang 2004)", "").strip()
+            y_labels.append(f"{g}: {short_v}")
+            d8j_vals.append(r["d_8j"])
+            w_vals.append(r["W_wyk_kj"])
+            bar_cols.append(col)
+
+    y_pos = np.arange(len(y_labels))
+    ax1.barh(y_pos, d8j_vals, color=bar_cols, edgecolor="black", linewidth=0.6, alpha=0.88)
+    ax1.axvline(0.0, color="black", lw=1.0)
+    ax1.set_yticks(y_pos)
+    ax1.set_yticklabels(y_labels, fontsize=8.0)
+    ax1.invert_yaxis()
+    ax1.set_xlabel(r"Wyckoff 8j stabilization $\Delta f_{14}(8j) = f_{14}(\mathrm{TS1\text{-}8j}) - f_{14}(\mathrm{CS1})$ [kJ/mol]", fontsize=9.5)
+    ax1.set_title("A. Wyckoff 8j Stabilization Across Force Fields", fontsize=11)
+    ax1.grid(True, axis="x", alpha=0.3)
+
+    ax2.barh(y_pos, w_vals, color=bar_cols, edgecolor="black", linewidth=0.6, alpha=0.88)
+    ax2.set_yticks(y_pos)
+    ax2.set_yticklabels([])
+    ax2.invert_yaxis()
+    ax2.set_xlabel(r"Intrinsic 9-cage Wyckoff TS-I window $W_{\mathrm{wyk}}$ [kJ/mol]", fontsize=9.5)
+    ax2.set_title("B. Intrinsic TS-I Window Robustness (C3H8 = 0 in all FFs)", fontsize=11)
+    ax2.grid(True, axis="x", alpha=0.3)
+    for yp, wv in zip(y_pos, w_vals):
+        ax2.text(wv + 0.18, yp, f"{wv:.2f}", va="center", fontsize=7.6)
+    ax2.set_xlim(0.0, max(w_vals) + 1.8)
+
+    fig1.suptitle("Force-Field, Dipole, Combining-Rule, Cl sigma-hole, and Lattice-Expansion Cross-Check (273.15 K)", fontsize=11.0, y=0.985)
+    fig1.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
+    fig1.savefig(out_png, dpi=180)
+    plt.close(fig1)
+    print(f"Saved -> {out_png}")
+
+
+def compute_delta_f_decomposition(records: list[dict], pol_data: dict) -> dict[str, dict]:
+    """Build quantitative delta_f physical decomposition dictionary from current records."""
+    rec_by_key = {(r["guest"], r["variant"]): r for r in records}
+    decomp: dict[str, dict] = {}
+    for g in ("CO2", "C2H6", "CH3CF3", "CF3Cl", "cC3H6", "C3H8"):
+        base_v = "EPM2 (baseline)" if g == "CO2" else ("TraPPE-UA (baseline)" if g == "C2H6" else "OPLS-AA (baseline)")
+        r_base = rec_by_key[(g, base_v)]
+        df_req = r_base["df_anchor_exp_pdiss_kj"]
+        p_cage = pol_data["guest_polarization"][g]["primary_cage"]
+
+        d_pol_g = pol_data["guest_polarization"][g]["guest_pol_primary_kj"]
+        d_rf_h = pol_data["guest_polarization"][g]["host_rf_librational_kj"]
+
+        geom_key = (g, "OPLS-AA (Geom rule)")
+        d_comb = (rec_by_key[geom_key]["f"][p_cage] - r_base["f"][p_cage]) if geom_key in rec_by_key else 0.0
+
+        expd_key = (g, "OPLS-AA (Exp mu=2.34D)") if g == "CH3CF3" else ((g, "OPLS-AA (Exp mu=0.50D)") if g == "CF3Cl" else None)
+        d_dip = (rec_by_key[expd_key]["f"][p_cage] - r_base["f"][p_cage]) if (expd_key and expd_key in rec_by_key) else 0.0
+
+        exp1_key = (g, "EPM2 (Cage +1.0%)") if g == "CO2" else ((g, "TraPPE-UA (Cage +1.0%)") if g == "C2H6" else (g, "OPLS-AA (Cage +1.0%)"))
+        d_exp1 = rec_by_key[exp1_key]["f"][p_cage] - r_base["f"][p_cage]
+
+        total_est = d_pol_g + d_rf_h + d_comb + d_dip + d_exp1
+        resid = df_req - total_est
+        decomp[g] = {
+            "primary_cage": p_cage,
+            "df_required_kj": df_req,
+            "guest_induction_kj": d_pol_g,
+            "host_reaction_field_kj": d_rf_h,
+            "combining_rule_geom_kj": d_comb,
+            "dipole_correction_kj": d_dip,
+            "cage_expansion_1pct_kj": d_exp1,
+            "sum_physical_kj": total_est,
+            "residual_kj": resid,
+        }
+    return decomp
+
+
+def _dmu_struct_multi(
+    temperature: float,
+    nw: float,
+    cage_counts: tuple[tuple[str, float], ...],
+    guests_f: tuple[dict[str, float], ...],
+    guests_mu: tuple[float, ...],
+) -> float:
+    rt = pc.NkB * temperature
+    beta = 1.0 / rt
+    total = 0.0
+    for key, cnt in cage_counts:
+        exps = [beta * (mu - f[key]) for f, mu in zip(guests_f, guests_mu, strict=True)]
+        m = max(0.0, *exps)
+        total += cnt * (m + math.log(math.exp(-m) + sum(math.exp(e - m) for e in exps)))
+    return float(-rt * total / nw)
+
+
+def compute_gaff_binary_verification(records: list[dict]) -> dict[str, dict]:
+    """Verify binary real-fluid phase behavior under GAFF using current experimental anchors."""
+    rec_by_key = {(r["guest"], r["variant"]): r for r in records}
+    pairs = [
+        ("CH3CF3", "GAFF (Exp mu=2.34D)", "CO2", "EPM2 (baseline)"),
+        ("CH3CF3", "GAFF (Exp mu=2.34D)", "C2H6", "TraPPE-UA (baseline)"),
+        ("CF3Cl", "GAFF (Exp mu=0.50D)", "C2H6", "TraPPE-UA (baseline)"),
+    ]
+    out: dict[str, dict] = {}
+    for ag, ag_v, pt, pt_v in pairs:
+        r_ag = rec_by_key[(ag, ag_v)]
+        r_pt = rec_by_key[(pt, pt_v)]
+        dfa = float(r_ag["df_anchor_exp_pdiss_kj"])
+        dfp = float(r_pt["df_anchor_exp_pdiss_kj"])
+        f_ag = {k: v + dfa for k, v in r_ag["f"].items()}
+        f_pt = {k: v + dfp for k, v in r_pt["f"].items()}
+        g1, g2 = EOS_GUESTS[pt], EOS_GUESTS[ag]
+        isobars: dict[str, dict] = {}
+        for P_bar in (50.0, 100.0, 200.0, 500.0, 1000.0):
+            p_pa = P_bar * 1e5
+            curve = eos.compute_binary_fluid_curve(T_REF, p_pa, (g1, g2), use_eos=True, n_pts=200)
+            mu_e = mu_empty_at_pressure(p_pa)
+            mu_w = mu_water_ref_at_pressure(T_REF, p_pa)
+            order = np.argsort(curve.y2)
+            seq: list[str] = []
+            trans: list[list] = []
+            ts1_ys: list[float] = []
+            for idx in order:
+                y = float(curve.y2[idx])
+                f1_pa, f2_pa = float(curve.f1[idx]), float(curve.f2[idx])
+                if f2_pa <= 0.0:
+                    mu1 = float(chempot.ideal_gas_chemical_potential(T_REF, f1_pa))
+                    dmu = {s: _dmu_struct_multi(T_REF, nw, cc, (f_pt,), (mu1,)) for s, (nw, cc) in FULL_CAGES.items()}
+                elif f1_pa <= 0.0:
+                    mu2 = float(chempot.ideal_gas_chemical_potential(T_REF, f2_pa))
+                    dmu = {s: _dmu_struct_multi(T_REF, nw, cc, (f_ag,), (mu2,)) for s, (nw, cc) in FULL_CAGES.items()}
+                else:
+                    mu1 = float(chempot.ideal_gas_chemical_potential(T_REF, f1_pa))
+                    mu2 = float(chempot.ideal_gas_chemical_potential(T_REF, f2_pa))
+                    dmu = {s: _dmu_struct_multi(T_REF, nw, cc, (f_pt, f_ag), (mu1, mu2)) for s, (nw, cc) in FULL_CAGES.items()}
+                st, _ = best_hydrate_structure(dmu, mu_e=mu_e, mu_water_ref=mu_w)
+                lb = "Water" if st is None else st
+                if lb == "TS1":
+                    ts1_ys.append(y)
+                if not seq or seq[-1] != lb:
+                    if seq:
+                        trans.append([y, seq[-1], lb])
+                    seq.append(lb)
+            w_pct = 100.0 * (max(ts1_ys) - min(ts1_ys)) if (curve.vle_pinch is None and len(ts1_ys) >= 2) else 0.0
+            isobars[f"{int(P_bar)}bar"] = {"seq": seq, "ts1_width_pct": w_pct, "transitions": trans}
+        out[f"{ag}_{pt}"] = {"df_agent": dfa, "df_partner": dfp, "isobars": isobars}
+    return out
+
+
 def main() -> None:
     if "--replot-only" in sys.argv:
         for e in build_low_tc_library():
@@ -569,7 +726,11 @@ def main() -> None:
         saved = json.loads(OUT_JSON.read_text(encoding="utf-8"))
         for r in saved["records"]:
             r.update(_analyze_9cage_f(r["guest"], r["f"]))
+        saved["delta_f_decomposition"] = compute_delta_f_decomposition(saved["records"], saved["polarization_analysis"])
+        saved["gaff_binary_verification"] = compute_gaff_binary_verification(saved["records"])
         OUT_JSON.write_text(json.dumps(saved, indent=2), encoding="utf-8")
+        print(f"Updated -> {OUT_JSON}")
+        render_ff_validation_figure(saved["records"], OUT_FF_PNG)
         render_deltaf_origin_figure(saved["records"], saved["polarization_analysis"], OUT_DF_PNG)
         return
 
@@ -720,94 +881,21 @@ def main() -> None:
     for ck, st in pol_data["cage_E_field_stats"].items():
         print(f"  {ck:8s}: E_rms = {st['E_rms_V_per_nm']:.2f} V/nm")
 
-    rec_by_key = {(r["guest"], r["variant"]): r for r in records}
-    decomp: dict[str, dict] = {}
+    decomp = compute_delta_f_decomposition(records, pol_data)
+    gaff_bin = compute_gaff_binary_verification(records)
     print(
         f"\n{'Guest':7s} | {'df_req':>7s} | {'d_pol(g)':>8s} {'d_RF(h)':>8s} {'d_comb':>7s} "
         f"{'d_dip':>7s} {'d_exp1%':>8s} | {'Sum(est)':>8s} {'Resid':>7s}"
     )
     print("-" * 88)
-    for g in ("CO2", "C2H6", "CH3CF3", "CF3Cl", "cC3H6", "C3H8"):
-        base_v = "EPM2 (baseline)" if g == "CO2" else ("TraPPE-UA (baseline)" if g == "C2H6" else "OPLS-AA (baseline)")
-        r_base = rec_by_key[(g, base_v)]
-        df_req = r_base["df_anchor_exp_pdiss_kj"]
-        p_cage = pol_data["guest_polarization"][g]["primary_cage"]
-
-        d_pol_g = pol_data["guest_polarization"][g]["guest_pol_primary_kj"]
-        d_rf_h = pol_data["guest_polarization"][g]["host_rf_librational_kj"]
-
-        geom_key = (g, "OPLS-AA (Geom rule)")
-        d_comb = (rec_by_key[geom_key]["f"][p_cage] - r_base["f"][p_cage]) if geom_key in rec_by_key else 0.0
-
-        expd_key = (g, "OPLS-AA (Exp mu=2.34D)") if g == "CH3CF3" else ((g, "OPLS-AA (Exp mu=0.50D)") if g == "CF3Cl" else None)
-        d_dip = (rec_by_key[expd_key]["f"][p_cage] - r_base["f"][p_cage]) if (expd_key and expd_key in rec_by_key) else 0.0
-
-        exp1_key = (g, "EPM2 (Cage +1.0%)") if g == "CO2" else ((g, "TraPPE-UA (Cage +1.0%)") if g == "C2H6" else (g, "OPLS-AA (Cage +1.0%)"))
-        d_exp1 = rec_by_key[exp1_key]["f"][p_cage] - r_base["f"][p_cage]
-
-        total_est = d_pol_g + d_rf_h + d_comb + d_dip + d_exp1
-        resid = df_req - total_est
-        decomp[g] = {
-            "primary_cage": p_cage,
-            "df_required_kj": df_req,
-            "guest_induction_kj": d_pol_g,
-            "host_reaction_field_kj": d_rf_h,
-            "combining_rule_geom_kj": d_comb,
-            "dipole_correction_kj": d_dip,
-            "cage_expansion_1pct_kj": d_exp1,
-            "sum_physical_kj": total_est,
-            "residual_kj": resid,
-        }
+    for g, d in decomp.items():
         print(
-            f"{g:7s} | {df_req:+7.2f} | {d_pol_g:+8.2f} {d_rf_h:+8.2f} {d_comb:+7.2f} "
-            f"{d_dip:+7.2f} {d_exp1:+8.2f} | {total_est:+8.2f} {resid:+7.2f}"
+            f"{g:7s} | {d['df_required_kj']:+7.2f} | {d['guest_induction_kj']:+8.2f} {d['host_reaction_field_kj']:+8.2f} {d['combining_rule_geom_kj']:+7.2f} "
+            f"{d['dipole_correction_kj']:+7.2f} {d['cage_expansion_1pct_kj']:+8.2f} | {d['sum_physical_kj']:+8.2f} {d['residual_kj']:+7.2f}"
         )
 
     # --- Figure 1: Force-field robustness of Wyckoff 8j stabilization & W_wyk ---
-    fig1, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.4), dpi=180)
-    plot_groups = [
-        ("CH3CF3", ["OPLS-AA (baseline)", "OPLS-AA (LJ-only, q=0)", "OPLS-AA (Geom rule)", "OPLS-AA (Exp mu=2.34D)", "GAFF (Exp mu=2.34D)", "GAFF (1.14x mu=2.67D)", "OPLS-AA (Cage +1.0%)"], "#e15759"),
-        ("CF3Cl", ["OPLS-AA (baseline)", "OPLS-AA (LJ-only, q=0)", "OPLS-AA (Geom rule)", "OPLS-AA (Exp mu=0.50D)", "GAFF (Exp mu=0.50D)", "GAFF (+Cl sigma-hole)", "OPLS-AA (Cage +1.0%)"], "#4e79a7"),
-        ("cC3H6", ["OPLS-AA (baseline)", "OPLS-AA (LJ-only, q=0)", "GAFF (Wang 2004)", "OPLS-AA (Cage +1.0%)"], "#59a14f"),
-        ("C3H8", ["OPLS-AA (baseline)", "GAFF (Wang 2004)", "TraPPE-UA (1998)"], "#7f7f7f"),
-    ]
-
-    y_labels, d8j_vals, w_vals, bar_cols = [], [], [], []
-    for g, variants, col in plot_groups:
-        for v in variants:
-            r = rec_by_key[(g, v)]
-            short_v = v.replace("OPLS-AA ", "OPLS ").replace("(baseline)", "(base)").replace("(LJ-only, q=0)", "(q=0)").replace("(Wang 2004)", "").strip()
-            y_labels.append(f"{g}: {short_v}")
-            d8j_vals.append(r["d_8j"])
-            w_vals.append(r["W_wyk_kj"])
-            bar_cols.append(col)
-
-    y_pos = np.arange(len(y_labels))
-    ax1.barh(y_pos, d8j_vals, color=bar_cols, edgecolor="black", linewidth=0.6, alpha=0.88)
-    ax1.axvline(0.0, color="black", lw=1.0)
-    ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(y_labels, fontsize=8.0)
-    ax1.invert_yaxis()
-    ax1.set_xlabel(r"Wyckoff 8j stabilization $\Delta f_{14}(8j) = f_{14}(\mathrm{TS1\text{-}8j}) - f_{14}(\mathrm{CS1})$ [kJ/mol]", fontsize=9.5)
-    ax1.set_title("A. Wyckoff 8j Stabilization Across Force Fields", fontsize=11)
-    ax1.grid(True, axis="x", alpha=0.3)
-
-    ax2.barh(y_pos, w_vals, color=bar_cols, edgecolor="black", linewidth=0.6, alpha=0.88)
-    ax2.set_yticks(y_pos)
-    ax2.set_yticklabels([])
-    ax2.invert_yaxis()
-    ax2.set_xlabel(r"Intrinsic 9-cage Wyckoff TS-I window $W_{\mathrm{wyk}}$ [kJ/mol]", fontsize=9.5)
-    ax2.set_title("B. Intrinsic TS-I Window Robustness (C3H8 = 0 in all FFs)", fontsize=11)
-    ax2.grid(True, axis="x", alpha=0.3)
-    for yp, wv in zip(y_pos, w_vals):
-        ax2.text(wv + 0.18, yp, f"{wv:.2f}", va="center", fontsize=7.6)
-    ax2.set_xlim(0.0, max(w_vals) + 1.8)
-
-    fig1.suptitle("Force-Field, Dipole, Combining-Rule, and Lattice-Expansion Cross-Check (Full 9-Cage Wyckoff, 273.15 K)", fontsize=11.5, y=0.985)
-    fig1.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
-    fig1.savefig(OUT_FF_PNG, dpi=180)
-    plt.close(fig1)
-    print(f"\nSaved -> {OUT_FF_PNG}")
+    render_ff_validation_figure(records, OUT_FF_PNG)
 
     # --- Figure 2: Quantitative Physical Decomposition of delta_f ---
     render_deltaf_origin_figure(records, pol_data, OUT_DF_PNG)
@@ -819,6 +907,7 @@ def main() -> None:
                 "records": records,
                 "polarization_analysis": pol_data,
                 "delta_f_decomposition": decomp,
+                "gaff_binary_verification": gaff_bin,
             },
             indent=2,
         ),

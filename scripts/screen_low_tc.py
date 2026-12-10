@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -250,8 +251,12 @@ def main() -> None:
     )
     print(f"\nSaved -> {OUT_JSON}")
 
-    # Generate 2-panel summary plot
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.6), dpi=180)
+    render_low_tc_map(records, OUT_PNG)
+
+
+def render_low_tc_map(records: list[dict], out_png: Path) -> None:
+    """Render 2-panel low-Tc cage-selectivity and Wyckoff 8i/8j stabilization map."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.8), dpi=180)
 
     # Panel A: Effective (TS1-14_mean - f15) vs (f15 - f16), colored by Tc, size by W_wyk
     xs = [r["f"]["15"] - r["f"]["16"] for r in records]
@@ -264,15 +269,42 @@ def main() -> None:
         s=[45 + 45 * w for w in ws], edgecolors=["black" if w > 0 else "gray" for w in ws],
         linewidths=[1.5 if w > 0 else 0.7 for w in ws], zorder=3,
     )
+    offsets_a: dict[str, tuple[float, float, bool]] = {
+        "CHF2CHF2": (12, 12, True),
+        "CH2FCF3": (14, -4, True),
+        "CF3Cl": (-46, 12, True),
+        "CH3CF3": (-48, -14, True),
+        "CF3Br": (-16, 18, False),
+        "C3H8": (7, 4, False),
+        "C3H6": (7, -11, False),
+        "CHF2CF3": (9, 4, False),
+        "CH3OCH3": (7, -3, False),
+        "cC3H6": (-46, 6, False),
+        "CH2FCH2F": (9, 10, True),
+        "CH3CHF2": (-50, 2, True),
+        "CHF2Cl": (10, -15, True),
+        "CF2CFH": (10, -8, True),
+        "SF6": (8, 5, False),
+        "SO2F2": (-32, -12, False),
+        "CH2CF2": (7, -7, False),
+        "C2F4": (7, 2, False),
+        "C2F6": (-12, 12, False),
+        "NF3": (7, 3, False),
+    }
     for r, x, y in zip(records, xs, ys):
-        if -1.0 <= x <= 12.0 and -2.0 <= y <= 24.0:
+        if -0.8 <= x <= 11.4 and 0.0 <= y <= 19.5:
             fw = "bold" if r["wyk_ts1_width_kj"] > 0.5 else "normal"
-            ax1.annotate(r["code"], (x, y), xytext=(4, 3), textcoords="offset points", fontsize=7.5, fontweight=fw)
+            dx, dy, use_arr = offsets_a.get(r["code"], (5, 3, False))
+            arr = dict(arrowstyle="-", color="gray", lw=0.6, shrinkA=0, shrinkB=4) if use_arr else None
+            ax1.annotate(
+                r["code"], (x, y), xytext=(dx, dy), textcoords="offset points",
+                fontsize=7.6, fontweight=fw, arrowprops=arr, zorder=5,
+            )
 
     cbar = fig.colorbar(sc, ax=ax1, pad=0.02)
     cbar.set_label(r"Critical temperature $T_c$ [K]", fontsize=9.5)
-    ax1.set_xlim(-1.0, 11.5)
-    ax1.set_ylim(-2.0, 23.0)
+    ax1.set_xlim(-0.8, 11.4)
+    ax1.set_ylim(0.5, 19.0)
     ax1.set_xlabel(r"$f_{15} - f_{16}$ [kJ/mol]", fontsize=10.5)
     ax1.set_ylabel(r"$\bar{f}_{14}^{\mathrm{TS1}} - f_{15}$ [kJ/mol]", fontsize=10.5)
     ax1.set_title("A. Low-$T_c$ Cage-Selectivity Map (size $\\propto$ TS-I window)", fontsize=11)
@@ -287,18 +319,47 @@ def main() -> None:
     )
     ax2.axhline(0.0, color="gray", ls="--", lw=0.8)
     ax2.axvline(0.0, color="gray", ls="--", lw=0.8)
-    # Line d8i + d8j = 0 (net zero mean stabilization)
-    lim_x = np.linspace(-2.5, 4.5, 50)
+    lim_x = np.linspace(-1.0, 3.2, 50)
     ax2.plot(lim_x, -lim_x, color="crimson", ls=":", lw=1.1, label=r"$\Delta f_{14}(8i)+\Delta f_{14}(8j)=0$")
+
+    offsets_b: dict[str, tuple[float, float, bool]] = {
+        "CH3CF3": (-58, 10, True),
+        "CHF2CHF2": (-6, -34, True),
+        "CF3Cl": (-48, -16, True),
+        "CH2FCF3": (22, -14, True),
+        "CHF2CF3": (14, 14, True),
+        "C2F5Cl": (22, -2, True),
+        "CF3Br": (10, 2, False),
+        "C2F6": (-16, 10, False),
+        "CH3CHF2": (-56, -2, True),
+        "CH2FCH2F": (10, -16, True),
+        "CHF2Cl": (-48, 8, True),
+        "C3H6": (9, -4, False),
+        "CH3OCH3": (10, -4, False),
+        "NF3": (-36, -18, True),
+        "cC3H6": (-50, 12, True),
+        "CH2CF2": (-10, 20, True),
+        "SO2F2": (22, 6, True),
+        "SF6": (8, 4, False),
+        "CF2CFH": (-46, 2, False),
+        "C3H8": (-34, 8, False),
+        "CF3OCH3": (8, 2, False),
+        "C2F4": (8, 2, False),
+    }
     for r, x, y in zip(records, d8i, d8j):
-        if -2.5 <= x <= 4.5 and -4.5 <= y <= 4.5:
+        if -0.9 <= x <= 3.0 and -6.7 <= y <= 2.8:
             fw = "bold" if r["wyk_ts1_width_kj"] > 0.5 else "normal"
-            ax2.annotate(r["code"], (x, y), xytext=(4, 3), textcoords="offset points", fontsize=7.5, fontweight=fw)
+            dx, dy, use_arr = offsets_b.get(r["code"], (5, 3, False))
+            arr = dict(arrowstyle="-", color="gray", lw=0.6, shrinkA=0, shrinkB=4) if use_arr else None
+            ax2.annotate(
+                r["code"], (x, y), xytext=(dx, dy), textcoords="offset points",
+                fontsize=7.5, fontweight=fw, arrowprops=arr, zorder=5,
+            )
 
     cbar2 = fig.colorbar(sc2, ax=ax2, pad=0.02)
-    cbar2.set_label(r"Wyckoff TS-I window $W_{\mathrm{TS1}}$ [kJ/mol]", fontsize=9.5)
-    ax2.set_xlim(-2.2, 4.2)
-    ax2.set_ylim(-4.2, 3.8)
+    cbar2.set_label(r"Wyckoff TS-I window $W_{\mathrm{wyk}}$ [kJ/mol]", fontsize=9.5)
+    ax2.set_xlim(-0.9, 3.0)
+    ax2.set_ylim(-6.7, 2.8)
     ax2.set_xlabel(r"$f_{14}(\mathrm{TS1\text{-}8i}) - f_{14}(\mathrm{CS1})$ [kJ/mol]", fontsize=10.5)
     ax2.set_ylabel(r"$f_{14}(\mathrm{TS1\text{-}8j}) - f_{14}(\mathrm{CS1})$ [kJ/mol]", fontsize=10.5)
     ax2.set_title("B. TS-I Wyckoff 8i/8j Stabilization (below red line favors TS-I)", fontsize=11)
@@ -306,10 +367,14 @@ def main() -> None:
     ax2.grid(True, alpha=0.3)
 
     fig.tight_layout()
-    fig.savefig(OUT_PNG, dpi=180)
+    fig.savefig(out_png, dpi=180)
     plt.close(fig)
-    print(f"Saved -> {OUT_PNG}")
+    print(f"Saved -> {out_png}")
 
 
 if __name__ == "__main__":
-    main()
+    if "--replot-only" in sys.argv:
+        saved = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        render_low_tc_map(saved["records"], OUT_PNG)
+    else:
+        main()
