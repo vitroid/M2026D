@@ -53,7 +53,12 @@ from brch.field_cache import DEFAULT_CACHE_DIR, load_canonical_4cage_ensembles, 
 from brch.halocarbons import ATOM_OPLS, BOND_C_SP3, _tetrahedral_directions
 from brch.low_tc_library import build_low_tc_library
 from brch.phase_agent import best_hydrate_structure
-from brch.real_fluid import EOS_GUESTS, mu_empty_at_pressure, mu_water_ref_at_pressure
+from brch.real_fluid import (
+    EOS_GUESTS,
+    compute_binary_fluid_curve_accurate,
+    mu_empty_at_pressure,
+    mu_water_ref_at_pressure,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "results" / "forcefield_and_deltaf_study.json"
@@ -685,7 +690,9 @@ def compute_gaff_binary_verification(records: list[dict]) -> dict[str, dict]:
         isobars: dict[str, dict] = {}
         for P_bar in (50.0, 100.0, 200.0, 500.0, 1000.0):
             p_pa = P_bar * 1e5
-            curve = eos.compute_binary_fluid_curve(T_REF, p_pa, (g1, g2), use_eos=True, n_pts=200)
+            curve, vle_range = compute_binary_fluid_curve_accurate(
+                T_REF, p_pa, (g1, g2), use_eos=True, n_pts=200
+            )
             mu_e = mu_empty_at_pressure(p_pa)
             mu_w = mu_water_ref_at_pressure(T_REF, p_pa)
             order = np.argsort(curve.y2)
@@ -713,7 +720,7 @@ def compute_gaff_binary_verification(records: list[dict]) -> dict[str, dict]:
                     if seq:
                         trans.append([y, seq[-1], lb])
                     seq.append(lb)
-            w_pct = 100.0 * (max(ts1_ys) - min(ts1_ys)) if (curve.vle_pinch is None and len(ts1_ys) >= 2) else 0.0
+            w_pct = 100.0 * (max(ts1_ys) - min(ts1_ys)) if (vle_range is None and len(ts1_ys) >= 2) else 0.0
             isobars[f"{int(P_bar)}bar"] = {"seq": seq, "ts1_width_pct": w_pct, "transitions": trans}
         out[f"{ag}_{pt}"] = {"df_agent": dfa, "df_partner": dfp, "isobars": isobars}
     return out

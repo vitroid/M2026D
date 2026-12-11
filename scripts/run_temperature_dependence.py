@@ -39,7 +39,13 @@ from brch.br2_models import STANDARD_PARTNERS
 from brch.field_cache import DEFAULT_CACHE_DIR, load_canonical_4cage_ensembles, load_or_build_cage_ensemble
 from brch.low_tc_library import build_low_tc_library
 from brch.phase_agent import STRUCTURES_MT2022, best_hydrate_structure
-from brch.real_fluid import EOS_GUESTS, mu_empty_at_pressure, mu_water_ref_at_pressure
+from brch.real_fluid import (
+    EOS_GUESTS,
+    compute_binary_fluid_curve_accurate,
+    compute_binary_vle_dome,
+    mu_empty_at_pressure,
+    mu_water_ref_at_pressure,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_JSON = ROOT / "results" / "temperature_dependence.json"
@@ -265,20 +271,16 @@ def _eval_binary_isobar_t(
 ):
     p_pa = pressure_bar * 1e5
     g1, g2 = EOS_GUESTS[partner], EOS_GUESTS[agent]
-    curve = eos.compute_binary_fluid_curve(temperature, p_pa, (g1, g2), use_eos=True, n_pts=n_pts)
-    pinch = curve.vle_pinch
-    vle_range = (pinch.y2_vapor, pinch.y2_liquid) if pinch is not None else None
+    curve, vle_range = compute_binary_fluid_curve_accurate(
+        temperature, p_pa, (g1, g2), use_eos=True, n_pts=n_pts
+    )
 
     f1 = {k: v + df_partner for k, v in f_partner.items()}
     f2 = {k: v + df_agent for k, v in f_agent.items()}
     mu_e_p = mu_empty_at_pressure(p_pa)
     mu_w_ref = mu_water_ref_at_pressure(temperature, p_pa)
 
-    order = np.argsort(curve.y2)
-    y_arr = curve.y2[order]
-    labels = []
-    for idx in order:
-        f1_pa, f2_pa = float(curve.f1[idx]), float(curve.f2[idx])
+    def _phase_at_fug(f1_pa: float, f2_pa: float) -> str:
         if f2_pa <= 0.0:
             mu1 = float(chempot.ideal_gas_chemical_potential(temperature, f1_pa))
             dmu = {s: _dmu_struct(temperature, nw, cc, (f1,), (mu1,)) for s, (nw, cc) in FULL_CAGES.items()}
@@ -290,8 +292,18 @@ def _eval_binary_isobar_t(
             mu2 = float(chempot.ideal_gas_chemical_potential(temperature, f2_pa))
             dmu = {s: _dmu_struct(temperature, nw, cc, (f1, f2), (mu1, mu2)) for s, (nw, cc) in FULL_CAGES.items()}
         st, _ = best_hydrate_structure(dmu, mu_e=mu_e_p, mu_water_ref=mu_w_ref)
-        labels.append("Water" if st is None else st)
-    return y_arr, labels, vle_range
+        return "Water" if st is None else st
+
+    order = np.argsort(curve.y2)
+    y_arr = curve.y2[order]
+    labels = [_phase_at_fug(float(curve.f1[idx]), float(curve.f2[idx])) for idx in order]
+
+    vle_phase: str | None = None
+    if vle_range is not None:
+        f1_mid, f2_mid = curve.fugacity_at_y2(0.5 * (vle_range[0] + vle_range[1]))
+        vle_phase = _phase_at_fug(f1_mid, f2_mid)
+
+    return y_arr, labels, vle_range, vle_phase
 
 
 def main() -> None:
@@ -350,16 +362,41 @@ def main() -> None:
             row.append(f"{pd_s:13s} {tw_s:16s}")
         print(f"  {g:7s} (df={df:+6.2f}): 260K: {row[0]} | 273K: {row[1]} | 280K: {row[2]}")
 
-    # 3. Binary flagship systems across T = 260, 273.15, 280 K
-    # Evaluate BOTH partner-anchored (agent=-6.0) AND fully anchored (zero free parameters)
-    df_co2 = anchors_273["CO2"]["delta_f_kj"]
-    df_c2h6 = anchors_273["C2H6"]["delta_f_kj"]
+    binary_summary = compute_binary_summary(results, anchors_273)
+
+    # 4. Render 4x3 publication-grade P-y grid across T = 260, 273.15, 280 K
+    render_py_grid_figure(results, anchors_273, OUT_GRID_PNG)
+
+    # 5. Render 2-panel temperature-dependence quantitative summary plot (T = 255..285 K)
+    fine_widths = render_summary_figure(results, anchors_273, OUT_SUMMARY_PNG)
+
+    OUT_JSON.write_text(
+        json.dumps(
+            {
+                "temps_main_K": list(TEMPS_MAIN),
+                "temps_fine_K": list(TEMPS_FINE),
+                "anchors_273K": anchors_273,
+                "molecules": results,
+                "pure_by_T": pure_by_t,
+                "binary_by_T": binary_summary,
+                "fine_1ph_ts1_width_pct": fine_widths,
+            },
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    print(f"Saved -> {OUT_JSON} (total elapsed {time.perf_counter() - t_start:.1f}s)")
+
+
+def compute_binary_summary(results: dict[str, dict], anchors_273: dict[str, dict]) -> dict[str, dict]:
+    df_co2 = float(anchors_273["CO2"]["delta_f_kj"])
+    df_c2h6 = float(anchors_273["C2H6"]["delta_f_kj"])
 
     flagships_fully = [
-        ("CH3CF3", "CO2", anchors_273["CH3CF3"]["delta_f_kj"], df_co2, "CH3CF3 (R-143a) + CO2"),
-        ("CH3CF3", "C2H6", anchors_273["CH3CF3"]["delta_f_kj"], df_c2h6, "CH3CF3 (R-143a) + C2H6"),
-        ("CF3Cl", "C2H6", anchors_273["CF3Cl"]["delta_f_kj"], df_c2h6, "CF3Cl (R-13) + C2H6"),
-        ("cC3H6", "CO2", anchors_273["cC3H6"]["delta_f_kj"], df_co2, "c-C3H6 + CO2"),
+        ("CH3CF3", "CO2", float(anchors_273["CH3CF3"]["delta_f_kj"]), df_co2, "CH3CF3 (R-143a) + CO2"),
+        ("CH3CF3", "C2H6", float(anchors_273["CH3CF3"]["delta_f_kj"]), df_c2h6, "CH3CF3 (R-143a) + C2H6"),
+        ("CF3Cl", "C2H6", float(anchors_273["CF3Cl"]["delta_f_kj"]), df_c2h6, "CF3Cl (R-13) + C2H6"),
+        ("cC3H6", "CO2", float(anchors_273["cC3H6"]["delta_f_kj"]), df_co2, "c-C3H6 + CO2"),
     ]
     flagships_uniform = [
         ("CH3CF3", "CO2", -6.0, df_co2, "CH3CF3 (R-143a) + CO2"),
@@ -382,27 +419,29 @@ def main() -> None:
                 tk = f"{T:.2f}"
                 fp = results[partner]["f_by_T"][tk]
                 fa = results[agent]["f_by_T"][tk]
-                t_rec: dict[str, dict] = {}
-                # Find VLE upper pressure ceiling & lowest 1-phase TS-I pressure
-                p_scan = np.geomspace(10.0, 1500.0, 48)
-                vle_max_p = 0.0
+                vle_ps, _, _ = compute_binary_vle_dome(
+                    T, (EOS_GUESTS[partner], EOS_GUESTS[agent]), p_min_bar=1.0, p_max_bar=1500.0
+                )
+                vle_max_p = max(vle_ps) if vle_ps else 0.0
+
+                p_scan = np.geomspace(10.0, 1500.0, 120)
                 min_1ph_ts1_p = None
                 for P_bar in p_scan:
-                    ys, labs, vle = _eval_binary_isobar_t(
+                    if float(P_bar) <= vle_max_p + 1e-6:
+                        continue
+                    ys, labs, vle, _ = _eval_binary_isobar_t(
                         partner, agent, fp, fa, temperature=T, pressure_bar=float(P_bar),
                         df_agent=dfa, df_partner=dfp, n_pts=160,
                     )
-                    if vle is not None:
-                        vle_max_p = max(vle_max_p, float(P_bar))
                     ts1_ys = [float(y) for y, lb in zip(ys, labs) if lb == "TS1"]
                     if vle is None and len(ts1_ys) >= 2 and (max(ts1_ys) - min(ts1_ys)) > 0.005:
-                        if min_1ph_ts1_p is None:
-                            min_1ph_ts1_p = float(P_bar)
+                        min_1ph_ts1_p = float(P_bar)
+                        break
 
                 isobar_rec = {}
                 parts = []
                 for P_bar in (50.0, 100.0, 200.0, 500.0, 1000.0):
-                    ys, labs, vle = _eval_binary_isobar_t(
+                    ys, labs, vle, _ = _eval_binary_isobar_t(
                         partner, agent, fp, fa, temperature=T, pressure_bar=P_bar,
                         df_agent=dfa, df_partner=dfp, n_pts=200,
                     )
@@ -424,20 +463,31 @@ def main() -> None:
                         vtag = "*" if vle else ""
                         parts.append(f"{int(P_bar)}b:{'->'.join(seq)}({100*w_ts1:.0f}%){vtag}")
 
-                t_rec = {
+                binary_summary[mode_key][sys_key]["by_T"][tk] = {
                     "vle_max_p_bar": vle_max_p,
                     "min_1ph_ts1_p_bar": min_1ph_ts1_p,
                     "isobars": isobar_rec,
                 }
-                binary_summary[mode_key][sys_key]["by_T"][tk] = t_rec
-                p1_s = f"{min_1ph_ts1_p:.0f}b" if min_1ph_ts1_p else "None"
+                p1_s = f"{min_1ph_ts1_p:.1f}b" if min_1ph_ts1_p else "None"
                 print(
-                    f"    T={T:6.2f}K | VLE<={vle_max_p:4.0f}b | min1phTS1={p1_s:5s} | "
+                    f"    T={T:6.2f}K | VLE<={vle_max_p:5.1f}b | min1phTS1={p1_s:6s} | "
                     + " | ".join(parts)
                 )
+    return binary_summary
 
-    # 4. Render 4x3 publication-grade P-y grid across T = 260, 273.15, 280 K (fully anchored: zero free parameters!)
+
+def render_py_grid_figure(
+    results: dict[str, dict], anchors_273: dict[str, dict], out_png: Path
+) -> None:
     print("\nRendering 4x3 temperature-dependence P-y phase diagram grid (fully exp-anchored)...")
+    df_co2 = float(anchors_273["CO2"]["delta_f_kj"])
+    df_c2h6 = float(anchors_273["C2H6"]["delta_f_kj"])
+    flagships_fully = [
+        ("CH3CF3", "CO2", float(anchors_273["CH3CF3"]["delta_f_kj"]), df_co2, "CH3CF3 (R-143a) + CO2"),
+        ("CH3CF3", "C2H6", float(anchors_273["CH3CF3"]["delta_f_kj"]), df_c2h6, "CH3CF3 (R-143a) + C2H6"),
+        ("CF3Cl", "C2H6", float(anchors_273["CF3Cl"]["delta_f_kj"]), df_c2h6, "CF3Cl (R-13) + C2H6"),
+        ("cC3H6", "CO2", float(anchors_273["cC3H6"]["delta_f_kj"]), df_co2, "c-C3H6 + CO2"),
+    ]
     p_grid = np.geomspace(10.0, 1500.0, 72)
     y_grid = np.linspace(0.0, 1.0, 181)
     cmap = ListedColormap(PHASE_COLORS)
@@ -457,19 +507,22 @@ def main() -> None:
             fa = results[agent]["f_by_T"][tk]
 
             grid = np.zeros((len(p_grid), len(y_grid)), dtype=int)
-            vle_lo, vle_hi, vle_ps = [], [], []
             for ip, P_bar in enumerate(p_grid):
-                ys, labs, vle = _eval_binary_isobar_t(
+                ys, labs, vle, vle_phase = _eval_binary_isobar_t(
                     partner, agent, fp, fa, temperature=T, pressure_bar=float(P_bar),
                     df_agent=dfa, df_partner=dfp, n_pts=160,
                 )
                 codes = np.array([PHASE_CODES[lb] for lb in labs])
                 idx_map = np.clip(np.searchsorted(ys, y_grid), 0, len(ys) - 1)
-                grid[ip, :] = codes[idx_map]
-                if vle is not None:
-                    vle_ps.append(float(P_bar))
-                    vle_lo.append(float(vle[0]))
-                    vle_hi.append(float(vle[1]))
+                row = codes[idx_map]
+                if vle is not None and vle_phase is not None:
+                    in_vle = (y_grid >= vle[0]) & (y_grid <= vle[1])
+                    row[in_vle] = PHASE_CODES[vle_phase]
+                grid[ip, :] = row
+
+            vle_ps, vle_lo, vle_hi = compute_binary_vle_dome(
+                T, (EOS_GUESTS[partner], EOS_GUESTS[agent]), p_min_bar=10.0, p_max_bar=1500.0
+            )
 
             ax.pcolormesh(y_grid, p_grid, grid, cmap=cmap, vmin=0, vmax=4, shading="nearest")
             if len(vle_ps) >= 2:
@@ -502,33 +555,13 @@ def main() -> None:
     fig.suptitle(
         r"Temperature Evolution of Real-Fluid $P$–$y$ Phase Diagrams Across the Ice Melting Point ($T = 260, 273.15, 280\,\mathrm{K}$)"
         "\n"
-        r"Full 9-Cage Wyckoff + PR-EOS + VLE + Auto Ice/Water Reference (Zero free parameters: exp. $P_{\mathrm{diss}}/Q_2$ anchored)",
+        r"Full 9-Cage Wyckoff + PR-EOS + VLE + Auto Ice/Water Reference (No mixture-fitted parameters: exp. $P_{\mathrm{diss}}/Q_2$ anchored)",
         fontsize=11.8, y=0.962,
     )
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.935])
-    fig.savefig(OUT_GRID_PNG, dpi=170)
+    fig.savefig(out_png, dpi=170)
     plt.close(fig)
-    print(f"Saved -> {OUT_GRID_PNG}")
-
-    # 5. Render 2-panel temperature-dependence quantitative summary plot (T = 255..285 K)
-    fine_widths = render_summary_figure(results, anchors_273, OUT_SUMMARY_PNG)
-
-    OUT_JSON.write_text(
-        json.dumps(
-            {
-                "temps_main_K": list(TEMPS_MAIN),
-                "temps_fine_K": list(TEMPS_FINE),
-                "anchors_273K": anchors_273,
-                "molecules": results,
-                "pure_by_T": pure_by_t,
-                "binary_by_T": binary_summary,
-                "fine_1ph_ts1_width_pct": fine_widths,
-            },
-            indent=2,
-        ),
-        encoding="utf-8",
-    )
-    print(f"Saved -> {OUT_JSON} (total elapsed {time.perf_counter() - t_start:.1f}s)")
+    print(f"Saved -> {out_png}")
 
 
 def render_summary_figure(
@@ -573,7 +606,7 @@ def render_summary_figure(
         w_list = []
         for T in TEMPS_FINE:
             tk = f"{T:.2f}"
-            ys, labs, vle = _eval_binary_isobar_t(
+            ys, labs, vle, _ = _eval_binary_isobar_t(
                 partner, agent, results[partner]["f_by_T"][tk], results[agent]["f_by_T"][tk],
                 temperature=T, pressure_bar=P_ref, df_agent=dfa, df_partner=dfp, n_pts=180,
             )
@@ -603,6 +636,8 @@ if __name__ == "__main__":
         for e in build_low_tc_library():
             EOS_GUESTS[e.code] = e.to_eos_guest()
         saved = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        saved["binary_by_T"] = compute_binary_summary(saved["molecules"], saved["anchors_273K"])
+        render_py_grid_figure(saved["molecules"], saved["anchors_273K"], OUT_GRID_PNG)
         saved["fine_1ph_ts1_width_pct"] = render_summary_figure(
             saved["molecules"], saved["anchors_273K"], OUT_SUMMARY_PNG
         )

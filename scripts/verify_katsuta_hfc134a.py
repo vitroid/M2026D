@@ -449,7 +449,7 @@ def main() -> None:
     df_opls = an_opls["df_anchor_Q2_kj"]
     g_eos = EOS_GUESTS["CH2FCF3"]
 
-    t_grid = np.linspace(265.0, 288.0, 93)
+    t_grid = np.linspace(265.0, 292.0, 109)
     p_grid = np.linspace(0.5, 300.0, 120)
     grid = np.zeros((len(p_grid), len(t_grid)), dtype=int)
     for it, T in enumerate(t_grid):
@@ -476,7 +476,7 @@ def main() -> None:
     ax1.set_xlabel("Temperature $T$ [K]", fontsize=10.5)
     ax1.set_ylabel("Pressure $P$ [MPa]", fontsize=10.5)
     ax1.set_title("A. Predicted Pure HFC-134a $P$–$T$ Phase Map (OPLS-AA, $Q_2$-Anchored)", fontsize=10.5, fontweight="bold")
-    ax1.set_xlim(265.0, 288.0)
+    ax1.set_xlim(265.0, 292.0)
     ax1.set_ylim(-6.0, 300.0)
     ax1.grid(True, alpha=0.25, color="black", ls=":")
     leg_patches = [
@@ -499,13 +499,21 @@ def main() -> None:
         ax2.plot(an["diss_curve_T_K"], an["diss_curve_P_MPa"], color=col, ls=ls, lw=lw, label=disp_lbl)
         for tr in an["transitions_along_diss"]:
             ax2.scatter([tr["T_K"]], [tr["P_MPa"]], color=col, edgecolor="black", s=65, zorder=6)
+            if tr["from"] == "TS1" and tr["to"] == "CS1":
+                xyoff = (-98, 8)
+            elif tr["P_MPa"] > 180.0:
+                xyoff = (10, -14)
+            elif tr["P_MPa"] < 50.0:
+                xyoff = (8, -16)
+            else:
+                xyoff = (8, -16)
             ax2.annotate(
                 f"{tr['from']}→{tr['to']} ({tr['P_MPa']:.0f} MPa)",
                 (tr["T_K"], tr["P_MPa"]),
-                xytext=(10, -18),
+                xytext=xyoff,
                 textcoords="offset points",
                 fontsize=7.8, color=col, fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.8),
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.85),
             )
 
     ax2.scatter([Q2_T_EXP], [Q2_P_EXP_BAR / 10.0], s=80, c="black", marker="s", zorder=7, label="Hashimoto (2010) $Q_2$")
@@ -517,14 +525,14 @@ def main() -> None:
     ax2.set_xlabel("Three-phase dissociation temperature $T_{\\mathrm{diss}}$ [K]", fontsize=10.5)
     ax2.set_ylabel("Pressure $P$ [MPa]", fontsize=10.5)
     ax2.set_title(r"B. $H$–$L_w$–$L_{\mathrm{HFC}}$ Boundary & Slope Kink vs Katsuta (2013)", fontsize=10.5, fontweight="bold")
-    ax2.set_xlim(276.0, 288.0)
+    ax2.set_xlim(274.2, 292.0)
     ax2.set_ylim(-6.0, 300.0)
     ax2.grid(True, alpha=0.3)
-    ax2.legend(fontsize=7.8, loc="center right", bbox_to_anchor=(0.99, 0.72), framealpha=0.94)
+    ax2.legend(fontsize=7.8, loc="upper right", framealpha=0.94)
 
     fig.suptitle(
-        "Zero-Parameter High-Pressure Validation Against Katsuta et al. (2013): Pure HFC-134a (CH2FCF3) Hydrate up to 300 MPa",
-        fontsize=11.5, y=0.985,
+        "High-Pressure Validation Against Katsuta et al. (2013): $Q_2$-Anchored Pure HFC-134a (CH2FCF3) Hydrate up to 300 MPa",
+        fontsize=11.3, y=0.985,
     )
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.945])
     fig.savefig(OUT_PNG, dpi=180)

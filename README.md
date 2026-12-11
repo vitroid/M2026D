@@ -10,8 +10,8 @@ We systematically screened 46 real, low-reactivity guest molecules using full-at
 
 Key findings:
 1. **Three independent design criteria** govern single-phase multistep structural transitions (`CS-I <-> TS-I <-> CS-II`): (i) balanced 14-/15-/16-hedron steric selectivity, (ii) selective stabilization inside the $+0.062\,\text{\AA}$-expanded Wyckoff `8j` 14-hedron of TS-I, and (iii) low critical temperature ($T_c \lesssim 375\text{--}400\,\mathrm{K}$) to avoid liquefaction-induced trajectory arrest on the generalized MT2022 structure-selectivity plane.
-2. **Flagship mixtures**: $\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{CO_2}$ or $\mathrm{C_2H_6}$, and $\mathrm{CF_3Cl}$ (CFC-13) + $\mathrm{C_2H_6}$, exhibit broad ($10\text{--}62\,\mathrm{mol\%}$) single-phase TS-I domains across $260\text{--}280\,\mathrm{K}$ and $2\text{--}50\,\mathrm{MPa}$ with zero free fitting parameters (pure guests anchored strictly to experimental $P_{\mathrm{diss}}$ or $Q_2$).
-3. **High-pressure validation**: Anchoring solely to $Q_2$, the framework quantitatively brackets the $65\,\mathrm{MPa}$ high-pressure transition of pure HFC-134a reported by Katsuta et al. (2013) between rigid-lattice ($99\,\mathrm{MPa}$) and $+1.0\%$ lattice-expanded ($27\,\mathrm{MPa}$) bounds.
+2. **Flagship mixtures**: $\mathrm{CH_3CF_3}$ (HFC-143a) + $\mathrm{CO_2}$ or $\mathrm{C_2H_6}$, and $\mathrm{CF_3Cl}$ (CFC-13) + $\mathrm{C_2H_6}$, exhibit broad ($10\text{--}62\,\mathrm{mol\%}$) single-phase TS-I domains across $260\text{--}280\,\mathrm{K}$ and $1.7\text{--}50\,\mathrm{MPa}$ with no mixture-fitted parameters (each pure guest anchored to a single experimental $P_{\mathrm{diss}}$ or $Q_2$).
+3. **High-pressure validation**: Anchoring solely to $Q_2$, the framework brackets the $65\,\mathrm{MPa}$ high-pressure transition of pure HFC-134a reported by Katsuta et al. (2013) between rigid-lattice OPLS-AA ($99\,\mathrm{MPa}$; GAFF: $228\,\mathrm{MPa}$) and $+1.0\%$ guest-expanded ($27\,\mathrm{MPa}$) bounds.
 
 ## Repository Structure
 
@@ -50,6 +50,7 @@ make check-env
 | Table 5, Fig. 5 & Fig. 6 ($255\text{--}285\,\mathrm{K}$ temperature scan) | `scripts/run_temperature_dependence.py` (`--replot-only`) | `results/temperature_dependence.json`, `results/temperature_dependence_py_grid.png`, `results/temperature_dependence_summary.png` |
 | Fig. 7 & Fig. 8 (30-model FF cross-check & $\delta f$ origin) | `scripts/run_forcefield_and_deltaf_study.py` (`--replot-only`) | `results/forcefield_and_deltaf_study.json`, `results/forcefield_wyckoff_validation.png`, `results/deltaf_physical_origin.png` |
 | Fig. 9 (Pure HFC-134a validation vs Katsuta 2013) | `scripts/verify_katsuta_hfc134a.py` | `results/katsuta_hfc134a_validation.json`, `results/katsuta_hfc134a_pt_validation.png` |
+| Statistical uncertainty, $\mu_e$/$f_{14j}$/$k_{ij}$ sensitivity & TS-I geometry | `scripts/run_sensitivity_checks.py` | `results/sensitivity_checks.json` |
 
 ## Building the Manuscripts
 

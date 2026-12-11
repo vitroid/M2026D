@@ -30,6 +30,8 @@ from brch.low_tc_library import build_low_tc_library
 from brch.phase_agent import best_hydrate_structure
 from brch.real_fluid import (
     EOS_GUESTS,
+    compute_binary_fluid_curve_accurate,
+    compute_binary_vle_dome,
     mu_empty_at_pressure,
     mu_water_ref_at_pressure,
 )
@@ -183,20 +185,16 @@ def eval_binary_isobar_full(
 ):
     p_pa = pressure_bar * 1e5
     g1, g2 = EOS_GUESTS[partner], EOS_GUESTS[agent]
-    curve = eos.compute_binary_fluid_curve(temperature, p_pa, (g1, g2), use_eos=True, n_pts=n_pts)
-    pinch = curve.vle_pinch
-    vle_range = (pinch.y2_vapor, pinch.y2_liquid) if pinch is not None else None
+    curve, vle_range = compute_binary_fluid_curve_accurate(
+        temperature, p_pa, (g1, g2), use_eos=True, n_pts=n_pts
+    )
 
     f1 = {k: v + df_partner for k, v in f_table[partner].items()}
     f2 = {k: v + df_agent for k, v in f_table[agent].items()}
     mu_e_p = mu_empty_at_pressure(p_pa)
     mu_w_ref = mu_water_ref_at_pressure(temperature, p_pa)
 
-    order = np.argsort(curve.y2)
-    y_arr = curve.y2[order]
-    labels = []
-    for idx in order:
-        f1_pa, f2_pa = float(curve.f1[idx]), float(curve.f2[idx])
+    def _phase_at_fug(f1_pa: float, f2_pa: float) -> str:
         if f2_pa <= 0.0:
             mu1 = float(chempot.ideal_gas_chemical_potential(temperature, f1_pa))
             dmu = {s: _dmu_struct(temperature, nw, cc, (f1,), (mu1,)) for s, (nw, cc) in FULL_CAGES.items()}
@@ -208,9 +206,18 @@ def eval_binary_isobar_full(
             mu2 = float(chempot.ideal_gas_chemical_potential(temperature, f2_pa))
             dmu = {s: _dmu_struct(temperature, nw, cc, (f1, f2), (mu1, mu2)) for s, (nw, cc) in FULL_CAGES.items()}
         st, _ = best_hydrate_structure(dmu, mu_e=mu_e_p, mu_water_ref=mu_w_ref)
-        labels.append("Water" if st is None else st)
+        return "Water" if st is None else st
 
-    return y_arr, labels, vle_range
+    order = np.argsort(curve.y2)
+    y_arr = curve.y2[order]
+    labels = [_phase_at_fug(float(curve.f1[idx]), float(curve.f2[idx])) for idx in order]
+
+    vle_phase: str | None = None
+    if vle_range is not None:
+        f1_mid, f2_mid = curve.fugacity_at_y2(0.5 * (vle_range[0] + vle_range[1]))
+        vle_phase = _phase_at_fug(f1_mid, f2_mid)
+
+    return y_arr, labels, vle_range, vle_phase
 
 
 def _render_2x2_py_figure(
@@ -230,19 +237,22 @@ def _render_2x2_py_figure(
     fig, axes = plt.subplots(2, 2, figsize=(12.4, 9.8), dpi=180, sharex=True, sharey=True)
     for ax, (agent, partner, dfa, dfp, title) in zip(axes.ravel(), flagships):
         grid = np.zeros((len(p_grid), len(y_grid)), dtype=int)
-        vle_lo, vle_hi, vle_ps = [], [], []
         for ip, P_bar in enumerate(p_grid):
-            ys, labs, vle = eval_binary_isobar_full(
+            ys, labs, vle, vle_phase = eval_binary_isobar_full(
                 partner, agent, f_table, temperature=temperature, pressure_bar=float(P_bar),
                 df_agent=dfa, df_partner=dfp, n_pts=200,
             )
             codes = np.array([PHASE_CODES[lb] for lb in labs])
             idx_map = np.clip(np.searchsorted(ys, y_grid), 0, len(ys) - 1)
-            grid[ip, :] = codes[idx_map]
-            if vle is not None:
-                vle_ps.append(float(P_bar))
-                vle_lo.append(float(vle[0]))
-                vle_hi.append(float(vle[1]))
+            row = codes[idx_map]
+            if vle is not None and vle_phase is not None:
+                in_vle = (y_grid >= vle[0]) & (y_grid <= vle[1])
+                row[in_vle] = PHASE_CODES[vle_phase]
+            grid[ip, :] = row
+
+        vle_ps, vle_lo, vle_hi = compute_binary_vle_dome(
+            temperature, (EOS_GUESTS[partner], EOS_GUESTS[agent]), p_min_bar=p_min, p_max_bar=p_max
+        )
 
         ax.pcolormesh(y_grid, p_grid, grid, cmap=cmap, vmin=0, vmax=4, shading="nearest")
         if len(vle_ps) >= 2:
@@ -328,7 +338,7 @@ def main() -> None:
             print(f"\n  [{title}] (df_agent={dfa:+.3f}, df_partner={dfp:+.3f} kJ/mol)")
             sys_rec = {}
             for P_bar in (15.0, 20.0, 50.0, 100.0, 200.0, 500.0, 1000.0):
-                ys, labs, vle = eval_binary_isobar_full(
+                ys, labs, vle, _ = eval_binary_isobar_full(
                     partner, agent, f_table, temperature=T, pressure_bar=P_bar, df_agent=dfa, df_partner=dfp
                 )
                 seq, trans = [], []
@@ -372,13 +382,13 @@ def main() -> None:
         flagships_fully_anchored,
         f_table,
         T,
-        subtitle=r"Zero free parameters: every pure guest anchored to experimental $P_{\mathrm{diss}}(273.15\,\mathrm{K})$",
+        subtitle=r"No mixture-fitted parameters: every pure guest anchored to experimental $P_{\mathrm{diss}}(273.15\,\mathrm{K})$ or $Q_2$",
         out_png=OUT_PY_ANCHORED_PNG,
     )
 
     # 3. Sensitivity of TS-I width & minimum 1-phase onset pressure vs delta_f_agent in [-4, -10]
     shifts = np.linspace(-4.0, -10.0, 13)
-    p_scan = np.geomspace(15.0, 1000.0, 32)
+    p_scan = np.geomspace(15.0, 1000.0, 64)
     sens_data: dict[str, dict] = {}
     fig2, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(12.4, 5.0), dpi=180)
 
@@ -393,7 +403,7 @@ def main() -> None:
         for s in shifts:
             p_found = np.nan
             for P_bar in p_scan:
-                ys, labs, vle = eval_binary_isobar_full(
+                ys, labs, vle, _ = eval_binary_isobar_full(
                     partner, agent, f_table, temperature=T, pressure_bar=float(P_bar),
                     df_agent=float(s), df_partner=dfp, n_pts=180,
                 )
@@ -404,7 +414,7 @@ def main() -> None:
                     break
 
             def _width_at(p_target: float) -> float:
-                ys, labs, _ = eval_binary_isobar_full(
+                ys, labs, _, _ = eval_binary_isobar_full(
                     partner, agent, f_table, temperature=T, pressure_bar=p_target,
                     df_agent=float(s), df_partner=dfp, n_pts=180,
                 )

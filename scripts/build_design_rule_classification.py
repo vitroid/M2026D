@@ -10,10 +10,15 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
+
+from vdwp import vdWP
 from vdwp.cage import CagePotentialField, combine_cage_histograms, integrate_cage
 
 from brch.field_cache import DEFAULT_CACHE_DIR, load_canonical_4cage_ensembles
 from brch.halocarbons import build_halocarbon_library
+from brch.phase_agent import STRUCTURES_MT2022, best_hydrate_structure
+from brch.real_fluid import dmu_ts1_wyckoff
 
 ROOT = Path(__file__).resolve().parents[1]
 LOW_TC_JSON = ROOT / "results" / "low_tc_screening.json"
@@ -39,6 +44,28 @@ NIST_TC_K: dict[str, float] = {
     "Cl2": 417.0,
     "Br2": 588.0,
 }
+
+
+def _compute_w_wyk_6cage(
+    f12: float, f14: float, f14i: float, f14j: float, f15: float, f16: float, temperature: float = 273.15
+) -> float:
+    """Compute intrinsic Wyckoff TS-I window width W_wyk [kJ/mol] using the same mu-scan as screen_low_tc.py."""
+    mu_grid = np.linspace(f16 - 8.0, f14 + 25.0, 500)
+    f_iso = {12: f12, 14: f14, 15: f15, 16: f16}
+    f_wyk = {"12": f12, "14i": f14i, "14j": f14j, "15": f15}
+    ts1_mus: list[float] = []
+    for mu in mu_grid:
+        dmu = {
+            s: float(v)
+            for s, v in vdWP.calculate_chemical_potential_by_occupation(
+                temperature, f_iso, float(mu), STRUCTURES_MT2022
+            ).items()
+        }
+        dmu["TS1"] = dmu_ts1_wyckoff(temperature, (f_wyk,), (float(mu),))
+        st_w, _ = best_hydrate_structure(dmu)
+        if st_w == "TS1":
+            ts1_mus.append(float(mu))
+    return (max(ts1_mus) - min(ts1_mus)) if len(ts1_mus) >= 2 else 0.0
 
 
 def classify_3cond(df14_15: float, df15_16: float, d8i: float, d8j: float, tc_k: float) -> tuple[bool, bool, bool, int]:
@@ -116,6 +143,15 @@ def main() -> None:
             d8i = _fe(f14_8i, 200) - v0
             d8j = _fe(f14_8j, 300) - v0
         tc = NIST_TC_K[code]
+        w_wyk = _compute_w_wyk_6cage(
+            float(fc["12"]),
+            float(fc["14"]),
+            float(fc["14"]) + d8i,
+            float(fc["14"]) + d8j,
+            float(fc["15"]),
+            float(fc["16"]),
+            temperature=T,
+        )
         c1, c2, c3, cls = classify_3cond(df14_15, df15_16, d8i, d8j, tc)
         rows.append({
             "code": code,
@@ -126,7 +162,7 @@ def main() -> None:
             "df_15_16": round(df15_16, 2),
             "d_8i": round(d8i, 2),
             "d_8j": round(d8j, 2),
-            "W_wyk_kj": None,
+            "W_wyk_kj": round(float(w_wyk), 2),
             "c1": c1, "c2": c2, "c3": c3, "class_id": cls,
         })
 

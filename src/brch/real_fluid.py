@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+from scipy.optimize import brentq
 
 from vdwp import chempot, crystals, eos, physconst as pc, reference, vdWP
 from vdwp.models import GuestParams, SI_PP72
@@ -207,6 +208,273 @@ class BinaryRealFluidScan:
     transitions: tuple[tuple[float, str, str], ...]  # (y2, from_phase, to_phase)
 
 
+def pr_eos_psat(temperature: float, guest: GuestParams) -> float | None:
+    """Pure-component Peng--Robinson saturation vapor pressure [Pa], or ``None`` if ``T >= Tc``."""
+    if temperature >= guest.Tc:
+        return None
+    kappa = 0.37464 + 1.54226 * guest.omega - 0.26992 * guest.omega**2
+    alpha = (1.0 + kappa * (1.0 - float(np.sqrt(temperature / guest.Tc)))) ** 2
+    a = 0.45724 * (pc.R_J * guest.Tc) ** 2 / guest.Pc * alpha
+    b = 0.07780 * pc.R_J * guest.Tc / guest.Pc
+    sqrt2 = float(np.sqrt(2.0))
+
+    def _ln_phi_diff(p_pa: float) -> float | None:
+        A = a * p_pa / (pc.R_J * temperature) ** 2
+        B = b * p_pa / (pc.R_J * temperature)
+        roots = np.roots(
+            [1.0, -(1.0 - B), A - 3.0 * B**2 - 2.0 * B, -(A * B - B**2 - B**3)]
+        )
+        real_roots = sorted(
+            [float(r.real) for r in roots if abs(r.imag) < 1e-9 and r.real > B]
+        )
+        if len(real_roots) < 2:
+            return None
+        z_l, z_v = real_roots[0], real_roots[-1]
+
+        def _ln_phi(z: float) -> float:
+            return (
+                (z - 1.0)
+                - float(np.log(z - B))
+                - (A / (2.0 * sqrt2 * B))
+                * float(np.log((z + (1.0 + sqrt2) * B) / (z + (1.0 - sqrt2) * B)))
+            )
+
+        return _ln_phi(z_l) - _ln_phi(z_v)
+
+    # Initial Wilson guess followed by safeguarded successive substitution + Brent refinement
+    p = float(guest.Pc * 10.0 ** ((7.0 / 3.0) * (1.0 + guest.omega) * (1.0 - guest.Tc / temperature)))
+    p = min(max(p, 1.0), 0.999 * guest.Pc)
+    for _ in range(120):
+        diff = _ln_phi_diff(p)
+        if diff is None:
+            break
+        if abs(diff) < 1e-11:
+            return p
+        p_next = p * float(np.exp(np.clip(diff, -2.0, 2.0)))
+        if p_next <= 0.0 or p_next >= guest.Pc:
+            break
+        p = p_next
+
+    # Bracket fallback in log(P)
+    ps = np.geomspace(max(1.0, 1e-6 * guest.Pc), 0.9999 * guest.Pc, 400)
+    prev_p: float | None = None
+    prev_d: float | None = None
+    for pcand in ps:
+        d = _ln_phi_diff(float(pcand))
+        if d is None:
+            continue
+        if prev_d is not None and prev_p is not None and prev_d * d <= 0.0:
+            return float(brentq(lambda x: _ln_phi_diff(x) or 0.0, prev_p, float(pcand), xtol=1e-6))
+        prev_p, prev_d = float(pcand), d
+    return None
+
+
+def _lower_convex_hull_indices(xs: np.ndarray, ys: np.ndarray) -> list[int]:
+    """Andrew's monotone chain for the lower convex hull of x-sorted points."""
+    hull: list[int] = []
+    for i in range(len(xs)):
+        while len(hull) >= 2:
+            i1, i2 = hull[-2], hull[-1]
+            cross = (xs[i2] - xs[i1]) * (ys[i] - ys[i1]) - (ys[i2] - ys[i1]) * (
+                xs[i] - xs[i1]
+            )
+            if cross <= 0.0:
+                hull.pop()
+            else:
+                break
+        hull.append(i)
+    return hull
+
+
+def compute_binary_fluid_curve_accurate(
+    temperature: float,
+    pressure_pa: float,
+    guests: tuple[GuestParams, GuestParams],
+    *,
+    use_eos: bool = True,
+    kij: np.ndarray | None = None,
+    n_pts: int = 240,
+    refine: bool = True,
+) -> tuple[eos.FluidCurve, tuple[float, float] | None]:
+    """Compute the equilibrium binary fluid curve with accurate narrow-VLE detection.
+
+    Unlike ``vdwp.eos.FluidCurve.vle_pinch``, which discards VLE intervals narrower than
+    ``dy = 0.02`` and requires ``len(hull) < len(grid) - 2``, this solver detects any
+    genuine non-convexity in the molar Gibbs energy ``y_1 ln f_1 + y_2 ln f_2`` down to
+    narrow near-saturation or near-azeotropic lenses, and optionally refines both hull
+    endpoints locally.
+    """
+    if len(guests) != 2:
+        raise ValueError(f"Expected 2 guests, got {len(guests)}.")
+
+    def _eval_grid(y2_grid: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[int]]:
+        f1 = np.zeros_like(y2_grid)
+        f2 = np.zeros_like(y2_grid)
+        g_m = np.zeros_like(y2_grid)
+        for i, y2 in enumerate(y2_grid):
+            y1 = 1.0 - y2
+            if use_eos:
+                f_vec, _, _ = eos.pr_eos_mixture(temperature, pressure_pa, [y1, y2], guests, kij=kij)
+            else:
+                f_vec = np.array([y1 * pressure_pa, y2 * pressure_pa], dtype=np.float64)
+            f1[i], f2[i] = f_vec[0], f_vec[1]
+            g_val = 0.0
+            if y1 > 0.0:
+                g_val += y1 * float(np.log(f1[i]))
+            if y2 > 0.0:
+                g_val += y2 * float(np.log(f2[i]))
+            g_m[i] = g_val
+        hull_idx = _lower_convex_hull_indices(y2_grid, g_m)
+        return f1, f2, g_m, hull_idx
+
+    def _find_vle_gap(
+        y2_grid: np.ndarray, g_m: np.ndarray, hull_idx: list[int]
+    ) -> tuple[int, int] | None:
+        best_gap: tuple[int, int] | None = None
+        best_width = 0.0
+        for j in range(len(hull_idx) - 1):
+            i_l, i_r = hull_idx[j], hull_idx[j + 1]
+            if i_r - i_l <= 1:
+                continue
+            width = float(y2_grid[i_r] - y2_grid[i_l])
+            if width < 1e-4:
+                continue
+            # Check genuine non-convexity above numerical noise
+            y_l, y_r = float(y2_grid[i_l]), float(y2_grid[i_r])
+            g_l, g_r = float(g_m[i_l]), float(g_m[i_r])
+            xs_in = y2_grid[i_l + 1 : i_r]
+            gs_in = g_m[i_l + 1 : i_r]
+            g_chord = g_l + (g_r - g_l) * (xs_in - y_l) / (y_r - y_l)
+            max_excess = float(np.max(gs_in - g_chord))
+            if max_excess > 1e-7 and width > best_width:
+                best_width = width
+                best_gap = (i_l, i_r)
+        return best_gap
+
+    y2_grid = np.unique(
+        np.concatenate([
+            np.array([0.0]),
+            np.geomspace(1e-5, 0.05, 35),
+            np.linspace(0.0, 1.0, n_pts),
+            1.0 - np.geomspace(1e-5, 0.05, 35),
+            np.array([1.0]),
+        ])
+    )
+    f1, f2, g_m, hull_idx = _eval_grid(y2_grid)
+    gap = _find_vle_gap(y2_grid, g_m, hull_idx)
+
+    # Local one-pass refinement around detected VLE endpoints (or near pure saturation)
+    if refine and use_eos and gap is not None:
+        i_l, i_r = gap
+        lo_a = float(y2_grid[max(0, i_l - 2)])
+        lo_b = float(y2_grid[min(len(y2_grid) - 1, i_l + 2)])
+        hi_a = float(y2_grid[max(0, i_r - 2)])
+        hi_b = float(y2_grid[min(len(y2_grid) - 1, i_r + 2)])
+        extra = np.concatenate([
+            np.linspace(lo_a, lo_b, 25),
+            np.linspace(hi_a, hi_b, 25),
+        ])
+        y2_grid = np.unique(np.concatenate([y2_grid, extra]))
+        f1, f2, g_m, hull_idx = _eval_grid(y2_grid)
+        gap = _find_vle_gap(y2_grid, g_m, hull_idx)
+
+    vle_range: tuple[float, float] | None = None
+    if gap is not None:
+        i_l, i_r = gap
+        vle_range = (float(y2_grid[i_l]), float(y2_grid[i_r]))
+
+    y2_s = y2_grid[hull_idx]
+    f1_s = f1[hull_idx]
+    f2_s = f2[hull_idx]
+    theta = np.arctan2(f2_s, f1_s)
+    radius = np.hypot(f1_s, f2_s)
+    order = np.argsort(theta)
+
+    curve = eos.FluidCurve(
+        y2=np.asarray(y2_s[order], dtype=np.float64),
+        f1=np.asarray(f1_s[order], dtype=np.float64),
+        f2=np.asarray(f2_s[order], dtype=np.float64),
+        theta=np.asarray(theta[order], dtype=np.float64),
+        radius=np.asarray(radius[order], dtype=np.float64),
+        has_vle=(vle_range is not None),
+    )
+    return curve, vle_range
+
+
+def compute_binary_vle_dome(
+    temperature: float,
+    guests: tuple[GuestParams, GuestParams],
+    *,
+    p_min_bar: float = 10.0,
+    p_max_bar: float = 1500.0,
+    kij: np.ndarray | None = None,
+    n_p: int = 80,
+) -> tuple[list[float], list[float], list[float]]:
+    """Compute a smooth, saturation-endpoint-accurate VLE dome ``(p_bar, y2_lo, y2_hi)``."""
+    ps1_pa = pr_eos_psat(temperature, guests[0])
+    ps2_pa = pr_eos_psat(temperature, guests[1])
+    ps1_bar = ps1_pa / 1e5 if ps1_pa is not None else None
+    ps2_bar = ps2_pa / 1e5 if ps2_pa is not None else None
+
+    sat_vals = [p for p in (ps1_bar, ps2_bar) if p is not None]
+    if not sat_vals:
+        return [], [], []
+
+    p_lo = max(p_min_bar, min(sat_vals) * 0.98)
+    # Allow slightly above max(Psat) in case of positive azeotrope or critical loop
+    p_hi = min(p_max_bar, max(sat_vals) * 1.15)
+    if p_lo >= p_hi:
+        return [], [], []
+
+    # Dense pressure grid clustered near both pure saturation pressures
+    p_list = list(np.linspace(p_lo, p_hi, n_p))
+    for ps in sat_vals:
+        if p_min_bar <= ps <= p_max_bar:
+            eps = max(0.02, 0.002 * ps)
+            p_list.extend([ps - eps, ps - 0.25 * eps, ps + 0.25 * eps])
+    p_grid = np.unique(np.clip(np.array(p_list, dtype=np.float64), p_min_bar, p_max_bar))
+
+    vle_ps: list[float] = []
+    vle_lo: list[float] = []
+    vle_hi: list[float] = []
+    for p_bar in p_grid:
+        _, vle = compute_binary_fluid_curve_accurate(
+            temperature, float(p_bar) * 1e5, guests, use_eos=True, kij=kij, n_pts=300, refine=True
+        )
+        if vle is not None:
+            vle_ps.append(float(p_bar))
+            vle_lo.append(float(vle[0]))
+            vle_hi.append(float(vle[1]))
+
+    # Anchor exact pure-component saturation endpoints (y2 = 0 for guest 1, y2 = 1 for guest 2)
+    if vle_ps:
+        if ps1_bar is not None and p_min_bar <= ps1_bar <= p_max_bar:
+            if ps1_bar > vle_ps[-1] - 0.5 and vle_lo[-1] < 0.15:
+                vle_ps.append(ps1_bar)
+                vle_lo.append(0.0)
+                vle_hi.append(0.0)
+            elif ps1_bar < vle_ps[0] + 0.5 and vle_lo[0] < 0.15:
+                vle_ps.insert(0, ps1_bar)
+                vle_lo.insert(0, 0.0)
+                vle_hi.insert(0, 0.0)
+        if ps2_bar is not None and p_min_bar <= ps2_bar <= p_max_bar:
+            if ps2_bar < vle_ps[0] + 0.5 and vle_hi[0] > 0.85:
+                vle_ps.insert(0, ps2_bar)
+                vle_lo.insert(0, 1.0)
+                vle_hi.insert(0, 1.0)
+            elif ps2_bar > vle_ps[-1] - 0.5 and vle_hi[-1] > 0.85:
+                vle_ps.append(ps2_bar)
+                vle_lo.append(1.0)
+                vle_hi.append(1.0)
+
+        order = np.argsort(vle_ps)
+        vle_ps = [vle_ps[i] for i in order]
+        vle_lo = [vle_lo[i] for i in order]
+        vle_hi = [vle_hi[i] for i in order]
+
+    return vle_ps, vle_lo, vle_hi
+
+
 def scan_binary_real_fluid(
     partner_name: str,
     f_partner: dict[int, float],
@@ -227,11 +495,9 @@ def scan_binary_real_fluid(
     g1 = EOS_GUESTS[partner_name]
     g2 = EOS_GUESTS[agent_name]
     kmat = np.array([[0.0, kij], [kij, 0.0]], dtype=np.float64)
-    curve = eos.compute_binary_fluid_curve(
+    curve, vle_range = compute_binary_fluid_curve_accurate(
         temperature, p_pa, (g1, g2), use_eos=True, kij=kmat, n_pts=n_pts
     )
-    pinch = curve.vle_pinch
-    vle_range = (pinch.y2_vapor, pinch.y2_liquid) if pinch is not None else None
 
     f1_s = {k: v + delta_f_partner_kj for k, v in f_partner.items()}
     f2_s = {k: v + delta_f_agent_kj for k, v in f_agent.items()}
