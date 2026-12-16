@@ -15,7 +15,16 @@ authors:
     affiliation: "Research Institute for Interdisciplinary Science, Okayama University"
 repository-code: "https://github.com/vitroid/M2026D"
 url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871"
-# Populate `identifiers` after tagging v1.0 and archiving on Software Heritage (Step 5).
+identifiers:
+  - type: swh
+    value: "swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f"
+    description: "Software Heritage permanent archive of M2026D v1.0 release (ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:45877a8044c10359984610b915a99eff44f5fbd2"
+    description: "Software Heritage permanent archive of M2026D v1.0 commit"
+  - type: swh
+    value: "swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436"
+    description: "Software Heritage permanent archive of pinned companion library vdwp tag M2026D (release)"
 abstract: >-
   Agent-Native Research Artifact accompanying the ChemRxiv preprint "Design Rules
   for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I)

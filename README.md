@@ -1,9 +1,16 @@
 # M2026D: Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f/)](https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f;origin=https://github.com/vitroid/M2026D;visit=swh:1:snp:3fbeac410786135602e6940b1d6b92f7f941aaf5)
+
 This repository contains the analysis code, curated datasets, plotting scripts, and LaTeX manuscript sources accompanying the ChemRxiv preprint:
 
 > **Masakazu Matsumoto**, *Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates*, ChemRxiv (2026).  
 > Preprint: <https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871>
+
+## Permanent Archive (Software Heritage / ISO/IEC 18670 SWHID)
+
+- **M2026D `v1.0` release**: [`swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f`](https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f;origin=https://github.com/vitroid/M2026D;visit=swh:1:snp:3fbeac410786135602e6940b1d6b92f7f941aaf5) (commit [`swh:1:rev:45877a8044c10359984610b915a99eff44f5fbd2`](https://archive.softwareheritage.org/swh:1:rev:45877a8044c10359984610b915a99eff44f5fbd2;origin=https://github.com/vitroid/M2026D;visit=swh:1:snp:3fbeac410786135602e6940b1d6b92f7f941aaf5))
+- **Pinned companion library `vdwp` tag `M2026D`**: [![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436/)](https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:2f8698ccb1af9ee1f022a68a439737e370f79b50) [`swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436`](https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:2f8698ccb1af9ee1f022a68a439737e370f79b50) (commit `a949e0a5371cc88492113823cdc55a70552641ff`)
 
 ## Agent-Native Research Artifact
 

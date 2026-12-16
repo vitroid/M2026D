@@ -398,9 +398,9 @@
 
 今後の課題としては、第 1 に柔軟格子 MD と自由エネルギー計算による $\mathrm{CH_3CF_3 + CO_2}$ 混合系および純 HFC-134a 高圧相境界の精密化、第 2 に $\mathrm{Br_2}$ 固有の多体ハロゲン結合の独立解析が挙げられる。さらに第 3 の課題として、CS-I と CS-II の 2 構造系に対して構築した閉鎖系の 3 次元非化学量論グランドポテンシャル相図の枠組み~\cite{matsumoto2026,matsumoto2026b} を、本研究の CS-I・TS-I・CS-II の 3 構造競合系へ拡張することが挙げられる。この拡張により、実際の閉鎖高圧セルにおける仕込み水比や温度の変化が引き起こす複雑な多相共存および多段構造相転移の全体像が明らかになる。
 
-\section*{データおよびコードの公開}
+\section*{データ・コードおよび Agent-Native 研究アーティファクトの公開}
 
-本研究のケージ配置自由エネルギー計算および熱力学相図解析に用いた実装は、オープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}）および本研究の解析・作図スクリプト一式を収録したリポジトリ \texttt{M2026D}（\url{https://github.com/vitroid/M2026D}）にて公開する。
+本研究のケージ配置自由エネルギー計算および熱力学相図解析に用いた実装は、オープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}、注釈付きタグ \texttt{M2026D}、Software Heritage 永続アーカイブ \href{https://archive.softwareheritage.org/swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:2f8698ccb1af9ee1f022a68a439737e370f79b50}{\nolinkurl{swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436}}）にて公開している。また、本研究の全解析データ、作図スクリプト、および原稿ソース一式はリポジトリ \texttt{M2026D}（\url{https://github.com/vitroid/M2026D}、注釈付きタグ \texttt{v1.0}、Software Heritage ISO/IEC~18670 識別子 \href{https://archive.softwareheritage.org/swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f;origin=https://github.com/vitroid/M2026D;visit=swh:1:snp:3fbeac410786135602e6940b1d6b92f7f941aaf5}{\nolinkurl{swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f}}）に収録している。本リポジトリは Agent-Native Research Artifact として整備されており、AI エージェント向け入口文書（\texttt{AGENTS.md}）、機械可読な科学的主張・前提・非主張仕様（\texttt{claims.yaml}）、自動検証およびコード–原稿同期テスト（\texttt{tests/test\_claims.py}）、探索・査読監査ログ（\texttt{EXPLORATION.md}）、引用メタデータ（\texttt{CITATION.cff}）、MIT/CC-BY-4.0 二重ライセンス、および公開 GitHub Issue 査読テンプレートを備えている。
 
 \section*{謝辞および生成 AI 利用の宣言}
 
