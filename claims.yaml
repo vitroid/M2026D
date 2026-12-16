@@ -1,0 +1,390 @@
+# Machine-Readable Scientific Claims & Provenance Specification
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "M2026D"
+  title: "Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates"
+  version: "1.0.0"
+  authors:
+    - "Masakazu Matsumoto"
+  preprint_url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871"
+  preprint_doi: "10.26434/chemrxiv.15013871"
+  repository_url: "https://github.com/vitroid/M2026D"
+  dependencies:
+    - name: "vdwp"
+      repository: "https://github.com/vitroid/vdwp"
+      pinned_tag: "M2026D"
+      pinned_commit: "a949e0a5371cc88492113823cdc55a70552641ff"
+
+assumptions:
+  - id: A1
+    statement: >-
+      Single-occupancy van der Waals--Platteeuw (vdWP) statistical thermodynamics
+      with explicit separation of all nine crystallographically inequivalent cages
+      across CS-I (12, 14), CS-II (12, 16), and TS-I (12a, 12b, 14i, 14j, 15),
+      plus HS-I as a competing check phase, evaluated on rigid TIP4P/Ice empty
+      host frameworks with M = 4 independent proton-disordered cage environments.
+    scope: "Valid for rigid neutral guest molecules with negligible double occupancy."
+  - id: A2
+    statement: >-
+      Empty-hydrate molar volumes V_m^S are treated as pressure-independent constants
+      in mu_w^S(T, P) = mu_e^S(P0) + V_m^S (P - P0) + Delta_mu_guest^S, and
+      inter-polymorph empty-lattice differences mu_e^S - mu_e^{CS-I} are treated
+      as temperature-independent over 260--285 K.
+    scope: "Accurate in the primary binary target window (2--50 MPa) and tractable baseline up to 300 MPa."
+  - id: A3
+    statement: >-
+      Real-fluid guest fugacities and binary vapor--liquid equilibrium (VLE) phase
+      boundaries are computed with the Peng--Robinson equation of state (PR-EOS)
+      using NIST critical constants (T_c, P_c, omega), baseline k_ij = 0, and exact
+      lower convex-hull construction of the molar Gibbs energy across y in [0, 1].
+    scope: "Sensitivity over k_ij in [-0.05, +0.10] is explicitly tested in C6."
+  - id: A4
+    statement: >-
+      A single cage-independent uniform shift delta_f_k is applied to each pure
+      guest's configurational free energies and uniquely anchored by numerical
+      root-finding to a single experimental dissociation pressure P_diss(273.15 K)
+      or upper quadruple point Q_2, with no mixture-fitted parameters.
+    scope: "Preserves all intracompound cage free-energy differences f_{k,c} - f_{k,c'}; single-cage perturbation sensitivity is tested in C6."
+  - id: A5
+    statement: >-
+      Guest--water interactions are modeled using rigid nonpolarizable pairwise
+      force fields (OPLS-AA baseline; GAFF, TraPPE-UA, EPM2, LJ-only, and
+      sigma-hole variants for robustness testing) with standard combining rules.
+    scope: "Captures steric/dispersion/electrostatic selectivity for low-reactivity guests; excludes directional charge-transfer halogen bonding."
+
+models:
+  - id: "tip4pice_empty_lattices"
+    description: "TIP4P/Ice empty hydrate chemical potentials mu_e^S(P0 = 5.0 MPa, 273 K) and molar volumes V_m^S for CS-I, CS-II, TS-I, HS-I"
+    provenance: "literature"
+    caveat: "From Matsumoto & Tanaka (2022) and Abascal et al. (2005); differential compressibility neglected."
+    parameters:
+      P0_MPa: 5.0
+      mu_e_CS1_kj_mol: -59.8415
+      mu_e_CS2_kj_mol: -59.9226
+      mu_e_TS1_kj_mol: -59.7754
+      mu_e_HS1_kj_mol: -59.6085
+      Vm_CS1_cm3_mol: 22.723
+      Vm_CS2_cm3_mol: 23.040
+      Vm_TS1_cm3_mol: 22.789
+      Vm_HS1_cm3_mol: 22.827
+  - id: "oplsaa_gaff_guest_suite"
+    description: "Rigid all-atom OPLS-AA screening library (46 unique molecules) and 30-model force-field/lattice-expansion validation suite (GAFF, TraPPE-UA, EPM2, LJ-only, Cl sigma-hole, +1.0%/+1.5% expansion)"
+    provenance: "literature"
+    caveat: "OPLS-AA and GAFF differ in fluorine sigma_F (2.95 vs 3.118 AA), shifting absolute onset pressures while preserving qualitative TS-I selectivity."
+    parameters:
+      n_unique_screened_molecules: 46
+      n_wave1_molecules: 31
+      n_wave2_low_tc_molecules: 25
+      n_validation_models: 30
+  - id: "pure_component_pdiss_q2_anchors"
+    description: "Single-point pure-component calibration shifts delta_f_k on the unified 9-cage Wyckoff + PR-EOS model at 273.15 K"
+    provenance: "fitted"
+    caveat: "Exactly one scalar per pure species anchored to experimental P_diss or Q_2; zero mixture-fitted parameters."
+    parameters:
+      CO2_exp_pdiss_bar: 12.56
+      CO2_delta_f_kj: -3.892
+      C2H6_exp_pdiss_bar: 5.20
+      C2H6_delta_f_kj: -2.268
+      CH3CF3_Q2_T_K: 283.33
+      CH3CF3_Q2_P_MPa: 0.838
+      CH3CF3_delta_f_kj: -8.908
+      CF3Cl_exp_pdiss_bar: 3.50
+      CF3Cl_delta_f_kj: -6.658
+      cC3H6_exp_pdiss_bar: 0.65
+      cC3H6_delta_f_kj: -6.671
+      CH2FCF3_Q2_T_K: 283.19
+      CH2FCF3_Q2_P_MPa: 0.416
+      CH2FCF3_OPLS_delta_f_kj: -10.470
+      CH2FCF3_GAFF_delta_f_kj: -8.368
+  - id: "pr_eos_convex_hull_vle"
+    description: "Peng--Robinson EOS with NIST critical constants and exact lower convex-hull binary VLE solver (src/brch/real_fluid.py)"
+    provenance: "literature"
+    caveat: "Baseline k_ij = 0; narrow-lens and near-saturation VLE resolved accurately down to dy >= 1e-4."
+    parameters:
+      baseline_kij: 0.0
+      kij_sensitivity_grid: [-0.05, 0.0, 0.05, 0.10]
+
+claims:
+  - id: C1
+    title: "Primary-screening cubic polymorph validation (22/22)"
+    statement: >-
+      Full-atomistic configurational free-energy integration on rigid TIP4P/Ice
+      cages reproduces the experimentally established single cubic hydrate
+      structure (CS-I or CS-II) for all 22/22 single-structure molecules in the
+      31-molecule primary screen, and matches one reported phase for all 3/3
+      borderline CS-I/CS-II molecules.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C1_primary_screening_validation"
+    manuscript_ref: "Section 3.1; Appendix A (Table 6)"
+    expected_invariants:
+      - metric: "single_structure_matches"
+        value: 22
+        tolerance: 0
+        units: "count"
+      - metric: "single_structure_total"
+        value: 22
+        tolerance: 0
+        units: "count"
+      - metric: "wave1_total_molecules"
+        value: 31
+        tolerance: 0
+        units: "count"
+
+  - id: C2
+    title: "Wyckoff 8i/8j splitting amplifies fluorinated TS-I windows and eliminates propane false positive"
+    statement: >-
+      Resolving the Wyckoff 8i/8j 14-hedron sites of TS-I (GenIce unit cell
+      a = 23.18 AA, c = 12.11 AA, c/a = 0.5225 vs Udachin 1997 c/a = 0.5239)
+      expands the intrinsic TS-I stability window W_wyk of leading fluorinated
+      candidates to 6.01--9.83 kJ/mol while driving the spurious isotropic TS-I
+      window of propane (W_iso = 1.45 kJ/mol) to W_wyk = 0.00 kJ/mol.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C2_wyckoff_splitting_and_propane_control"
+    manuscript_ref: "Section 3.1 (Table 1, Fig. 1)"
+    expected_invariants:
+      - metric: "CH3CF3_W_wyk_table1"
+        value: 7.93
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "CF3Cl_W_wyk_table1"
+        value: 9.80
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "CHF2CHF2_W_wyk_table1"
+        value: 9.72
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "CH2FCF3_W_wyk_table1"
+        value: 6.01
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "CF3Br_W_wyk_table1"
+        value: 9.83
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "C3H8_W_iso_table1"
+        value: 1.45
+        tolerance: 0.02
+        units: "kJ/mol"
+      - metric: "C3H8_W_wyk_table1"
+        value: 0.00
+        tolerance: 0.001
+        units: "kJ/mol"
+      - metric: "TS1_c_over_a_genice"
+        value: 0.5225
+        tolerance: 0.001
+        units: "dimensionless"
+
+  - id: C3
+    title: "Three independent empirical screening criteria and real-fluid VLE arrest of high-Tc guests"
+    statement: >-
+      Across 37 evaluated molecules classified by (i) steric selectivity
+      (10 <= f14-f15 <= 18 and 1.8 <= f15-f16 <= 7.5 kJ/mol), (ii) Wyckoff 8j
+      stabilization (Delta(8j) <= -1.2 and Delta(8i)+Delta(8j) < 0 kJ/mol), and
+      (iii) low critical temperature (T_c <= 400 K), all 8 Boolean classes are
+      populated; Class 1 concentrates robust wide-window TS-I formers, whereas
+      high-T_c halocarbons (CH2Cl2, CH3I, Br2) yield 0/96 single-phase binary
+      TS-I conditions due to liquefaction/VLE arrest.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C3_eight_class_and_vle_arrest"
+    manuscript_ref: "Section 3.2 (Tables 2--3, Fig. 2); Appendix B (Table 7)"
+    expected_invariants:
+      - metric: "classified_molecules_total"
+        value: 37
+        tolerance: 0
+        units: "count"
+      - metric: "populated_boolean_classes"
+        value: 8
+        tolerance: 0
+        units: "count"
+      - metric: "CH3CF3_single_phase_hits_of_96"
+        value: 31
+        tolerance: 0
+        units: "count"
+      - metric: "CF3Cl_single_phase_hits_of_96"
+        value: 35
+        tolerance: 0
+        units: "count"
+      - metric: "CH2FCF3_single_phase_hits_of_96"
+        value: 6
+        tolerance: 0
+        units: "count"
+      - metric: "high_Tc_single_phase_hits"
+        value: 0
+        tolerance: 0
+        units: "count"
+
+  - id: C4
+    title: "Rigid nonpolarizable pair potentials do not reproduce TS-I in Br2 hydrate"
+    statement: >-
+      Both 2-site LJ and Dureckova et al. (2016) O...Br Buckingham + 5-site
+      static sigma-hole models on rigid TIP4P/Ice lattices give W_wyk = 0.00 kJ/mol
+      for Br2 hydrate, indicating that halogen-bonded Br2 TS-I requires physics
+      beyond rigid nonpolarizable pair potentials.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C4_br2_negative_pair_potential_result"
+    manuscript_ref: "Section 3.3"
+    expected_invariants:
+      - metric: "Br2_Buckingham_W_wyk"
+        value: 0.00
+        tolerance: 0.001
+        units: "kJ/mol"
+
+  - id: C5
+    title: "Broad single-phase TS-I domains in pure-anchored binary mixtures (260--280 K)"
+    statement: >-
+      With no mixture-fitted parameters (pure components anchored solely to
+      experimental P_diss or Q_2), CH3CF3 + CO2, CH3CF3 + C2H6, and CF3Cl + C2H6
+      exhibit broad single-phase CS-I -> TS-I -> CS-II domains across 260--280 K
+      above their PR-EOS VLE ceilings.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C5_flagship_binary_phase_diagrams"
+    manuscript_ref: "Sections 3.4--3.5 (Tables 4--5, Figs. 3--6)"
+    expected_invariants:
+      - metric: "CH3CF3_CO2_273K_vle_ceiling_bar"
+        value: 34.8
+        tolerance: 0.2
+        units: "bar"
+      - metric: "CH3CF3_CO2_273K_onset_bar"
+        value: 35.4
+        tolerance: 0.5
+        units: "bar"
+      - metric: "CH3CF3_CO2_273K_200bar_width_pct"
+        value: 62.0
+        tolerance: 1.0
+        units: "mol%"
+      - metric: "CH3CF3_C2H6_273K_vle_ceiling_bar"
+        value: 24.0
+        tolerance: 0.2
+        units: "bar"
+      - metric: "CH3CF3_C2H6_273K_onset_bar"
+        value: 24.2
+        tolerance: 0.5
+        units: "bar"
+      - metric: "CF3Cl_C2H6_273K_onset_bar"
+        value: 49.5
+        tolerance: 1.0
+        units: "bar"
+      - metric: "CF3Cl_C2H6_260K_onset_bar"
+        value: 17.3
+        tolerance: 0.5
+        units: "bar"
+      - metric: "CF3Cl_C2H6_280K_onset_bar"
+        value: 207.3
+        tolerance: 2.0
+        units: "bar"
+
+  - id: C6
+    title: "Robustness against M=4 statistical error, mu_e shift, single-cage perturbation, and PR-EOS k_ij"
+    statement: >-
+      At 273.15 K, single-phase TS-I in CH3CF3 + CO2 and CH3CF3 + C2H6 persists
+      with 100% MC probability at 200 bar under M = 4 proton-disorder SE
+      propagation, remains positive under unfavorable +0.02 kJ/mol H2O empty-lattice
+      shifts and +0.5 kJ/mol single-cage f_14j perturbations, and remains stable
+      across PR-EOS k_ij in [-0.05, +0.10], whereas c-C3H6 collapses under
+      unfavorable perturbations.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C6_uncertainty_and_sensitivity_robustness"
+    manuscript_ref: "Section 3.4"
+    expected_invariants:
+      - metric: "CH3CF3_W_wyk_mc_frac_positive"
+        value: 1.0
+        tolerance: 0.001
+        units: "fraction"
+      - metric: "cC3H6_W_wyk_mc_frac_positive"
+        value: 0.595
+        tolerance: 0.02
+        units: "fraction"
+      - metric: "CH3CF3_CO2_200bar_mc_frac_positive"
+        value: 1.0
+        tolerance: 0.001
+        units: "fraction"
+      - metric: "CH3CF3_W_wyk_dmu_e_plus002"
+        value: 6.74
+        tolerance: 0.05
+        units: "kJ/mol"
+      - metric: "CH3CF3_W_wyk_df14j_plus05"
+        value: 6.44
+        tolerance: 0.05
+        units: "kJ/mol"
+      - metric: "CH3CF3_CO2_kij_plus010_100bar_width_pct"
+        value: 44.72
+        tolerance: 0.5
+        units: "mol%"
+
+  - id: C7
+    title: "Force-field invariance across 30 models and per-water delta_f convergence"
+    statement: >-
+      Across all 8 force-field and lattice-expansion variants each, CH3CF3
+      (W_wyk = 4.37--10.35 kJ/mol) and CF3Cl (3.55--10.15 kJ/mol) retain TS-I
+      selectivity including uncharged LJ-only models (W_wyk >= 5.05 kJ/mol),
+      propane stays W_wyk = 0.00 across all 4 models, and per-water calibration
+      offsets -alpha_c^S * delta_f_k converge onto 0.28--0.51 kJ/mol H2O.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C7_forcefield_and_deltaf_convergence"
+    manuscript_ref: "Sections 3.6--3.7 (Figs. 7--8)"
+    expected_invariants:
+      - metric: "CH3CF3_min_W_wyk_across_8_models"
+        value: 4.37
+        tolerance: 0.05
+        units: "kJ/mol"
+      - metric: "CH3CF3_LJonly_W_wyk"
+        value: 5.05
+        tolerance: 0.05
+        units: "kJ/mol"
+      - metric: "CF3Cl_min_W_wyk_across_8_models"
+        value: 3.55
+        tolerance: 0.05
+        units: "kJ/mol"
+      - metric: "C3H8_max_W_wyk_across_4_models"
+        value: 0.00
+        tolerance: 0.001
+        units: "kJ/mol"
+
+  - id: C8
+    title: "Q2-anchored pure HFC-134a high-pressure comparison with Katsuta et al. (2013)"
+    statement: >-
+      Anchoring pure CH2FCF3 solely to Q_2 = (283.19 K, 0.416 MPa) reproduces
+      the negative CS-II H-Lw-LHFC slope and dissociation enthalpy (143.5 kJ/mol),
+      predicts a CS-II -> TS-I transition at 99 MPa (rigid OPLS-AA), 27 MPa
+      (+1.0% guest-expanded OPLS-AA), and 228 MPa (rigid GAFF), and finds vacant
+      TS-I small cages (theta_12a = 0.0%) with 80% 14-hedron occupancy among
+      occupied cages at 100 MPa and 280 K.
+    verification_test: "tests/test_claims.py::TestM2026DClaims::test_C8_katsuta_hfc134a_validation"
+    manuscript_ref: "Section 3.8 (Fig. 9)"
+    expected_invariants:
+      - metric: "OPLS_diss_enthalpy_kj_mol"
+        value: 143.5
+        tolerance: 0.2
+        units: "kJ/mol"
+      - metric: "OPLS_CS2_to_TS1_P_MPa"
+        value: 99.0
+        tolerance: 1.0
+        units: "MPa"
+      - metric: "OPLS_TS1_to_CS1_P_MPa"
+        value: 183.0
+        tolerance: 1.0
+        units: "MPa"
+      - metric: "OPLS_plus1pct_CS2_to_TS1_P_MPa"
+        value: 27.0
+        tolerance: 1.0
+        units: "MPa"
+      - metric: "GAFF_CS2_to_TS1_P_MPa"
+        value: 228.0
+        tolerance: 1.0
+        units: "MPa"
+      - metric: "OPLS_TS1_small_cage_occ_100MPa_280K"
+        value: 0.0
+        tolerance: 0.001
+        units: "fraction"
+
+non_claims:
+  - id: NC1
+    statement: "We do NOT claim direct experimental diffraction confirmation of TS-I in fluorinated clathrate hydrates."
+    rationale: "Katsuta et al. (2013) reported CS-I by ex situ PXRD (153 K, 1 atm) and in situ Raman; confirmation of TS-I in HFC-143a mixtures or HFC-134a awaits future in situ high-pressure PXRD."
+  - id: NC2
+    statement: "We do NOT claim that rigid nonpolarizable pair potentials explain TS-I formation in bromine (Br2) hydrate."
+    rationale: "Both 2-site LJ and Buckingham + static sigma-hole rigid-lattice models yield W_wyk = 0.00 for Br2; directional halogen bonding, many-body polarization, and host relaxation are required."
+  - id: NC3
+    statement: "We do NOT claim that the three screening thresholds are strict mathematical necessary-and-sufficient conditions for any nonzero W_wyk."
+    rationale: "They are empirical screening criteria concentrating robust wide-window (6--10 kJ/mol) single-phase candidates in Class 1; borderline molecules in Classes 3 and 7 (e.g., c-C3H6, CH2FCH2F, CH3CHF2, CHF2Cl) can exhibit narrow intrinsic windows."
+  - id: NC4
+    statement: "We do NOT interpret the +1.0% isotropic lattice expansion test as hydrostatic expansion under pressure."
+    rationale: "It models guest-induced swelling relative to the empty TIP4P/Ice framework, in contrast to elastic compression (~ -0.24% at 65 MPa for K ~ 9 GPa); constant V_m^S neglects differential compressibility among polymorphs."
+  - id: NC5
+    statement: "We do NOT identify the horizontal axis y of the binary P--y diagrams with overall closed-cell feed composition, nor do we recommend ozone-depleting CFCs/Halons for practical engineering deployment."
+    rationale: "y denotes the equilibrium fluid mole fraction; CF3Cl (CFC-13) and CF3Br (Halon-1301) are Montreal-Protocol-regulated model systems, while CH3CF3 (HFC-143a) is ASHRAE A2L mildly flammable."

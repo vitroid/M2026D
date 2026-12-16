@@ -2,7 +2,19 @@
 
 This repository contains the analysis code, curated datasets, plotting scripts, and LaTeX manuscript sources accompanying the ChemRxiv preprint:
 
-> **Masakazu Matsumoto**, *Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates*, ChemRxiv (2026).
+> **Masakazu Matsumoto**, *Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates*, ChemRxiv (2026).  
+> Preprint: <https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871>
+
+## Agent-Native Research Artifact
+
+This repository is packaged as an **Agent-Native Research Artifact** where executable code, machine-readable claims, automated verification tests, and exploration history serve as the primary source of truth:
+
+- [`AGENTS.md`](AGENTS.md) — AI-agent entry point, source-of-truth hierarchy, verification commands, and extension hooks.
+- [`claims.yaml`](claims.yaml) — Machine-readable assumptions (`A1`–`A5`), model provenance, quantitative claims (`C1`–`C8`), and explicit non-claims (`NC1`–`NC5`).
+- [`tests/test_claims.py`](tests/test_claims.py) — Fast (`< 1 s`, stdlib-only) verification suite checking all claims and code-vs-LaTeX synchronization across English and Japanese manuscripts.
+- [`EXPLORATION.md`](EXPLORATION.md) — Dead ends, numerical pitfalls (e.g., narrow-lens VLE convex-hull fix), parameter thresholds, and peer-review audit log.
+- [`CITATION.cff`](CITATION.cff) — Machine-readable CFF 1.2.0 citation metadata.
+- [`.github/ISSUE_TEMPLATE/peer-review.yml`](.github/ISSUE_TEMPLATE/peer-review.yml) — Structured open peer-review template for human and AI reviewers.
 
 ## Overview
 
@@ -17,6 +29,13 @@ Key findings:
 
 ```text
 M2026D/
+├── AGENTS.md                          # AI-agent entry point & source-of-truth hierarchy
+├── claims.yaml                        # Machine-readable claims, provenance & non-claims
+├── EXPLORATION.md                     # Dead ends, pitfalls, thresholds & review audit log
+├── CITATION.cff                       # CFF 1.2.0 citation metadata
+├── LICENSE                            # Dual license: MIT (code/metadata) + CC BY 4.0 (manuscripts/figures)
+├── .github/ISSUE_TEMPLATE/            # Structured open peer-review Issue templates
+├── tests/test_claims.py               # Automated verification & code-vs-LaTeX sync tests
 ├── paper/
 │   ├── M2026D.tex / M2026D.pdf        # English manuscript (ChemRxiv submission)
 │   ├── M2026D-ja.tex / M2026D-ja.pdf  # Japanese manuscript
@@ -26,9 +45,15 @@ M2026D/
 └── results/                           # Precomputed JSON datasets and publication figures (PNG)
 ```
 
-## Setup
+## Setup & Verification
 
-This project uses [`uv`](https://docs.astral.sh/uv/) and depends on [`vdwp`](https://github.com/vitroid/vdwp) at revision tag `M2026D` (`v0.3.0`, commit `a949e0a`):
+Run the fast claim & manuscript-sync test suite directly (Python 3 standard library only):
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+For full scientific reproduction, this project uses [`uv`](https://docs.astral.sh/uv/) and depends on [`vdwp`](https://github.com/vitroid/vdwp) at annotated tag `M2026D` (`v0.3.0`, commit `a949e0a5371cc88492113823cdc55a70552641ff`):
 
 ```bash
 uv sync
@@ -61,4 +86,4 @@ make paper-ja   # Compile Japanese manuscript (paper/M2026D-ja.pdf)
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+Dual-licensed: **MIT License** for code, scripts, tests, and structured metadata; **CC BY 4.0** for manuscripts, figures, and prose documentation. See [LICENSE](LICENSE).

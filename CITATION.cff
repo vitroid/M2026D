@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "M2026D: Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates"
+message: "If you use this code, data, or theoretical analysis, please cite the ChemRxiv preprint and this repository."
+type: software
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Matsumoto"
+    given-names: "Masakazu"
+    email: "vitroid@gmail.com"
+    orcid: "https://orcid.org/0000-0002-6799-6813"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University"
+repository-code: "https://github.com/vitroid/M2026D"
+url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871"
+# Populate `identifiers` after tagging v1.0 and archiving on Software Heritage (Step 5).
+abstract: >-
+  Agent-Native Research Artifact accompanying the ChemRxiv preprint "Design Rules
+  for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I)
+  Clathrate Hydrates". Contains full-atomistic 9-cage Wyckoff-resolved van der
+  Waals--Platteeuw (vdWP) screening data for 46 real guest molecules, exact
+  convex-hull Peng--Robinson binary VLE solvers, sensitivity and multi-force-field
+  benchmarks, machine-readable scientific claims (claims.yaml), automated
+  verification tests (tests/test_claims.py), and synchronized English and Japanese
+  LaTeX manuscripts.
+keywords:
+  - clathrate hydrate
+  - tetragonal structure I
+  - TS-I
+  - van der Waals--Platteeuw theory
+  - Peng--Robinson equation of state
+  - hydrofluorocarbon
+  - agent-native research artifact
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Matsumoto"
+      given-names: "Masakazu"
+      orcid: "https://orcid.org/0000-0002-6799-6813"
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University"
+  title: "Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates"
+  year: 2026
+  journal: "ChemRxiv"
+  doi: "10.26434/chemrxiv.15013871"
+  url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871"
