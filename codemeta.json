@@ -1,0 +1,69 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "M2026D: Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates",
+  "description": "Agent-Native Research Artifact accompanying the ChemRxiv preprint \"Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates\". Contains full-atomistic 9-cage Wyckoff-resolved van der Waals--Platteeuw (vdWP) screening data for 46 real guest molecules, exact convex-hull Peng--Robinson binary VLE solvers, sensitivity and multi-force-field benchmarks, machine-readable scientific claims (claims.yaml), automated verification tests (tests/test_claims.py), and synchronized English and Japanese LaTeX manuscripts.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "codeRepository": "https://github.com/vitroid/M2026D",
+  "url": "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-6799-6813",
+      "givenName": "Masakazu",
+      "familyName": "Matsumoto",
+      "email": "vitroid@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Research Institute for Interdisciplinary Science, Okayama University"
+      }
+    }
+  ],
+  "programmingLanguage": [
+    "Python",
+    "LaTeX"
+  ],
+  "keywords": [
+    "clathrate hydrate",
+    "tetragonal structure I",
+    "TS-I",
+    "van der Waals--Platteeuw theory",
+    "Peng--Robinson equation of state",
+    "hydrofluorocarbon",
+    "agent-native research artifact",
+    "agent-native-paper"
+  ],
+  "identifier": [
+    "swh:1:rel:0eb2b96d641238bc0f205ffdf8aab5956cc0750f",
+    "swh:1:rev:45877a8044c10359984610b915a99eff44f5fbd2",
+    "swh:1:rel:7c0686e448188c7dcd251e6137a70cd145f37436"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Design Rules for Real Low-Reactivity Guest Molecules Forming Tetragonal Structure I (TS-I) Clathrate Hydrates",
+    "author": [
+      {
+        "@type": "Person",
+        "@id": "https://orcid.org/0000-0002-6799-6813",
+        "givenName": "Masakazu",
+        "familyName": "Matsumoto",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Research Institute for Interdisciplinary Science, Okayama University"
+        }
+      }
+    ],
+    "datePublished": "2026",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "ChemRxiv"
+    },
+    "identifier": "https://doi.org/10.26434/chemrxiv.15013871",
+    "url": "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013871"
+  }
+}
